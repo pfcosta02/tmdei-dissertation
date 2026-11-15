@@ -46,10 +46,28 @@
 \contentsline {subsection}{\numberline {2.5.7}Implicações para a presente dissertação}{18}{subsection.63}%
 \contentsline {chapter}{\numberline {3}Estado da arte}{21}{chapter.64}%
 \contentsline {section}{\numberline {3.1}Estratégia de pesquisa e seleção dos trabalhos}{21}{section.65}%
-\contentsline {section}{\numberline {3.2}Soluções digitais para o sono e a insónia}{23}{section.67}%
-\contentsline {subsection}{\numberline {3.2.1}Programas estruturados para a insónia}{24}{subsection.68}%
-\contentsline {subsection}{\numberline {3.2.2}Aplicações de apoio ao tratamento e auto cuidado}{25}{subsection.72}%
-\contentsline {subsection}{\numberline {3.2.3}Aplicações de monitorização e feedback}{25}{subsection.75}%
-\contentsline {subsection}{\numberline {3.2.4}Aplicações de relaxamento e apoio ao sono}{26}{subsection.80}%
-\contentsline {subsection}{\numberline {3.2.5}Síntese comparativa}{26}{subsection.83}%
-\contentsline {chapter}{Appendix \numberline {A}Appendix Title Here}{31}{appendix.84}%
+\contentsline {section}{\numberline {3.2}Soluções digitais para o sono e a insónia}{24}{section.67}%
+\contentsline {subsection}{\numberline {3.2.1}Programas estruturados para a insónia}{25}{subsection.68}%
+\contentsline {subsection}{\numberline {3.2.2}Aplicações de apoio ao tratamento e autocuidado}{26}{subsection.72}%
+\contentsline {subsection}{\numberline {3.2.3}Aplicações de monitorização e feedback}{26}{subsection.75}%
+\contentsline {subsection}{\numberline {3.2.4}Aplicações de relaxamento e apoio ao sono}{27}{subsection.80}%
+\contentsline {subsection}{\numberline {3.2.5}Síntese comparativa}{27}{subsection.83}%
+\contentsline {section}{\numberline {3.3}Integração de wearables nas intervenções}{31}{section.84}%
+\contentsline {subsection}{\numberline {3.3.1}Dados disponibilizados e validade das estimativas}{32}{subsection.85}%
+\contentsline {subsection}{\numberline {3.3.2}Formas de acesso e interoperabilidade}{32}{subsection.86}%
+\contentsline {subsection}{\numberline {3.3.3}Disponibilidade temporal, sincronização e qualidade dos dados}{33}{subsection.87}%
+\contentsline {subsection}{\numberline {3.3.4}Utilização dos dados nas intervenções}{34}{subsection.88}%
+\contentsline {subsection}{\numberline {3.3.5}Síntese e implicações tecnológicas}{35}{subsection.89}%
+\contentsline {section}{\numberline {3.4}Métodos computacionais de personalização e decisão de intervenção}{36}{section.90}%
+\contentsline {subsection}{\numberline {3.4.1}Personalização baseada em regras e conhecimento do domínio}{36}{subsection.91}%
+\contentsline {subsection}{\numberline {3.4.2}Identificação de perfis através de aprendizagem não supervisionada}{37}{subsection.92}%
+\contentsline {subsection}{\numberline {3.4.3}Modelos preditivos e estimação da recetividade}{37}{subsection.93}%
+\contentsline {subsection}{\numberline {3.4.4}Aprendizagem de políticas e seleção adaptativa de ações}{38}{subsection.94}%
+\contentsline {subsection}{\numberline {3.4.5}Comparação das abordagens e implicações para a dissertação}{39}{subsection.95}%
+\contentsline {section}{\numberline {3.5}Organização e avaliação das intervenções adaptativas}{40}{section.96}%
+\contentsline {subsection}{\numberline {3.5.1}Pontos de decisão e disponibilidade para a intervenção}{40}{subsection.97}%
+\contentsline {subsection}{\numberline {3.5.2}Execução, validade temporal e observabilidade das notificações}{40}{subsection.98}%
+\contentsline {subsection}{\numberline {3.5.3}Desenhos experimentais para estudar a adaptação temporal}{41}{subsection.99}%
+\contentsline {subsection}{\numberline {3.5.4}Indicadores de avaliação e limites da interpretação}{42}{subsection.100}%
+\contentsline {subsection}{\numberline {3.5.5}Síntese e implicações para o projeto}{43}{subsection.101}%
+\contentsline {chapter}{Appendix \numberline {A}Appendix Title Here}{45}{appendix.102}%

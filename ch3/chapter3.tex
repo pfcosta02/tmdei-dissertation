@@ -496,3 +496,91 @@ As abordagens podem desempenhar funções complementares. Como orientação de c
 Para tornar o contributo tecnológico verificável, a comparação deverá incluir uma política de referência suficientemente explícita para ser reproduzida. Se o objetivo for estudar o efeito do momento de entrega, deverão manter-se comparáveis os conteúdos e a quantidade de apoio entre condições; se conteúdo e momento variarem simultaneamente, a conclusão dirá respeito ao conjunto da adaptação. Será também necessário conservar a versão das regras ou do modelo, as entradas disponíveis e o resultado de cada decisão, incluindo a decisão de não enviar uma mensagem.
 
 A evidência analisada sustenta a investigação de mecanismos de personalização, mas não identifica um método universalmente superior para a TCC-I. A escolha dependerá da tarefa, dos dados acessíveis e da possibilidade de avaliar o método no contexto de utilização. A secção seguinte aprofundará a organização das oportunidades de intervenção e os desenhos de avaliação que permitem estudar os efeitos da entrega adaptativa.
+
+
+\section{Organização e avaliação das intervenções adaptativas}
+\label{sec:chap3_adaptiveInterventionEvaluation}
+
+Os métodos analisados na Secção~\ref{sec:chap3_computationalPersonalization} permitem investigar diferentes formas de selecionar intervenções. A sua utilização numa aplicação móvel exige, porém, definir quando a decisão é tomada, em que condições pode ser executada e como será avaliado o seu resultado. No estado da arte, estas questões articulam o desenho das JITAIs, a implementação dos mecanismos de entrega e os métodos experimentais utilizados para estudar as suas componentes.
+
+Para uma dissertação de Engenharia Informática, esta articulação é particularmente relevante: o desempenho de um modelo, a execução de uma notificação e o efeito da intervenção representam níveis distintos de avaliação. Esta secção analisa esses níveis, procurando identificar o que a evidência existente permite concluir sobre a adaptação temporal e que condições são necessárias para a estudar no protótipo.
+
+\subsection{Pontos de decisão e disponibilidade para a intervenção}
+\label{sec:chap3_decisionOpportunities}
+
+Um ponto de decisão corresponde a uma oportunidade para avaliar qual a opção de intervenção a disponibilizar. Não implica que seja enviada uma mensagem. Nahum-Shani et al. (2018) salientam que a frequência destes pontos deve acompanhar a dinâmica das variáveis de adaptação e que as opções podem incluir a ausência de intervenção. A definição de oportunidades regulares é, portanto, compatível com uma política adaptativa, desde que a ação dependa do estado observado.
+
+No \textit{HeartSteps}, Klasnja et al. (2019) estudaram oportunidades de envio em cinco momentos diários configuráveis pelo utilizador. A aleatorização das sugestões dependia da disponibilidade para a intervenção, e o conteúdo considerava o contexto. Este exemplo mostra que a adaptação não exige necessariamente procurar um instante arbitrário ao longo de todo o dia: pode operar dentro de oportunidades previamente delimitadas.
+
+Aplicando esta distinção ao problema da dissertação, podem considerar-se oportunidades associadas a uma janela horária ou a um acontecimento observável, como a disponibilização de um registo de sono. Trata-se de alternativas de conceção a comparar. Um registo recebido de manhã pode apoiar uma decisão nesse período, mas não permite afirmar que o sistema teria identificado, durante a noite, a oportunidade que o originou. A interpretação deve respeitar a disponibilidade temporal dos dados discutida na Secção~\ref{sec:chap3_integrateWearables}.
+
+Importa ainda separar a elegibilidade para receber uma intervenção da previsão de recetividade. A primeira pode ser determinada por restrições explícitas, como as preferências de contacto ou um período protegido de repouso; a segunda estima a probabilidade de o utilizador interagir. Para o protótipo, esta separação permitiria impedir que uma previsão favorável de interação ultrapassasse uma restrição de contacto. O acesso voluntário aos conteúdos constituiria um percurso distinto do envio automático de notificações.
+
+\subsection{Execução, validade temporal e observabilidade das notificações}
+\label{sec:chap3_notificationExecution}
+
+O momento escolhido pelo mecanismo de decisão pode não coincidir com o momento de apresentação da mensagem. A documentação do \textit{Firebase Cloud Messaging} esclarece que a aceitação de uma mensagem pelo serviço não comprova a entrega ao dispositivo. A conectividade e a gestão de recursos podem introduzir atrasos; o serviço permite definir um tempo de vida para limitar o período durante o qual tenta entregar a mensagem (Google, s.d., \textit{Set the lifespan of a message}).
+
+As notificações locais oferecem outra forma de execução. Na plataforma \textit{Apple}, uma aplicação pode registar um pedido com conteúdo e condições temporais, ficando o sistema responsável pela sua entrega, inclusive quando a aplicação não está em execução. Os pedidos pendentes podem ser cancelados através dos seus identificadores (Apple, s.d., \textit{Scheduling a notification locally from your app}). Esta capacidade de agendamento não equivale à atualização contínua do contexto que fundamentou o pedido.
+
+Estas características têm uma consequência de engenharia: a validade de uma recomendação deve ser tratada separadamente da possibilidade de a transportar. Como orientação para o protótipo, uma mensagem poderá ter um prazo após o qual deixa de ser pertinente, e uma alteração do estado poderá justificar cancelar ou substituir um pedido pendente. Os limites concretos dependerão da intervenção e da plataforma escolhidas, devendo ser verificados na implementação.
+
+Para avaliar o percurso completo, propõe-se distinguir a decisão, o agendamento ou envio, a entrega ou apresentação quando observável, a abertura e a realização da atividade. Cada evento deverá ser registado apenas quando existir evidência técnica que o suporte. A ausência de uma abertura não comprova que a mensagem tenha sido apresentada e ignorada. Esta distinção permitirá analisar atrasos e falhas de execução sem os confundir com falta de adesão.
+
+\subsection{Desenhos experimentais para estudar a adaptação temporal}
+\label{sec:chap3_adaptiveTrialDesigns}
+
+A comparação entre uma versão adaptativa e uma versão de referência pode responder a uma questão sobre o conjunto da solução. Contudo, para perceber em que situações uma componente produz benefício, é necessário observar oportunidades sucessivas e considerar alternativas à decisão tomada. Os ensaios microaleatorizados, ou \textit{micro-randomized trials} (MRTs), foram desenvolvidos para apoiar este tipo de investigação (Klasnja et al., 2015).
+
+Num MRT, cada participante pode ser aleatorizado repetidamente entre opções, por exemplo receber ou não uma mensagem, nos pontos de decisão elegíveis. A avaliação centra-se em resultados proximais, observados numa janela posterior à decisão, e permite estudar a variação do efeito com o contexto ou ao longo do tempo. A microaleatorização é um desenho experimental; não implica que a aplicação utilize aprendizagem automática nem constitui, por si só, uma política otimizada (Klasnja et al., 2015).
+
+No ensaio \textit{HeartSteps}, a estimativa média do aumento dos passos nos 30 minutos seguintes a qualquer tipo de sugestão foi de 14\%, com $p=0{,}06$. O efeito inicial foi superior e diminuiu ao longo do estudo (Klasnja et al., 2019). O resultado médio não atingiu o limiar convencional de significância de 5\%, e a evolução temporal reforça a importância de estudar a manutenção do efeito. Estes resultados dizem respeito à atividade física, não demonstrando eficácia na insónia.
+
+No domínio do sono, Takeuchi et al. (2024) avaliaram o envio diário de \textit{feedback} através de microaleatorização e relacionaram-no com a duração do sono subsequente. Para esta análise, o contributo principal é metodológico: a comparação entre dias com e sem envio permite estudar o efeito proximal da componente. Esse desenho não compara diretamente duas políticas completas de seleção do melhor horário nem demonstra a deteção de despertares em tempo real.
+
+Qian et al. (2022) aprofundam o desenho e a análise dos MRTs, incluindo a definição de disponibilidade, probabilidades de aleatorização e resultados proximais. Apresentam métodos como os mínimos quadrados ponderados e centrados, destinados a estimar efeitos das componentes aleatorizadas. A análise deve considerar as observações repetidas por participante e o mecanismo de atribuição; contar cada notificação como uma observação independente não é uma justificação adequada da dimensão amostral.
+
+Para a presente dissertação, a adoção de um MRT dependerá da pergunta experimental, do recrutamento e do acompanhamento disponíveis. Uma comparação piloto entre versões poderá ser mais adequada para avaliar a viabilidade do sistema completo. Se for possível estudar decisões repetidas, será necessário definir previamente a unidade de aleatorização, as opções admissíveis e o período de observação do resultado, preservando o tratamento de base em ambas as condições. Estas alternativas deverão ser concretizadas no capítulo de metodologia.
+
+\subsection{Indicadores de avaliação e limites da interpretação}
+\label{sec:chap3_adaptiveEvaluationMetrics}
+
+A avaliação de uma intervenção adaptativa beneficia de uma separação entre o funcionamento do sistema, a resposta do utilizador e os resultados ao longo do tratamento. A Tabela~\ref{tab:adaptiveEvaluationLevels} apresenta uma grelha de análise proposta a partir dos problemas identificados nesta revisão. Os indicadores são candidatos para o projeto, não resultados já obtidos nem requisitos universalmente estabelecidos pelos trabalhos citados.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+	\caption{Níveis e indicadores propostos para avaliar a intervenção adaptativa}\label{tab:adaptiveEvaluationLevels}\\
+	\toprule
+	\textbf{Nível} & \textbf{Indicadores possíveis} & \textbf{Limite da interpretação}\\ \midrule
+	\endfirsthead
+	\caption[]{Níveis e indicadores propostos para avaliar a intervenção adaptativa (continuação)}\\
+	\toprule
+	\textbf{Nível} & \textbf{Indicadores possíveis} & \textbf{Limite da interpretação}\\ \midrule
+	\endhead
+	\midrule\multicolumn{3}{r}{\textit{Continua na próxima página}}\\
+	\endfoot
+	\bottomrule
+	\endlastfoot
+	Decisão computacional & Concordância com critérios de referência; erros por tipo de oportunidade; decisões bloqueadas pelas restrições. & Um critério definido para testar o sistema não comprova o momento terapeuticamente ótimo.\\ \midrule
+	Execução técnica & Atraso entre decisão e evento de entrega observável; falhas, duplicações, expirações e cancelamentos. & Aceitação pelo serviço e apresentação ao utilizador são eventos distintos.\\ \midrule
+	Interação e adesão & Resposta dentro de uma janela; conclusão de atividades; preenchimento do diário; interrupções do programa. & Abrir uma mensagem não demonstra aplicação da estratégia proposta.\\ \midrule
+	Efeito proximal & Realização da atividade ou alteração de um indicador previamente definido após a oportunidade de intervenção. & A atribuição de um efeito depende do comparador e do desenho experimental.\\ \midrule
+	Resultados do tratamento & Evolução da gravidade da insónia, da qualidade do sono e do funcionamento diurno. & Uma alteração ao longo do tempo não isola o contributo do algoritmo.\\ \midrule
+	Viabilidade e experiência & Retenção, disponibilidade dos dados, dificuldades de utilização e incómodo percebido com os contactos. & Aceitabilidade e funcionamento técnico não estabelecem eficácia clínica.\\
+\end{xltabular}
+\endgroup
+
+Os denominadores deverão acompanhar cada indicador: respostas por mensagens enviadas, por apresentações observadas e por oportunidades elegíveis representam medidas diferentes. A indisponibilidade de confirmação de entrega deverá ser identificada, em vez de convertida automaticamente em não resposta. Do mesmo modo, a comparação de decisões exige explicitar como foi construída a referência: uma preferência indicada pelo utilizador, uma classificação profissional e uma resposta posterior medem aspetos distintos da adequação do momento.
+
+Nos estudos piloto, a interpretação deve respeitar os objetivos de viabilidade. Eldridge et al. (2016), na extensão CONSORT para ensaios piloto aleatorizados, distinguem esses objetivos da demonstração de eficácia e recomendam que as conclusões reflitam a incerteza das estimativas. Para o projeto, isto favorece a definição prévia de critérios de funcionamento e aceitabilidade, reservando as conclusões sobre superioridade terapêutica para um desenho e uma amostra que as permitam sustentar.
+
+\subsection{Síntese e implicações para o projeto}
+\label{sec:chap3_adaptiveEvaluationSynthesis}
+
+A literatura analisada mostra como estudar componentes adaptativas, mas também delimita o alcance das conclusões: uma melhoria de interação não equivale a melhoria clínica, e o efeito de enviar uma mensagem não identifica automaticamente a melhor política de envio. O contributo tecnológico deverá, por isso, ser formulado em termos de decisões observáveis e comparáveis, associadas a dados efetivamente disponíveis.
+
+Para o protótipo, esta análise favorece uma avaliação progressiva: verificar primeiro o percurso entre dados, decisão e entrega; avaliar depois a utilização e o incómodo percebido; e estudar os resultados proximais ou clínicos compatíveis com o desenho escolhido. A comparação com uma versão de referência deverá explicitar quais as componentes que variam, evitando atribuir ao momento de entrega diferenças que possam resultar também dos conteúdos ou da quantidade de apoio.
+
+Estas condições permitem investigar a adaptação temporal sem pressupor a identificação de um momento ideal universal. A síntese final do estado da arte poderá relacioná-las com as limitações das soluções existentes e com os requisitos que delimitam a contribuição da dissertação.
