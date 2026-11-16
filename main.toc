@@ -70,4 +70,8 @@
 \contentsline {subsection}{\numberline {3.5.3}Desenhos experimentais para estudar a adaptação temporal}{41}{subsection.99}%
 \contentsline {subsection}{\numberline {3.5.4}Indicadores de avaliação e limites da interpretação}{42}{subsection.100}%
 \contentsline {subsection}{\numberline {3.5.5}Síntese e implicações para o projeto}{43}{subsection.101}%
-\contentsline {chapter}{Appendix \numberline {A}Appendix Title Here}{45}{appendix.102}%
+\contentsline {section}{\numberline {3.6}Síntese crítica e posicionamento da dissertação}{43}{section.102}%
+\contentsline {subsection}{\numberline {3.6.1}Contributos e limitações da evidência analisada}{44}{subsection.103}%
+\contentsline {subsection}{\numberline {3.6.2}Orientações para os requisitos da solução}{44}{subsection.104}%
+\contentsline {subsection}{\numberline {3.6.3}Delimitação do contributo e ligação às questões de investigação}{45}{subsection.105}%
+\contentsline {chapter}{Appendix \numberline {A}Appendix Title Here}{47}{appendix.106}%

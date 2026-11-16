@@ -584,3 +584,67 @@ A literatura analisada mostra como estudar componentes adaptativas, mas também 
 Para o protótipo, esta análise favorece uma avaliação progressiva: verificar primeiro o percurso entre dados, decisão e entrega; avaliar depois a utilização e o incómodo percebido; e estudar os resultados proximais ou clínicos compatíveis com o desenho escolhido. A comparação com uma versão de referência deverá explicitar quais as componentes que variam, evitando atribuir ao momento de entrega diferenças que possam resultar também dos conteúdos ou da quantidade de apoio.
 
 Estas condições permitem investigar a adaptação temporal sem pressupor a identificação de um momento ideal universal. A síntese final do estado da arte poderá relacioná-las com as limitações das soluções existentes e com os requisitos que delimitam a contribuição da dissertação.
+
+
+\section{Síntese crítica e posicionamento da dissertação}
+\label{sec:chap3_criticalSynthesis}
+
+A revisão apresentada neste capítulo relaciona quatro dimensões do problema: as funcionalidades das soluções digitais, a integração de dados de sono, os mecanismos computacionais de personalização e a avaliação da entrega adaptativa. A sua análise conjunta permite delimitar o contributo da dissertação e estabelecer uma ligação entre a evidência consultada e as decisões de desenvolvimento. As conclusões seguintes referem-se aos trabalhos e documentos analisados, respeitando o caráter exploratório da pesquisa descrito na Secção~\ref{sec:chap3_estrategiaPesquisa}.
+
+\subsection{Contributos e limitações da evidência analisada}
+\label{sec:chap3_evidenceSynthesis}
+
+As soluções comparadas na Secção~\ref{sec:chap3_solucoesDigitais} apresentam contributos complementares. Os programas estruturados permitem organizar um percurso terapêutico, as aplicações de apoio facilitam o registo e o acompanhamento, e as ferramentas de monitorização disponibilizam estimativas e visualizações do sono. Algumas soluções já incluem recomendações adaptadas a informação individual, pelo que o problema de investigação deve reconhecer essa personalização existente. A questão relevante passa a ser como a adaptação é realizada, que dados utiliza e que evidência permite avaliar as decisões produzidas.
+
+A documentação consultada nem sempre permite reconstituir os mecanismos internos das aplicações. Esta limitação dificulta a comparação de algoritmos, critérios de seleção e tratamento de situações excecionais. A ausência de descrição pública de uma capacidade não permite concluir que essa capacidade esteja ausente do produto. Consequentemente, as lacunas identificadas neste capítulo abrangem tanto limitações demonstradas pelos estudos como aspetos cuja implementação ou avaliação permanece insuficientemente documentada.
+
+Quanto aos \textit{wearables}, a Secção~\ref{sec:chap3_integrateWearables} mostra que a possibilidade de recolher informação deve ser analisada em conjunto com a validade das estimativas e com as condições de acesso. A utilidade de um indicador depende da tarefa e do momento em que fica disponível. Assim, a escolha do dispositivo e da integração condiciona o problema computacional que será possível resolver, incluindo a distinção entre apoio baseado no histórico e decisões que exigem informação durante o episódio de sono.
+
+A comparação dos métodos computacionais, na Secção~\ref{sec:chap3_computationalPersonalization}, evidencia diferentes funções para a personalização: caracterizar perfis, prever respostas e selecionar ações. A adequação de cada método depende da definição da tarefa, dos dados e do resultado observado. Por sua vez, os desenhos discutidos na Secção~\ref{sec:chap3_adaptiveInterventionEvaluation} mostram a necessidade de separar a execução técnica, a adesão e o benefício terapêutico. Estes resultados não são intercambiáveis e exigem comparadores e medidas próprios.
+
+Da articulação destas dimensões resulta uma oportunidade de investigação centrada na construção e avaliação de um percurso verificável entre dados, decisão e intervenção. O interesse do projeto reside em compreender sob que condições essa articulação funciona e acrescenta valor relativamente a uma política de referência, mantendo explícitas as limitações da informação utilizada.
+
+\subsection{Orientações para os requisitos da solução}
+\label{sec:chap3_requirementsFromEvidence}
+
+A Tabela~\ref{tab:evidenceRequirements} traduz os problemas identificados em orientações preliminares para a solução. Esta correspondência constitui uma síntese da revisão e deverá ser refinada na especificação de requisitos, considerando o acesso aos dispositivos, os utilizadores e o acompanhamento clínico disponíveis. Os critérios de verificação indicados não pressupõem que os respetivos resultados já tenham sido obtidos.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+	\caption{Relação entre a análise do estado da arte e as orientações para a solução}\label{tab:evidenceRequirements}\\
+	\toprule
+	\textbf{Problema identificado} & \textbf{Orientação para a solução} & \textbf{Forma de verificação proposta}\\ \midrule
+	\endfirsthead
+	\caption[]{Relação entre a análise do estado da arte e as orientações para a solução (continuação)}\\
+	\toprule
+	\textbf{Problema identificado} & \textbf{Orientação para a solução} & \textbf{Forma de verificação proposta}\\ \midrule
+	\endhead
+	\midrule\multicolumn{3}{r}{\textit{Continua na próxima página}}\\
+	\endfoot
+	\bottomrule
+	\endlastfoot
+	Indicadores com proveniência, granularidade e validade distintas. & Conservar a origem e os tempos disponíveis de cada registo; distinguir estimativas do dispositivo e informação do diário. & Inspeção de registos e testes de integração com dados completos, divergentes e em falta.\\ \midrule
+	Dados que podem chegar após a oportunidade de intervenção. & Utilizar apenas informação disponível no ponto de decisão e definir a sua validade temporal. & Reprodução de sequências com atrasos e verificação das entradas efetivamente usadas.\\ \midrule
+	Mecanismos de personalização nem sempre reconstituíveis. & Separar preparação de dados, previsão e política de intervenção; identificar as suas versões. & Reconstrução de decisões a partir dos dados, parâmetros e regras registados.\\ \midrule
+	Necessidade de conciliar adaptação com restrições de utilização. & Aplicar condições explícitas de elegibilidade, limites de contacto e opções admissíveis. & Testes das decisões perante períodos protegidos, preferências e indisponibilidade de dados.\\ \midrule
+	Diferença entre decidir, enviar e apresentar uma notificação. & Registar os eventos observáveis de execução e tratar pedidos expirados ou duplicados. & Medição dos atrasos observáveis e verificação do comportamento perante falhas.\\ \midrule
+	Resultados de interação distintos dos resultados do tratamento. & Definir medidas técnicas, de adesão e terapêuticas separadamente. & Comparação com uma versão de referência e interpretação ajustada ao desenho e à amostra.\\
+\end{xltabular}
+\endgroup
+
+Estas orientações favorecem a rastreabilidade entre o problema estudado e o comportamento implementado. Permitem também identificar decisões que dependem de validação posterior, como a seleção dos indicadores, a definição dos pontos de decisão e os limites de frequência das mensagens. A arquitetura deverá tornar essas opções explícitas, permitindo avaliá-las e alterá-las sem perder o registo das condições em que os resultados foram produzidos.
+
+\subsection{Delimitação do contributo e ligação às questões de investigação}
+\label{sec:chap3_dissertationContribution}
+
+O contributo proposto consiste em desenvolver e avaliar um protótipo de aplicação móvel de TCC-I que integre dados individuais e um mecanismo de decisão de intervenção com funcionamento documentado. A investigação deverá explicitar a tarefa atribuída à inteligência artificial e comparar o seu desempenho com uma alternativa de referência. A seleção de um método mais complexo dependerá de existirem dados e condições de avaliação que justifiquem a sua utilização.
+
+Relativamente à primeira questão de investigação, sobre qualidade do sono e adesão, a avaliação deverá identificar o que distingue a condição adaptativa da condição de referência. Se variarem simultaneamente o conteúdo e o momento, o resultado permitirá apreciar o conjunto dessa adaptação. Para estudar especificamente o momento de entrega, será necessário controlar as restantes diferenças relevantes. A dimensão e a duração do estudo determinarão se os resultados podem sustentar uma comparação de eficácia ou apenas uma análise exploratória de utilização e viabilidade.
+
+Relativamente à segunda questão, a expressão ``momentos mais adequados'' deverá ser convertida numa definição operacional verificável. Será necessário indicar quais as oportunidades consideradas, que dados estão disponíveis e qual a referência usada para avaliar a decisão. A identificação de um estado de sono, a previsão de recetividade e a seleção de uma intervenção deverão ser avaliadas de acordo com os seus objetivos. Um bom resultado numa destas tarefas não estabelece automaticamente a fiabilidade das restantes.
+
+Neste enquadramento, são esperados três resultados de engenharia: um protótipo que concretize a integração e a entrega de apoio; um mecanismo de decisão cuja lógica e condições de funcionamento possam ser inspecionadas; e uma avaliação que permita comparar alternativas e identificar limitações. A hipótese de melhoria face às recomendações fixas permanecerá sujeita aos resultados. A eventual ausência de vantagem deverá ser analisada em função dos dados, do método e do contexto de utilização, constituindo também informação relevante para delimitar a solução.
+
+O estado da arte fornece, assim, a base para especificar o problema tecnológico e justificar as escolhas do projeto. O capítulo seguinte deverá concretizar a metodologia de investigação, os requisitos, as decisões de implementação e o plano de avaliação, mantendo a correspondência entre as questões formuladas, o sistema desenvolvido e as conclusões que será possível retirar.

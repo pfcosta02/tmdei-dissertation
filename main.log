@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.10.13)  15 NOV 2026 15:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.10.13)  15 NOV 2026 23:57
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1686,7 +1686,7 @@ Package biblatex Info: Reference segment=0 on input line 121.
 \openout9 = `main.glsdefs'.
 
 )
-<frontmatter/assets/isep_logo.pdf, id=294, 8130.375pt x 993.7125pt>
+<frontmatter/assets/isep_logo.pdf, id=310, 8130.375pt x 993.7125pt>
 File: frontmatter/assets/isep_logo.pdf Graphic file (type pdf)
 <use frontmatter/assets/isep_logo.pdf>
 Package pdftex.def Info: frontmatter/assets/isep_logo.pdf  used on input line 1
@@ -1997,55 +1997,63 @@ er con-cretizada através de condições
 
 [40]
 
-[41] [42])
+[41] [42]
+
+[43]
+
+[44]
+
+[45])
 
 LaTeX Warning: Empty bibliography on input line 148.
 
 (appendices/appendixA.tex
 
-[43]
-
-[44
-
-]
+[46]
 Appendix A.
 )
 
-[45] (main.aux)
+[47
+
+] (main.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: AD14B4846E6EA9B393F96F2010C16F2B;18741.
+(rerunfilecheck)             Checksum: 185C9857581253FD83F7219B75A31D3E;20093.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 59752 strings out of 468130
- 1438416 string characters out of 5430632
- 2417453 words of memory out of 5000000
- 87360 multiletter control sequences out of 15000+600000
+ 59770 strings out of 468130
+ 1438726 string characters out of 5430632
+ 2417957 words of memory out of 5000000
+ 87370 multiletter control sequences out of 15000+600000
  716618 words of font info for 87 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  101i,20n,131p,2475b,2920s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pf
-b><C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pf
-b><C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb
-><C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pf
-b><C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pf
-b><C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb
-><C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><
-C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:
-/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/U
-sers/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/U
-sers/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmro10.pfb><C:/U
-sers/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/U
-sers/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb>
-Output written on main.pdf (67 pages, 550875 bytes).
+
+pdfTeX warning (dest): name{table.44.8} has been referenced but does not exist,
+ replaced by a fixed one
+
+<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb>
+<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb>
+<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><
+C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb>
+<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb>
+<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><
+C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:
+/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/U
+sers/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Use
+rs/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Use
+rs/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmro10.pfb><C:/Use
+rs/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Use
+rs/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb>
+Output written on main.pdf (69 pages, 565368 bytes).
 PDF statistics:
- 822 PDF objects out of 1000 (max. 8388607)
- 176 named destinations out of 1000 (max. 500000)
- 594 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 861 PDF objects out of 1000 (max. 8388607)
+ 184 named destinations out of 1000 (max. 500000)
+ 626 words of extra memory for PDF output out of 10000 (max. 10000000)
 
