@@ -1,0 +1,1545 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{aji2022}{article}{}{}
+      \name{author}{8}{}{%
+        {{un=0,uniquepart=base,hash=e14521a80fc305c6140c3dea6f4434a5}{%
+           family={Aji},
+           familyi={A\bibinitperiod},
+           given={Melissa},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3ad615bb23ddb7eaf3b2e30b4b14e000}{%
+           family={Glozier},
+           familyi={G\bibinitperiod},
+           given={Nick},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7044c4f2268c2f642a6f2066efd186e6}{%
+           family={Bartlett},
+           familyi={B\bibinitperiod},
+           given={Delwyn\bibnamedelima J.},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3e4d5970746fca840473be59aba01892}{%
+           family={Grunstein},
+           familyi={G\bibinitperiod},
+           given={Ronald\bibnamedelima R.},
+           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5a77ff3887a9d77447ac652806d4f991}{%
+           family={Calvo},
+           familyi={C\bibinitperiod},
+           given={Rafael\bibnamedelima A.},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=40da4868e9fb4544be5d4319ea0bd59d}{%
+           family={Marshall},
+           familyi={M\bibinitperiod},
+           given={Nathaniel\bibnamedelima S.},
+           giveni={N\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=160ec46c04abd6f5b2622ff7c3e49df8}{%
+           family={White},
+           familyi={W\bibinitperiod},
+           given={David\bibnamedelima P.},
+           giveni={D\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9bdab3d6af46b78b6e76a7fa0d73ec8c}{%
+           family={Gordon},
+           familyi={G\bibinitperiod},
+           given={Christopher},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ff218f5a96689422bc26cb8079c8fc20}
+      \strng{fullhash}{4cb10b89c753482996c3c2a6471e54f5}
+      \strng{fullhashraw}{4cb10b89c753482996c3c2a6471e54f5}
+      \strng{bibnamehash}{997c3437defd3b5a1f99d19685d99c71}
+      \strng{authorbibnamehash}{997c3437defd3b5a1f99d19685d99c71}
+      \strng{authornamehash}{ff218f5a96689422bc26cb8079c8fc20}
+      \strng{authorfullhash}{4cb10b89c753482996c3c2a6471e54f5}
+      \strng{authorfullhashraw}{4cb10b89c753482996c3c2a6471e54f5}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Behavioral Sleep Medicine}
+      \field{number}{5}
+      \field{title}{The Effectiveness of Digital Insomnia Treatment with Adjunctive Wearable Technology: A Pilot Randomized Controlled Trial}
+      \field{volume}{20}
+      \field{year}{2022}
+      \field{pages}{570\bibrangedash 583}
+      \range{pages}{14}
+      \verb{doi}
+      \verb 10.1080/15402002.2021.1967157
+      \endverb
+    \endentry
+    \entry{acm2018}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=849731f4f6c962ebf3a016a8b55f644f}{%
+           family={{Association for Computing Machinery}},
+           familyi={A\bibinitperiod}}}%
+      }
+      \name{shortauthor}{1}{}{%
+        {{un=0,uniquepart=base,hash=0d8f980802951b40c8fa9e3d5de6d587}{%
+           family={ACM},
+           familyi={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{0d8f980802951b40c8fa9e3d5de6d587}
+      \strng{fullhash}{849731f4f6c962ebf3a016a8b55f644f}
+      \strng{fullhashraw}{849731f4f6c962ebf3a016a8b55f644f}
+      \strng{bibnamehash}{0d8f980802951b40c8fa9e3d5de6d587}
+      \strng{authorbibnamehash}{849731f4f6c962ebf3a016a8b55f644f}
+      \strng{authornamehash}{849731f4f6c962ebf3a016a8b55f644f}
+      \strng{authorfullhash}{849731f4f6c962ebf3a016a8b55f644f}
+      \strng{authorfullhashraw}{849731f4f6c962ebf3a016a8b55f644f}
+      \strng{shortauthorbibnamehash}{0d8f980802951b40c8fa9e3d5de6d587}
+      \strng{shortauthornamehash}{0d8f980802951b40c8fa9e3d5de6d587}
+      \strng{shortauthorfullhash}{0d8f980802951b40c8fa9e3d5de6d587}
+      \strng{shortauthorfullhashraw}{0d8f980802951b40c8fa9e3d5de6d587}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{shortauthor}
+      \field{labeltitlesource}{title}
+      \field{title}{{ACM} Code of Ethics and Professional Conduct}
+      \field{year}{2018}
+      \verb{urlraw}
+      \verb https://www.acm.org/code-of-ethics
+      \endverb
+      \verb{url}
+      \verb https://www.acm.org/code-of-ethics
+      \endverb
+    \endentry
+    \entry{benjafield2025}{article}{}{}
+      \name{author}{9}{}{%
+        {{un=0,uniquepart=base,hash=93c64d68ec8e6de8ca644ab693b2ac36}{%
+           family={Benjafield},
+           familyi={B\bibinitperiod},
+           given={Adam\bibnamedelima V.},
+           giveni={A\bibinitperiod\bibinitdelim V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=971b9bede8c90f11f01f9246240396ca}{%
+           family={Sert\bibnamedelima Kuniyoshi},
+           familyi={S\bibinitperiod\bibinitdelim K\bibinitperiod},
+           given={Fatima\bibnamedelima H},
+           giveni={F\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5bd1e6ab69540cd562dd9b6113dfdd95}{%
+           family={Malhotra},
+           familyi={M\bibinitperiod},
+           given={Atul},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3f9800b723ca99bad23c7cb449eb0463}{%
+           family={Martin},
+           familyi={M\bibinitperiod},
+           given={Jennifer\bibnamedelima L.},
+           giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=823aca7d19eb6845185f4cdd09362edf}{%
+           family={Morin},
+           familyi={M\bibinitperiod},
+           given={Charles\bibnamedelima M.},
+           giveni={C\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e08bfead8af99d88da03b8dcea5b69f3}{%
+           family={Maurer},
+           familyi={M\bibinitperiod},
+           given={Leonie\bibnamedelima F.},
+           giveni={L\bibinitperiod\bibinitdelim F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=56d73a29670a2f581aeac915817970f7}{%
+           family={Cistulli},
+           familyi={C\bibinitperiod},
+           given={Peter\bibnamedelima A.},
+           giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=649b8357426e02476362af250b33b629}{%
+           family={Pépin},
+           familyi={P\bibinitperiod},
+           given={Jean-Louis},
+           giveni={J\bibinithyphendelim L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b0a8d4faa8dfc6bb27b00c4b58541a37}{%
+           family={Wickwire},
+           familyi={W\bibinitperiod},
+           given={Emerson\bibnamedelima M.},
+           giveni={E\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{6345ae2d942441424fc2ca749063d4b9}
+      \strng{fullhash}{228eda13fa25f903e95c2480688e9992}
+      \strng{fullhashraw}{228eda13fa25f903e95c2480688e9992}
+      \strng{bibnamehash}{4a7667239f8032374ac331e59f92190b}
+      \strng{authorbibnamehash}{4a7667239f8032374ac331e59f92190b}
+      \strng{authornamehash}{6345ae2d942441424fc2ca749063d4b9}
+      \strng{authorfullhash}{228eda13fa25f903e95c2480688e9992}
+      \strng{authorfullhashraw}{228eda13fa25f903e95c2480688e9992}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Sleep Medicine Reviews}
+      \field{title}{Estimation of the global prevalence and burden of insomnia: a systematic literature review-based analysis}
+      \field{volume}{82}
+      \field{year}{2025}
+      \field{pages}{102121}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.smrv.2025.102121
+      \endverb
+    \endentry
+    \entry{chinoy2021}{article}{}{}
+      \name{author}{10}{}{%
+        {{un=0,uniquepart=base,hash=deb59ab55fa98a7eda8d40929768a64f}{%
+           family={Chinoy},
+           familyi={C\bibinitperiod},
+           given={Evan\bibnamedelima D},
+           giveni={E\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2090b30b9e93a74ffa9239d92e5e8518}{%
+           family={Cuellar},
+           familyi={C\bibinitperiod},
+           given={Joseph\bibnamedelima A},
+           giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c1e602cc9d74c0b8e77cf50dbdf14d6c}{%
+           family={Huwa},
+           familyi={H\bibinitperiod},
+           given={Kirbie\bibnamedelima E},
+           giveni={K\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=51e82a7458403d34afd5f40ec7355b40}{%
+           family={Jameson},
+           familyi={J\bibinitperiod},
+           given={Jason\bibnamedelima T},
+           giveni={J\bibinitperiod\bibinitdelim T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1512197aa936c73e40135a85bd0da5c7}{%
+           family={Watson},
+           familyi={W\bibinitperiod},
+           given={Catherine\bibnamedelima H},
+           giveni={C\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2a61063d4dbd305cdefff01d4f9cff3a}{%
+           family={Bessman},
+           familyi={B\bibinitperiod},
+           given={Sara\bibnamedelima C},
+           giveni={S\bibinitperiod\bibinitdelim C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f24ac889e527868c9d82ebce640db4cb}{%
+           family={Hirsch},
+           familyi={H\bibinitperiod},
+           given={Dale\bibnamedelima A},
+           giveni={D\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b1ebafb41d509b8b72f3cd54eb554109}{%
+           family={Cooper},
+           familyi={C\bibinitperiod},
+           given={Adam\bibnamedelima D},
+           giveni={A\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7b7ee9d59efdb49ca80f1381cb7fcd04}{%
+           family={Drummond},
+           familyi={D\bibinitperiod},
+           given={Sean\bibnamedelimb P\bibnamedelima A},
+           giveni={S\bibinitperiod\bibinitdelim P\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6cafc4023cc29e31249fcc2c50abaa23}{%
+           family={Markwald},
+           familyi={M\bibinitperiod},
+           given={Rachel\bibnamedelima R},
+           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d7c56e0421e9f7c95afaaa53708075c4}
+      \strng{fullhash}{3c09f7111972c784220a6d8ab6fb4f88}
+      \strng{fullhashraw}{3c09f7111972c784220a6d8ab6fb4f88}
+      \strng{bibnamehash}{acf0f9dbaf259059e779d8a1af6d8ac6}
+      \strng{authorbibnamehash}{acf0f9dbaf259059e779d8a1af6d8ac6}
+      \strng{authornamehash}{d7c56e0421e9f7c95afaaa53708075c4}
+      \strng{authorfullhash}{3c09f7111972c784220a6d8ab6fb4f88}
+      \strng{authorfullhashraw}{3c09f7111972c784220a6d8ab6fb4f88}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Sleep}
+      \field{number}{5}
+      \field{title}{Performance of seven consumer sleep-tracking devices compared with polysomnography}
+      \field{volume}{44}
+      \field{year}{2021}
+      \field{pages}{zsaa291}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1093/sleep/zsaa291
+      \endverb
+    \endentry
+    \entry{cnpd2018}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=b865f919d86288964351e13865f9db87}{%
+           family={{Comissão Nacional de Proteção de Dados}},
+           familyi={C\bibinitperiod}}}%
+      }
+      \name{shortauthor}{1}{}{%
+        {{un=0,uniquepart=base,hash=873fd16ba9d60671a653abede7b96739}{%
+           family={CNPD},
+           familyi={C\bibinitperiod}}}%
+      }
+      \strng{namehash}{873fd16ba9d60671a653abede7b96739}
+      \strng{fullhash}{b865f919d86288964351e13865f9db87}
+      \strng{fullhashraw}{b865f919d86288964351e13865f9db87}
+      \strng{bibnamehash}{873fd16ba9d60671a653abede7b96739}
+      \strng{authorbibnamehash}{b865f919d86288964351e13865f9db87}
+      \strng{authornamehash}{b865f919d86288964351e13865f9db87}
+      \strng{authorfullhash}{b865f919d86288964351e13865f9db87}
+      \strng{authorfullhashraw}{b865f919d86288964351e13865f9db87}
+      \strng{shortauthorbibnamehash}{873fd16ba9d60671a653abede7b96739}
+      \strng{shortauthornamehash}{873fd16ba9d60671a653abede7b96739}
+      \strng{shortauthorfullhash}{873fd16ba9d60671a653abede7b96739}
+      \strng{shortauthorfullhashraw}{873fd16ba9d60671a653abede7b96739}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{shortauthor}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Diário da República, 2.ª série}
+      \field{title}{Regulamento n.º 798/2018}
+      \field{year}{2018}
+      \verb{urlraw}
+      \verb https://diariodarepublica.pt/dr/detalhe/regulamento/798-2018-117182365
+      \endverb
+      \verb{url}
+      \verb https://diariodarepublica.pt/dr/detalhe/regulamento/798-2018-117182365
+      \endverb
+    \endentry
+    \entry{edinger2021}{article}{}{}
+      \name{author}{12}{}{%
+        {{un=0,uniquepart=base,hash=5d2feaec86445ad422cd699e4368490a}{%
+           family={Edinger},
+           familyi={E\bibinitperiod},
+           given={Jack\bibnamedelima D.},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d0d1315670fbb6ad7272e824f0987710}{%
+           family={Arnedt},
+           familyi={A\bibinitperiod},
+           given={J.\bibnamedelimi Todd},
+           giveni={J\bibinitperiod\bibinitdelim T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5340bad19a0d3be15ef26b5910c2dd79}{%
+           family={Bertisch},
+           familyi={B\bibinitperiod},
+           given={Suzanne\bibnamedelima M.},
+           giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7ba85f3335941e5f8bb88ff5b7afcaf8}{%
+           family={Carney},
+           familyi={C\bibinitperiod},
+           given={Colleen\bibnamedelima E.},
+           giveni={C\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e529228dc9414623dfae73e17d39d645}{%
+           family={Harrington},
+           familyi={H\bibinitperiod},
+           given={John\bibnamedelima J.},
+           giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=92b5769172e31aea84f2096537cb1341}{%
+           family={Lichstein},
+           familyi={L\bibinitperiod},
+           given={Kenneth\bibnamedelima L.},
+           giveni={K\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bedee961731c0738559e0571909207c6}{%
+           family={Sateia},
+           familyi={S\bibinitperiod},
+           given={Michael\bibnamedelima J.},
+           giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=03df0f7d320159ce7d92c5bca5833c53}{%
+           family={Troxel},
+           familyi={T\bibinitperiod},
+           given={Wendy\bibnamedelima M.},
+           giveni={W\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=243ab10083ead0f66387692ecaa23f74}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Eric\bibnamedelima S.},
+           giveni={E\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=893b4dc6e445013b447705c38ab8a946}{%
+           family={Kazmi},
+           familyi={K\bibinitperiod},
+           given={Uzma},
+           giveni={U\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1e4b193d1e5a6c63264880ddbd838053}{%
+           family={Heald},
+           familyi={H\bibinitperiod},
+           given={Jonathan\bibnamedelima L.},
+           giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3f9800b723ca99bad23c7cb449eb0463}{%
+           family={Martin},
+           familyi={M\bibinitperiod},
+           given={Jennifer\bibnamedelima L.},
+           giveni={J\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{114e546b25c6fe407e529db3032cf721}
+      \strng{fullhash}{f1f0bff8d9291415747b3c04067e8018}
+      \strng{fullhashraw}{f1f0bff8d9291415747b3c04067e8018}
+      \strng{bibnamehash}{425873328d23f6ae9ff949e82271d0bd}
+      \strng{authorbibnamehash}{425873328d23f6ae9ff949e82271d0bd}
+      \strng{authornamehash}{114e546b25c6fe407e529db3032cf721}
+      \strng{authorfullhash}{f1f0bff8d9291415747b3c04067e8018}
+      \strng{authorfullhashraw}{f1f0bff8d9291415747b3c04067e8018}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Clinical Sleep Medicine}
+      \field{number}{2}
+      \field{title}{Behavioral and psychological treatments for chronic insomnia disorder in adults: an American Academy of Sleep Medicine clinical practice guideline}
+      \field{volume}{17}
+      \field{year}{2021}
+      \field{pages}{255\bibrangedash 262}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.5664/jcsm.8986
+      \endverb
+    \endentry
+    \entry{eldridge2016}{article}{}{}
+      \name{author}{7}{}{%
+        {{un=0,uniquepart=base,hash=3181eb7fc98447dccbef749e857e8719}{%
+           family={Eldridge},
+           familyi={E\bibinitperiod},
+           given={Sandra\bibnamedelima M},
+           giveni={S\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c3bb1e71515ce520125d62b63bdd792f}{%
+           family={Chan},
+           familyi={C\bibinitperiod},
+           given={Claire\bibnamedelima L},
+           giveni={C\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9851a07c79b4a7257312e7e7494b525c}{%
+           family={Campbell},
+           familyi={C\bibinitperiod},
+           given={Michael\bibnamedelima J},
+           giveni={M\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6c411df7f8280f32539ff8543ebcd942}{%
+           family={Bond},
+           familyi={B\bibinitperiod},
+           given={Christine\bibnamedelima M},
+           giveni={C\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5c35d94dfccf63c74962d63e7d8dbf86}{%
+           family={Hopewell},
+           familyi={H\bibinitperiod},
+           given={Sally},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=39fd7e8f1e631eec01cfde4ae9178364}{%
+           family={Thabane},
+           familyi={T\bibinitperiod},
+           given={Lehana},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3adff6456af4a0b4b788b3fcccf4aef1}{%
+           family={Lancaster},
+           familyi={L\bibinitperiod},
+           given={Gillian\bibnamedelima A},
+           giveni={G\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{941cdc3a07ffe08c2f91a527b230f7a9}
+      \strng{fullhash}{039bc1daf0ccc06279f203c167c6b7de}
+      \strng{fullhashraw}{039bc1daf0ccc06279f203c167c6b7de}
+      \strng{bibnamehash}{039bc1daf0ccc06279f203c167c6b7de}
+      \strng{authorbibnamehash}{039bc1daf0ccc06279f203c167c6b7de}
+      \strng{authornamehash}{941cdc3a07ffe08c2f91a527b230f7a9}
+      \strng{authorfullhash}{039bc1daf0ccc06279f203c167c6b7de}
+      \strng{authorfullhashraw}{039bc1daf0ccc06279f203c167c6b7de}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{BMJ}
+      \field{title}{{CONSORT} 2010 statement: extension to randomised pilot and feasibility trials}
+      \field{volume}{355}
+      \field{year}{2016}
+      \field{pages}{i5239}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1136/bmj.i5239
+      \endverb
+    \endentry
+    \entry{hevner2004}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=e054261c7f1739e1ba1db0a45e385c1b}{%
+           family={Hevner},
+           familyi={H\bibinitperiod},
+           given={Alan\bibnamedelima R.},
+           giveni={A\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5aec260b5b1381edc4b8ff6755f2d543}{%
+           family={March},
+           familyi={M\bibinitperiod},
+           given={Salvatore\bibnamedelima T.},
+           giveni={S\bibinitperiod\bibinitdelim T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c518c214dc9e77148493e9ea47f505ab}{%
+           family={Park},
+           familyi={P\bibinitperiod},
+           given={Jinsoo},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=65565df90d4793da7a2f20e5e1b07345}{%
+           family={Ram},
+           familyi={R\bibinitperiod},
+           given={Sudha},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{77b3350005135e016e7a83431f326d8f}
+      \strng{fullhash}{b163bef761d9a2c79a3d232595321775}
+      \strng{fullhashraw}{b163bef761d9a2c79a3d232595321775}
+      \strng{bibnamehash}{b163bef761d9a2c79a3d232595321775}
+      \strng{authorbibnamehash}{b163bef761d9a2c79a3d232595321775}
+      \strng{authornamehash}{77b3350005135e016e7a83431f326d8f}
+      \strng{authorfullhash}{b163bef761d9a2c79a3d232595321775}
+      \strng{authorfullhashraw}{b163bef761d9a2c79a3d232595321775}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{MIS} Quarterly}
+      \field{number}{1}
+      \field{title}{Design Science in Information Systems Research}
+      \field{volume}{28}
+      \field{year}{2004}
+      \field{pages}{75\bibrangedash 106}
+      \range{pages}{32}
+      \verb{doi}
+      \verb 10.2307/25148625
+      \endverb
+    \endentry
+    \entry{klasnja2015}{article}{}{}
+      \name{author}{7}{}{%
+        {{un=0,uniquepart=base,hash=cab280576e35cd44f4acdd5e275ea25a}{%
+           family={Klasnja},
+           familyi={K\bibinitperiod},
+           given={Predrag},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3f16ffdc0c38e5467ca38620f0256edf}{%
+           family={Hekler},
+           familyi={H\bibinitperiod},
+           given={Eric\bibnamedelima B.},
+           giveni={E\bibinitperiod\bibinitdelim B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2b37d9ef3fde25d93ff42d77cc4893cd}{%
+           family={Shiffman},
+           familyi={S\bibinitperiod},
+           given={Saul},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f551f4df6b727289e225343a679ca7ab}{%
+           family={Boruvka},
+           familyi={B\bibinitperiod},
+           given={Audrey},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a515fe08452bdaec9282732e1a703310}{%
+           family={Almirall},
+           familyi={A\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a058047d41fd668947f40cdb2cd457a4}{%
+           family={Tewari},
+           familyi={T\bibinitperiod},
+           given={Ambuj},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=28d786f56b011749e9a7f148bbbd319d}{%
+           family={Murphy},
+           familyi={M\bibinitperiod},
+           given={Susan\bibnamedelima A.},
+           giveni={S\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{8bb8bfb7659231101f9a4f5d5aa07649}
+      \strng{fullhash}{32200c61f3c79b21493e8b4fe33c16ab}
+      \strng{fullhashraw}{32200c61f3c79b21493e8b4fe33c16ab}
+      \strng{bibnamehash}{32200c61f3c79b21493e8b4fe33c16ab}
+      \strng{authorbibnamehash}{32200c61f3c79b21493e8b4fe33c16ab}
+      \strng{authornamehash}{8bb8bfb7659231101f9a4f5d5aa07649}
+      \strng{authorfullhash}{32200c61f3c79b21493e8b4fe33c16ab}
+      \strng{authorfullhashraw}{32200c61f3c79b21493e8b4fe33c16ab}
+      \field{sortinit}{K}
+      \field{sortinithash}{c02bf6bff1c488450c352b40f5d853ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Health Psychology}
+      \field{number}{Suppl}
+      \field{title}{Microrandomized trials: An experimental design for developing just-in-time adaptive interventions}
+      \field{volume}{34}
+      \field{year}{2015}
+      \field{pages}{1220\bibrangedash 1228}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1037/hea0000305
+      \endverb
+    \endentry
+    \entry{liao2020}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=f267aed8da13ec806df41f04b8caf9f5}{%
+           family={Liao},
+           familyi={L\bibinitperiod},
+           given={Peng},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=da752ae3dcc4eeda32390d88a61e8ace}{%
+           family={Greenewald},
+           familyi={G\bibinitperiod},
+           given={Kristjan},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cab280576e35cd44f4acdd5e275ea25a}{%
+           family={Klasnja},
+           familyi={K\bibinitperiod},
+           given={Predrag},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b3a1d8817f2ba338f037a602d368d529}{%
+           family={Murphy},
+           familyi={M\bibinitperiod},
+           given={Susan},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{3b70e067edea71655103081bebe34a36}
+      \strng{fullhash}{05bc6be7d986740308e480336a93629b}
+      \strng{fullhashraw}{05bc6be7d986740308e480336a93629b}
+      \strng{bibnamehash}{05bc6be7d986740308e480336a93629b}
+      \strng{authorbibnamehash}{05bc6be7d986740308e480336a93629b}
+      \strng{authornamehash}{3b70e067edea71655103081bebe34a36}
+      \strng{authorfullhash}{05bc6be7d986740308e480336a93629b}
+      \strng{authorfullhashraw}{05bc6be7d986740308e480336a93629b}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies}
+      \field{number}{1}
+      \field{title}{Personalized HeartSteps: A Reinforcement Learning Algorithm for Optimizing Physical Activity}
+      \field{volume}{4}
+      \field{year}{2020}
+      \field{pages}{1\bibrangedash 22}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.1145/3381007
+      \endverb
+    \endentry
+    \entry{mishra2021}{article}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=0c699939abde863d7b472b24891f896d}{%
+           family={Mishra},
+           familyi={M\bibinitperiod},
+           given={Varun},
+           giveni={V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8a0b6304e0259a07c6e8c9619ad4bdd8}{%
+           family={Künzler},
+           familyi={K\bibinitperiod},
+           given={Florian},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=557869164d6c993c8e1894884467c95c}{%
+           family={Kramer},
+           familyi={K\bibinitperiod},
+           given={Jan-Niklas},
+           giveni={J\bibinithyphendelim N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e54935551ada74d38599fc2a0ea49aa6}{%
+           family={Fleisch},
+           familyi={F\bibinitperiod},
+           given={Elgar},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0cfdd34b311e6e8f2883f1d69a3ccde7}{%
+           family={Kowatsch},
+           familyi={K\bibinitperiod},
+           given={Tobias},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0cc88097ddf386920be694cfc23fa136}{%
+           family={Kotz},
+           familyi={K\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{a441330f2aed33812ef5fbfa731d3834}
+      \strng{fullhash}{6944a98939d57771d60589d87c50ed96}
+      \strng{fullhashraw}{6944a98939d57771d60589d87c50ed96}
+      \strng{bibnamehash}{6944a98939d57771d60589d87c50ed96}
+      \strng{authorbibnamehash}{6944a98939d57771d60589d87c50ed96}
+      \strng{authornamehash}{a441330f2aed33812ef5fbfa731d3834}
+      \strng{authorfullhash}{6944a98939d57771d60589d87c50ed96}
+      \strng{authorfullhashraw}{6944a98939d57771d60589d87c50ed96}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies}
+      \field{number}{2}
+      \field{title}{Detecting Receptivity for mHealth Interventions in the Natural Environment}
+      \field{volume}{5}
+      \field{year}{2021}
+      \field{pages}{1\bibrangedash 24}
+      \range{pages}{24}
+      \verb{doi}
+      \verb 10.1145/3463492
+      \endverb
+    \endentry
+    \entry{nahumshani2018}{article}{}{}
+      \name{author}{7}{}{%
+        {{un=0,uniquepart=base,hash=ac81cdf5325abd99b918fa5d6edfe29d}{%
+           family={Nahum-Shani},
+           familyi={N\bibinithyphendelim S\bibinitperiod},
+           given={Inbal},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=65fdb2bc6d0f5b4274ca8b94158a1509}{%
+           family={Smith},
+           familyi={S\bibinitperiod},
+           given={Shawna\bibnamedelima N},
+           giveni={S\bibinitperiod\bibinitdelim N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7e6475243e8dad02eaa39a2309450142}{%
+           family={Spring},
+           familyi={S\bibinitperiod},
+           given={Bonnie\bibnamedelima J},
+           giveni={B\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=84c53770f3aebbb2ccea5b19140ffb46}{%
+           family={Collins},
+           familyi={C\bibinitperiod},
+           given={Linda\bibnamedelima M},
+           giveni={L\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=33991bffc03e50602ef701d20c68da7b}{%
+           family={Witkiewitz},
+           familyi={W\bibinitperiod},
+           given={Katie},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a058047d41fd668947f40cdb2cd457a4}{%
+           family={Tewari},
+           familyi={T\bibinitperiod},
+           given={Ambuj},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=28d786f56b011749e9a7f148bbbd319d}{%
+           family={Murphy},
+           familyi={M\bibinitperiod},
+           given={Susan\bibnamedelima A},
+           giveni={S\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{3af42e0e14099b8b6f961381d5084da2}
+      \strng{fullhash}{088c9e78476788009b26678ac08d9fd0}
+      \strng{fullhashraw}{088c9e78476788009b26678ac08d9fd0}
+      \strng{bibnamehash}{088c9e78476788009b26678ac08d9fd0}
+      \strng{authorbibnamehash}{088c9e78476788009b26678ac08d9fd0}
+      \strng{authornamehash}{3af42e0e14099b8b6f961381d5084da2}
+      \strng{authorfullhash}{088c9e78476788009b26678ac08d9fd0}
+      \strng{authorfullhashraw}{088c9e78476788009b26678ac08d9fd0}
+      \field{sortinit}{N}
+      \field{sortinithash}{22369a73d5f88983a108b63f07f37084}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Annals of Behavioral Medicine}
+      \field{number}{6}
+      \field{title}{Just-in-Time Adaptive Interventions ({JITAIs}) in Mobile Health: Key Components and Design Principles for Ongoing Health Behavior Support}
+      \field{volume}{52}
+      \field{year}{2018}
+      \field{pages}{446\bibrangedash 462}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.1007/s12160-016-9830-8
+      \endverb
+    \endentry
+    \entry{rgpd2016}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=2d950ad28e8d3c64959d44802e0a0515}{%
+           family={{Parlamento Europeu e Conselho da União Europeia}},
+           familyi={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{2d950ad28e8d3c64959d44802e0a0515}
+      \strng{fullhash}{2d950ad28e8d3c64959d44802e0a0515}
+      \strng{fullhashraw}{2d950ad28e8d3c64959d44802e0a0515}
+      \strng{bibnamehash}{2d950ad28e8d3c64959d44802e0a0515}
+      \strng{authorbibnamehash}{2d950ad28e8d3c64959d44802e0a0515}
+      \strng{authornamehash}{2d950ad28e8d3c64959d44802e0a0515}
+      \strng{authorfullhash}{2d950ad28e8d3c64959d44802e0a0515}
+      \strng{authorfullhashraw}{2d950ad28e8d3c64959d44802e0a0515}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{Jornal Oficial da União Europeia, L 119, 4 de maio de 2016, pp. 1--88}
+      \field{shorthand}{RGPD}
+      \field{title}{Regulamento ({UE}) 2016/679 relativo à proteção das pessoas singulares no que diz respeito ao tratamento de dados pessoais e à livre circulação desses dados (Regulamento Geral sobre a Proteção de Dados)}
+      \field{year}{2016}
+      \verb{urlraw}
+      \verb https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32016R0679
+      \endverb
+      \verb{url}
+      \verb https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32016R0679
+      \endverb
+    \endentry
+    \entry{peffers2007}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=3127efe8cdd4557b7228a8724f568529}{%
+           family={Peffers},
+           familyi={P\bibinitperiod},
+           given={Ken},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8b17b21a3e4c61d1302f46cba38c6e50}{%
+           family={Tuunanen},
+           familyi={T\bibinitperiod},
+           given={Tuure},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=33ad207ea3031c6d744a31f5bc43c547}{%
+           family={Rothenberger},
+           familyi={R\bibinitperiod},
+           given={Marcus\bibnamedelima A.},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=edf3e165ce4429b30d49e353a7d1417a}{%
+           family={Chatterjee},
+           familyi={C\bibinitperiod},
+           given={Samir},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4ccaed1d47a4875e5f027cdf2d20bbca}
+      \strng{fullhash}{0d82c455b50c2b184d97697dac2e8660}
+      \strng{fullhashraw}{0d82c455b50c2b184d97697dac2e8660}
+      \strng{bibnamehash}{0d82c455b50c2b184d97697dac2e8660}
+      \strng{authorbibnamehash}{0d82c455b50c2b184d97697dac2e8660}
+      \strng{authornamehash}{4ccaed1d47a4875e5f027cdf2d20bbca}
+      \strng{authorfullhash}{0d82c455b50c2b184d97697dac2e8660}
+      \strng{authorfullhashraw}{0d82c455b50c2b184d97697dac2e8660}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Management Information Systems}
+      \field{number}{3}
+      \field{title}{A Design Science Research Methodology for Information Systems Research}
+      \field{volume}{24}
+      \field{year}{2007}
+      \field{pages}{45\bibrangedash 77}
+      \range{pages}{33}
+      \verb{doi}
+      \verb 10.2753/mis0742-1222240302
+      \endverb
+    \endentry
+    \entry{pulantara2018}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=bd106d370f910998b7e8c98b9b268496}{%
+           family={Pulantara},
+           familyi={P\bibinitperiod},
+           given={I\bibnamedelima Wayan},
+           giveni={I\bibinitperiod\bibinitdelim W\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4936d23697a3badb61102fe5a1530d2a}{%
+           family={Parmanto},
+           familyi={P\bibinitperiod},
+           given={Bambang},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=160a098bba16e97a1560385347bc2a27}{%
+           family={Germain},
+           familyi={G\bibinitperiod},
+           given={Anne},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4cf827d44e6ae57e4fdf5e6eae289551}
+      \strng{fullhash}{b7458110f6888a68415dc0d735ca83b3}
+      \strng{fullhashraw}{b7458110f6888a68415dc0d735ca83b3}
+      \strng{bibnamehash}{b7458110f6888a68415dc0d735ca83b3}
+      \strng{authorbibnamehash}{b7458110f6888a68415dc0d735ca83b3}
+      \strng{authornamehash}{4cf827d44e6ae57e4fdf5e6eae289551}
+      \strng{authorfullhash}{b7458110f6888a68415dc0d735ca83b3}
+      \strng{authorfullhashraw}{b7458110f6888a68415dc0d735ca83b3}
+      \field{sortinit}{P}
+      \field{sortinithash}{ff3bcf24f47321b42cb156c2cc8a8422}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{JMIR Human Factors}
+      \field{number}{2}
+      \field{title}{Development of a Just-in-Time Adaptive mHealth Intervention for Insomnia: Usability Study}
+      \field{volume}{5}
+      \field{year}{2018}
+      \field{pages}{e21}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.2196/humanfactors.8905
+      \endverb
+    \endentry
+    \entry{riemann2023}{article}{}{}
+      \name{author}{45}{}{%
+        {{un=0,uniquepart=base,hash=c894e82973139f99ba6a1e5ab1b57bde}{%
+           family={Riemann},
+           familyi={R\bibinitperiod},
+           given={Dieter},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=498f08bab68eede6ed51b723be556427}{%
+           family={Espie},
+           familyi={E\bibinitperiod},
+           given={Colin\bibnamedelima A.},
+           giveni={C\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=347fa11cb715f7f3e2d4cc9f2c83f63d}{%
+           family={Altena},
+           familyi={A\bibinitperiod},
+           given={Ellemarije},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9df853293f5532357443c426bed87e1f}{%
+           family={Arnardottir},
+           familyi={A\bibinitperiod},
+           given={Erna\bibnamedelima Sif},
+           giveni={E\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4c08a54b3bfbfdebc6525e3837204d2f}{%
+           family={Baglioni},
+           familyi={B\bibinitperiod},
+           given={Chiara},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2522213d7f2aec5c9a9d740423dff385}{%
+           family={Bassetti},
+           familyi={B\bibinitperiod},
+           given={Claudio\bibnamedelimb L.\bibnamedelimi A.},
+           giveni={C\bibinitperiod\bibinitdelim L\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ad91a76561d8117b1e99ef13d8ab1ea4}{%
+           family={Bastien},
+           familyi={B\bibinitperiod},
+           given={Celyne},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8c6f3543e7a1cef52c69eb8dee54931a}{%
+           family={Berzina},
+           familyi={B\bibinitperiod},
+           given={Natalija},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b99b3633268260db0790890396e90fc0}{%
+           family={Bjorvatn},
+           familyi={B\bibinitperiod},
+           given={Bjørn},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e19a770a4737400bbae90e0caf96653e}{%
+           family={Dikeos},
+           familyi={D\bibinitperiod},
+           given={Dimitris},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=b9ea4d009c5ae28783fd3c60d029af0f}{%
+           family={Dolenc\bibnamedelima Groselj},
+           familyi={D\bibinitperiod\bibinitdelim G\bibinitperiod},
+           given={Leja},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5243404f443168af9d8e3f3f7e1c8d94}{%
+           family={Ellis},
+           familyi={E\bibinitperiod},
+           given={Jason\bibnamedelima G.},
+           giveni={J\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6d113146d5489930e582a6996702ae97}{%
+           family={Garcia-Borreguero},
+           familyi={G\bibinithyphendelim B\bibinitperiod},
+           given={Diego},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3f7976d699a775983ba824a98316ef8f}{%
+           family={Geoffroy},
+           familyi={G\bibinitperiod},
+           given={Pierre\bibnamedelima A.},
+           giveni={P\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=be4692208fee45661a3282ec997a4164}{%
+           family={Gjerstad},
+           familyi={G\bibinitperiod},
+           given={Michaela},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=958271c17c5bea2d8d08f0696e4295f8}{%
+           family={Gonçalves},
+           familyi={G\bibinitperiod},
+           given={Marta},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4ed012b776e0713df0e28f5619d0e908}{%
+           family={Hertenstein},
+           familyi={H\bibinitperiod},
+           given={Elisabeth},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=adfb7bb6ba71c3491302345844b208cb}{%
+           family={Hoedlmoser},
+           familyi={H\bibinitperiod},
+           given={Kerstin},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bdd767bfe2a3efcdb4ed03f9feb84251}{%
+           family={Hion},
+           familyi={H\bibinitperiod},
+           given={Tuuliki},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bc050a8dc9d4e72c08a80e76b279d7a1}{%
+           family={Holzinger},
+           familyi={H\bibinitperiod},
+           given={Brigitte},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=569252df6ac09ecadb3ba65139e3dce1}{%
+           family={Janku},
+           familyi={J\bibinitperiod},
+           given={Karolina},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=aab86e6c0b60cb1a3924cc0ca5d511b4}{%
+           family={Jansson-Fröjmark},
+           familyi={J\bibinithyphendelim F\bibinitperiod},
+           given={Markus},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=40cf9fc8b1d8a692dbeead25dc67f9c5}{%
+           family={Järnefelt},
+           familyi={J\bibinitperiod},
+           given={Heli},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6c4b2d2191520b78495066cf298298ee}{%
+           family={Jernelöv},
+           familyi={J\bibinitperiod},
+           given={Susanna},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a24480b0a46ff776ff05aff520d10ea8}{%
+           family={Jennum},
+           familyi={J\bibinitperiod},
+           given={Poul\bibnamedelima Jørgen},
+           giveni={P\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4943638faeebe710c2859adcae9178fd}{%
+           family={Khachatryan},
+           familyi={K\bibinitperiod},
+           given={Samson},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=01c582407fffa563522eab5e89b052d0}{%
+           family={Krone},
+           familyi={K\bibinitperiod},
+           given={Lukas},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f7f0037c083f82747efb774ba5b5d8fc}{%
+           family={Kyle},
+           familyi={K\bibinitperiod},
+           given={Simon\bibnamedelima D.},
+           giveni={S\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3a843310fc03ce18de1aac1cbeafce05}{%
+           family={Lancee},
+           familyi={L\bibinitperiod},
+           given={Jaap},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=820f4522a847d9c6ba9bf437a967db60}{%
+           family={Leger},
+           familyi={L\bibinitperiod},
+           given={Damien},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1fcbb7a456e6f2704fdefadc6351daf9}{%
+           family={Lupusor},
+           familyi={L\bibinitperiod},
+           given={Adrian},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1ee2273b632f9b4044d881b87e9b4664}{%
+           family={Marques},
+           familyi={M\bibinitperiod},
+           given={Daniel\bibnamedelima Ruivo},
+           giveni={D\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ed20508130028cfe2f75f8c2aa73cbf8}{%
+           family={Nissen},
+           familyi={N\bibinitperiod},
+           given={Christoph},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4056161d6c4168b274fe775fd31249ef}{%
+           family={Palagini},
+           familyi={P\bibinitperiod},
+           given={Laura},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8549dc5a5c94dab93103c49999942d5e}{%
+           family={Paunio},
+           familyi={P\bibinitperiod},
+           given={Tiina},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=447d70cd32d4da266ea987bbf1003bee}{%
+           family={Perogamvros},
+           familyi={P\bibinitperiod},
+           given={Lampros},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1e1dbe21ec9db6c35ddb2edc1de83417}{%
+           family={Pevernagie},
+           familyi={P\bibinitperiod},
+           given={Dirk},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f6466f3903cb31f0e65b638307aaf248}{%
+           family={Schabus},
+           familyi={S\bibinitperiod},
+           given={Manuel},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=eee3d4d25dd22409160a039309d9df34}{%
+           family={Shochat},
+           familyi={S\bibinitperiod},
+           given={Tamar},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8d9fd67b30cfe4059633b5ca6140628e}{%
+           family={Szentkiralyi},
+           familyi={S\bibinitperiod},
+           given={Andras},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ddec01406debb3bf6c00883849efbea3}{%
+           family={Van\bibnamedelima Someren},
+           familyi={V\bibinitperiod\bibinitdelim S\bibinitperiod},
+           given={Eus},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cf77eaa6df3e4eedc60fa476987ddc11}{%
+           family={Straten},
+           familyi={S\bibinitperiod},
+           given={Annemieke},
+           giveni={A\bibinitperiod},
+           givenun=0,
+           prefix={van},
+           prefixi={v\bibinitperiod},
+           prefixun=0}}%
+        {{un=0,uniquepart=base,hash=dcea49b242174913e29fbd3c02c9f051}{%
+           family={Wichniak},
+           familyi={W\bibinitperiod},
+           given={Adam},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=eb43b40ca8db6c1c1aac77d3e719cd74}{%
+           family={Verbraecken},
+           familyi={V\bibinitperiod},
+           given={Johan},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ea6580716581c369e059710833f8dfa7}{%
+           family={Spiegelhalder},
+           familyi={S\bibinitperiod},
+           given={Kai},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f098dc3e02eda76c352028847a5c39f9}
+      \strng{fullhash}{3f8fd6743fbc130311cdd3fe1f9a8ab5}
+      \strng{fullhashraw}{3f8fd6743fbc130311cdd3fe1f9a8ab5}
+      \strng{bibnamehash}{e6f156aec36db15eca894fb0630f2d84}
+      \strng{authorbibnamehash}{e6f156aec36db15eca894fb0630f2d84}
+      \strng{authornamehash}{f098dc3e02eda76c352028847a5c39f9}
+      \strng{authorfullhash}{3f8fd6743fbc130311cdd3fe1f9a8ab5}
+      \strng{authorfullhashraw}{3f8fd6743fbc130311cdd3fe1f9a8ab5}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Sleep Research}
+      \field{number}{6}
+      \field{title}{The European Insomnia Guideline: An update on the diagnosis and treatment of insomnia 2023}
+      \field{volume}{32}
+      \field{year}{2023}
+      \field{pages}{e14035}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1111/jsr.14035
+      \endverb
+    \endentry
+    \entry{ritterband2017}{article}{}{}
+      \name{author}{9}{}{%
+        {{un=0,uniquepart=base,hash=dab34e2a78a4c9b53d8ba100fb6fee9e}{%
+           family={Ritterband},
+           familyi={R\bibinitperiod},
+           given={Lee\bibnamedelima M.},
+           giveni={L\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a3d2efcd4ab72dbe7dbccca67a113fa5}{%
+           family={Thorndike},
+           familyi={T\bibinitperiod},
+           given={Frances\bibnamedelima P.},
+           giveni={F\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=77ac1612aee070ebbc1772fef7077259}{%
+           family={Ingersoll},
+           familyi={I\bibinitperiod},
+           given={Karen\bibnamedelima S.},
+           giveni={K\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0ca9e436f202e9055d00cd8f845e3416}{%
+           family={Lord},
+           familyi={L\bibinitperiod},
+           given={Holly\bibnamedelima R.},
+           giveni={H\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cab3dc728d345c4a579cd8e080f1d835}{%
+           family={Gonder-Frederick},
+           familyi={G\bibinithyphendelim F\bibinitperiod},
+           given={Linda},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6be108f00d044b629702d58e7caf82f8}{%
+           family={Frederick},
+           familyi={F\bibinitperiod},
+           given={Christina},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=dd1bb2fcecbedf7d2f2f8a89565592bb}{%
+           family={Quigg},
+           familyi={Q\bibinitperiod},
+           given={Mark\bibnamedelima S.},
+           giveni={M\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2e573e5178cddfea281a4bf998da8e2d}{%
+           family={Cohn},
+           familyi={C\bibinitperiod},
+           given={Wendy\bibnamedelima F.},
+           giveni={W\bibinitperiod\bibinitdelim F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=823aca7d19eb6845185f4cdd09362edf}{%
+           family={Morin},
+           familyi={M\bibinitperiod},
+           given={Charles\bibnamedelima M.},
+           giveni={C\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{234cde0673735eb9a1dbac69a833a86f}
+      \strng{fullhash}{8a368c7826fb186157b6a73167b10b49}
+      \strng{fullhashraw}{8a368c7826fb186157b6a73167b10b49}
+      \strng{bibnamehash}{fdd4b99b456935658a037d3a138948ae}
+      \strng{authorbibnamehash}{fdd4b99b456935658a037d3a138948ae}
+      \strng{authornamehash}{234cde0673735eb9a1dbac69a833a86f}
+      \strng{authorfullhash}{8a368c7826fb186157b6a73167b10b49}
+      \strng{authorfullhashraw}{8a368c7826fb186157b6a73167b10b49}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{JAMA Psychiatry}
+      \field{number}{1}
+      \field{title}{Effect of a Web-Based Cognitive Behavior Therapy for Insomnia Intervention With 1-Year Follow-up: A Randomized Clinical Trial}
+      \field{volume}{74}
+      \field{year}{2017}
+      \field{pages}{68\bibrangedash 75}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1001/jamapsychiatry.2016.3249
+      \endverb
+    \endentry
+    \entry{takeuchi2024}{article}{}{}
+      \name{author}{6}{}{%
+        {{un=0,uniquepart=base,hash=93caa5bd6621d48c9fff0ce9fbeb40e4}{%
+           family={Takeuchi},
+           familyi={T\bibinitperiod},
+           given={Hiroki},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9a904a2fea34995661d497cdddcca876}{%
+           family={Ishizawa},
+           familyi={I\bibinitperiod},
+           given={Tetsuro},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c19c10da88e6ccbde98739e8d00f282b}{%
+           family={Kishi},
+           familyi={K\bibinitperiod},
+           given={Akifumi},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=39c4702ac019bfe85af7afbf6e16e56f}{%
+           family={Nakamura},
+           familyi={N\bibinitperiod},
+           given={Toru},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9e0027397fde086993b1cd5802c55f16}{%
+           family={Yoshiuchi},
+           familyi={Y\bibinitperiod},
+           given={Kazuhiro},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=eab272f827af51d8e2d272cc3dbf5e13}{%
+           family={Yamamoto},
+           familyi={Y\bibinitperiod},
+           given={Yoshiharu},
+           giveni={Y\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{6595f772da1b0d5678ac7d807e52c33c}
+      \strng{fullhash}{16824144294453c2d32fbf974e8a6a4c}
+      \strng{fullhashraw}{16824144294453c2d32fbf974e8a6a4c}
+      \strng{bibnamehash}{16824144294453c2d32fbf974e8a6a4c}
+      \strng{authorbibnamehash}{16824144294453c2d32fbf974e8a6a4c}
+      \strng{authornamehash}{6595f772da1b0d5678ac7d807e52c33c}
+      \strng{authorfullhash}{16824144294453c2d32fbf974e8a6a4c}
+      \strng{authorfullhashraw}{16824144294453c2d32fbf974e8a6a4c}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Medical Internet Research}
+      \field{title}{Just-in-Time Adaptive Intervention for Stabilizing Sleep Hours of Japanese Workers: Microrandomized Trial}
+      \field{volume}{26}
+      \field{year}{2024}
+      \field{pages}{e49669}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.2196/49669
+      \endverb
+    \endentry
+    \entry{vedaa2020}{article}{}{}
+      \name{author}{13}{}{%
+        {{un=0,uniquepart=base,hash=6f827e9ae8701edb5913c9b783bc37c1}{%
+           family={Vedaa},
+           familyi={V\bibinitperiod},
+           given={Øystein},
+           giveni={Ø\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=011d640cfe5a48811c03e2b5b2c5aa9f}{%
+           family={Kallestad},
+           familyi={K\bibinitperiod},
+           given={Håvard},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=38d5dd2e3aa80482383748a73376b75b}{%
+           family={Scott},
+           familyi={S\bibinitperiod},
+           given={Jan},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=23e5b1dcaa8b771027f1c465c9c69f2e}{%
+           family={Smith},
+           familyi={S\bibinitperiod},
+           given={Otto\bibnamedelimb R\bibnamedelima F},
+           giveni={O\bibinitperiod\bibinitdelim R\bibinitperiod\bibinitdelim F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0943af259407104c1e3dfe741a03927a}{%
+           family={Pallesen},
+           familyi={P\bibinitperiod},
+           given={Ståle},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a9d52d9aabe860f53073a1d969999ad1}{%
+           family={Morken},
+           familyi={M\bibinitperiod},
+           given={Gunnar},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0ef6198747fbdd375f50398b038f2d6d}{%
+           family={Langsrud},
+           familyi={L\bibinitperiod},
+           given={Knut},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=06b66b20a95c1ae2627493ba414597e8}{%
+           family={Gehrman},
+           familyi={G\bibinitperiod},
+           given={Philip},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a3d2efcd4ab72dbe7dbccca67a113fa5}{%
+           family={Thorndike},
+           familyi={T\bibinitperiod},
+           given={Frances\bibnamedelima P},
+           giveni={F\bibinitperiod\bibinitdelim P\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=dab34e2a78a4c9b53d8ba100fb6fee9e}{%
+           family={Ritterband},
+           familyi={R\bibinitperiod},
+           given={Lee\bibnamedelima M},
+           giveni={L\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1cdaf5e359f849d56a810d2e3d41dae3}{%
+           family={Harvey},
+           familyi={H\bibinitperiod},
+           given={Allison\bibnamedelima G},
+           giveni={A\bibinitperiod\bibinitdelim G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=176a3207384f41d9973e8d0cb574284d}{%
+           family={Stiles},
+           familyi={S\bibinitperiod},
+           given={Tore},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=533beed52b76cef76127ec19fbda095b}{%
+           family={Sivertsen},
+           familyi={S\bibinitperiod},
+           given={Børge},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d894d325d92f34a736badf594583dd69}
+      \strng{fullhash}{eeac63f0e6bffaecd61a3b25b42200ae}
+      \strng{fullhashraw}{eeac63f0e6bffaecd61a3b25b42200ae}
+      \strng{bibnamehash}{0119e0d4725c5af1d70e5cf7c6b47174}
+      \strng{authorbibnamehash}{0119e0d4725c5af1d70e5cf7c6b47174}
+      \strng{authornamehash}{d894d325d92f34a736badf594583dd69}
+      \strng{authorfullhash}{eeac63f0e6bffaecd61a3b25b42200ae}
+      \strng{authorfullhashraw}{eeac63f0e6bffaecd61a3b25b42200ae}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Lancet Digital Health}
+      \field{number}{8}
+      \field{title}{Effects of digital cognitive behavioural therapy for insomnia on insomnia severity: a large-scale randomised controlled trial}
+      \field{volume}{2}
+      \field{year}{2020}
+      \field{pages}{e397\bibrangedash e406}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1016/s2589-7500(20)30135-7
+      \endverb
+    \endentry
+    \entry{wma2025}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=67da8f6294c823edc99f400c69520b90}{%
+           family={{World Medical Association}},
+           familyi={W\bibinitperiod}}}%
+      }
+      \name{shortauthor}{1}{}{%
+        {{un=0,uniquepart=base,hash=d954202506588335bc40071f1425e064}{%
+           family={WMA},
+           familyi={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{d954202506588335bc40071f1425e064}
+      \strng{fullhash}{67da8f6294c823edc99f400c69520b90}
+      \strng{fullhashraw}{67da8f6294c823edc99f400c69520b90}
+      \strng{bibnamehash}{d954202506588335bc40071f1425e064}
+      \strng{authorbibnamehash}{67da8f6294c823edc99f400c69520b90}
+      \strng{authornamehash}{67da8f6294c823edc99f400c69520b90}
+      \strng{authorfullhash}{67da8f6294c823edc99f400c69520b90}
+      \strng{authorfullhashraw}{67da8f6294c823edc99f400c69520b90}
+      \strng{shortauthorbibnamehash}{d954202506588335bc40071f1425e064}
+      \strng{shortauthornamehash}{d954202506588335bc40071f1425e064}
+      \strng{shortauthorfullhash}{d954202506588335bc40071f1425e064}
+      \strng{shortauthorfullhashraw}{d954202506588335bc40071f1425e064}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{shortauthor}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{{JAMA}}
+      \field{number}{1}
+      \field{title}{World Medical Association Declaration of Helsinki: Ethical Principles for Medical Research Involving Human Participants}
+      \field{volume}{333}
+      \field{year}{2025}
+      \field{pages}{71\bibrangedash 74}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.1001/jama.2024.21972
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

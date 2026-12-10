@@ -1,14 +1,25 @@
-\babel@toc {english}{}\relax 
+\babel@toc {portuguese}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {2.1}{\ignorespaces Componentes fundamentais de uma JITAI}}{16}{table.caption.59}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces Componentes fundamentais de uma JITAI}}{18}{table.caption.56}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {3.1}{\ignorespaces Conceitos de pesquisa}}{22}{table.caption.66}%
-\contentsline {table}{\numberline {3.2}{\ignorespaces Comparação das soluções digitais para o sono e a insónia}}{28}{table.28.2}%
-\contentsline {table}{\numberline {3.3}{\ignorespaces Caracterização tecnológica das soluções nas fontes consultadas}}{30}{table.30.3}%
-\contentsline {table}{\numberline {3.4}{\ignorespaces Critérios tecnológicos para comparar alternativas de integração}}{33}{table.33.4}%
-\contentsline {table}{\numberline {3.5}{\ignorespaces Evidência e implicações tecnológicas da integração de wearables}}{35}{table.35.5}%
-\contentsline {table}{\numberline {3.6}{\ignorespaces Comparação de métodos de personalização e decisão de intervenção}}{39}{table.39.6}%
-\contentsline {table}{\numberline {3.7}{\ignorespaces Níveis e indicadores propostos para avaliar a intervenção adaptativa}}{42}{table.42.7}%
-\contentsline {table}{\numberline {3.8}{\ignorespaces Relação entre a análise do estado da arte e as orientações para a solução}}{45}{table.44.8}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Conceitos de pesquisa}}{24}{table.caption.63}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Comparação das soluções digitais para o sono e a insónia}}{30}{table.30.2}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Caracterização tecnológica das soluções nas fontes consultadas}}{32}{table.32.3}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Critérios tecnológicos para comparar alternativas de integração}}{35}{table.35.4}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Evidência e implicações tecnológicas da integração de wearables}}{37}{table.37.5}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Comparação de métodos de personalização e decisão de intervenção}}{41}{table.41.6}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Níveis e indicadores propostos para avaliar a intervenção adaptativa}}{44}{table.44.7}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Relação entre a análise do estado da arte e as orientações para a solução}}{47}{table.47.8}%
 \addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Atividades da investigação em ciência do design aplicadas à dissertação}}{50}{table.49.1}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Premissas do protótipo e respetivo estado}}{51}{table.51.2}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Requisitos funcionais acrescentados para a investigação}}{53}{table.53.3}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Requisitos funcionais adiados}}{54}{table.54.4}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Faseamento dos requisitos selecionados}}{56}{table.55.5}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Critérios de aceitação dos requisitos críticos}}{57}{table.56.6}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Medidas da prova técnica e respetiva utilização na conceção}}{59}{table.59.7}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Plano de avaliação: unidade, referência e interpretação por questão.}}{64}{table.caption.139}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {A.1}{\ignorespaces Requisitos funcionais selecionados para o protótipo}}{67}{table.67.1}%
+\contentsline {table}{\numberline {A.2}{\ignorespaces Requisitos não funcionais aplicáveis ao protótipo}}{69}{table.69.2}%

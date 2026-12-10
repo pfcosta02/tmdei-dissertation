@@ -1,52 +1,83 @@
 % Chapter 1
-% 
+%
 \chapter{Introdução} % Main chapter title
 \label{chap:Chapter1} % For referencing the chapter elsewhere
 
 %-------------------------------------------------------------------------------
 %---------
 %
-\section{Contextualização} 
+\section{Contextualização}
 \label{sec:chap1_context} %For referencing this section elsewhere
 
-\section{Enquadramento do projeto} 
+A insónia caracteriza-se por dificuldades em iniciar ou manter o sono, ou por despertar precoce, apesar de existir oportunidade adequada para dormir, com repercussões no funcionamento diurno \parencite{riemann2023}. Numa estimativa global, \textcite{benjafield2025} apontam para uma prevalência de insónia clinicamente relevante de 16,2\% na população adulta. Em Portugal, \textcite{oliveira2024} identificaram dificuldades de sono autorreportadas em 42,9\% dos adultos inquiridos no Inquérito Nacional de Saúde de 2019; este valor abrange um conjunto amplo de queixas e não corresponde à prevalência de insónia diagnosticada. Ambas as estimativas indicam, ainda assim, que as dificuldades de sono afetam uma parte significativa da população.
+
+A terapia cognitivo-comportamental para a insónia (TCC-I) é recomendada como tratamento de primeira linha para a insónia crónica em adultos \parencite{riemann2023,edinger2021}. Combina psicoeducação, controlo de estímulos, restrição do tempo na cama, intervenção cognitiva e relaxamento, e exige a participação ativa da pessoa ao longo de várias semanas \parencite{walker2022}. A disponibilização por meios digitais permite alargar o acesso ao tratamento: num ensaio com 1~721 participantes, um programa automatizado de TCC-I digital reduziu mais a gravidade da insónia do que a educação sobre sono disponibilizada online \parencite{vedaa2020}.
+
+Grande parte da TCC-I decorre entre sessões, através de atividades como preencher o diário de sono ou pôr em prática uma estratégia acordada. Uma aplicação móvel pode apoiar estas tarefas com conteúdos e lembretes. Programas digitais estabelecidos já adaptam recomendações a partir do diário \parencite{espie2012,ritterband2017}, e o modelo das intervenções adaptativas no momento certo (\textit{Just-in-Time Adaptive Interventions}, JITAI) propõe que o apoio seja ajustado à necessidade e à disponibilidade da pessoa em cada momento \parencite{nahumshani2018}. Para que um lembrete seja útil, porém, não basta conhecer o conteúdo do programa: é necessário saber se a atividade ainda está por realizar, se os dados que justificam a sugestão já estão disponíveis e se o contacto respeita o repouso do utilizador.
+
+Os dispositivos vestíveis acrescentam estimativas recolhidas automaticamente ao longo de várias noites. Estas estimativas têm limitações, sobretudo na identificação da vigília \parencite{chinoy2021}, e a sua integração numa intervenção digital não garante, por si só, melhores resultados clínicos: num ensaio piloto, a adição de um dispositivo aumentou o preenchimento do diário, sem diferença estatisticamente significativa na evolução da gravidade da insónia \parencite{aji2022}. A forma como estes dados podem informar decisões sobre o conteúdo e o momento do apoio permanece, assim, uma questão em aberto.
+
+\section{Enquadramento do projeto}
 \label{sec:chap1_enquadramento} %For referencing this section elsewhere
 
-\section{Problema e motivação} 
+O trabalho é desenvolvido no âmbito do Mestrado em Engenharia Informática do Instituto Superior de Engenharia do Porto, na área de Engenharia de Software. Integra uma fase de preparação (PREPD), dedicada à revisão da literatura e ao planeamento, e uma fase de dissertação (DIMEI), destinada à implementação e avaliação do protótipo. A equipa de apoio clínico é constituída por um fisiologista do sono e um terapeuta ocupacional com formação em TCC-I. Compete a esta equipa definir o percurso de apoio, rever os conteúdos e acordar os critérios de elegibilidade, suspensão e encaminhamento. Esta participação no desenho do protocolo não pressupõe vigilância clínica contínua dos participantes.
+
+\section{Problema e motivação}
 \label{sec:chap1_problem} %For referencing this section elsewhere
 
-A disponibilização de CBT-I através de aplicações móveis permite apoiar a execução de atividades terapêuticas e a monitorização do sono. Existem soluções digitais personalizadas e estudos que integram wearables; permanece, contudo, relevante investigar como combinar dados individuais de sono e contexto com uma política de notificação ao utilizador adaptativa, e qual o benefício adicional face a uma política predefinida.
-O problema deste projeto consiste em conceber e avaliar um mecanismo que selecione recomendações de um percurso terapêutico definido e identifique oportunidades adequadas para as disponibilizar. As decisões devem considerar o histórico e o contexto do utilizador, a qualidade e o instante de disponibilidade dos dados e a possibilidade de adiar ou não enviar uma intervenção. A deteção de necessidade, a disponibilidade do utilizador e o benefício terapêutico constituem dimensões distintas.
-Os dados do smartwatch serão complementados por um diário de sono e, quando pertinente, por avaliações breves de contexto. As estimativas dos wearables não serão assumidas como medições clínicas de referência.
+A disponibilização de TCC-I através de aplicações móveis permite apoiar a execução de atividades terapêuticas e a monitorização do sono. Existem soluções digitais personalizadas e estudos que integram dispositivos vestíveis; permanece, contudo, relevante investigar como combinar dados individuais de sono e de contexto com uma política adaptativa de notificações, e qual o benefício adicional face a uma política predefinida.
 
-\section{Objetivos} 
+O problema deste projeto consiste em conceber e avaliar um mecanismo que selecione recomendações de um percurso terapêutico definido e identifique oportunidades adequadas para as disponibilizar. As decisões devem considerar o histórico e o contexto do utilizador, a qualidade e o instante de disponibilidade dos dados e a possibilidade de adiar ou não enviar uma intervenção. A deteção de necessidade, a disponibilidade do utilizador e o benefício terapêutico constituem dimensões distintas.
+
+Os dados do dispositivo vestível serão complementados pelo diário de sono, que constitui a fonte principal da experiência de sono do participante. As estimativas do dispositivo não serão assumidas como medições clínicas de referência, e nenhum contacto será feito durante o período de repouso.
+
+\section{Objetivos}
 \label{sec:chap1_objectives} %For referencing this section elsewhere
 
-Objetivo geral: desenvolver e avaliar um protótipo móvel de apoio à CBT-I que utilize dados de smartwatch e informação do utilizador para adaptar recomendações e o seu momento de entrega, investigando a fiabilidade técnica e o possível efeito na adesão e no sono.
+\textbf{Objetivo geral:} desenvolver e avaliar um protótipo móvel de apoio à TCC-I que utilize dados do diário de sono e de um dispositivo vestível para personalizar o conteúdo e o momento das recomendações, visando melhorar a adesão à TCC-I e reduzir a gravidade da insónia em adultos.
 
-Objetivos Específicos:
+Objetivos específicos:
 \begin{itemize}
-    \item Identificar os dados de sono e contexto relevantes e verificar a sua disponibilidade, qualidade e atraso de acesso no smartwatch e na plataforma selecionados;
-    \item Definir, com apoio de especialistas, o percurso de CBT-I, os conteúdos elegíveis e os critérios para reconhecer oportunidades de intervenção;
+    \item Identificar os dados de sono e contexto relevantes e verificar a sua disponibilidade, qualidade e atraso de acesso no dispositivo vestível e na plataforma selecionados;
+    \item Definir, com a equipa de apoio clínico identificada na Secção~\ref{sec:chap1_enquadramento}, o percurso de TCC-I, os conteúdos elegíveis e os critérios para reconhecer oportunidades de intervenção;
     \item Desenvolver e comparar um mecanismo de IA para identificar essas oportunidades com uma referência simples baseada em regras explícitas;
     \item Implementar um sistema de recomendações que adapte a seleção e a entrega de conteúdos ao perfil, histórico e contexto do utilizador, respeitando as regras terapêuticas definidas;
-    \item Construir um protótipo de aplicação móvel com diário de sono, recolha de dados, acompanhamento do progresso e notificações adaptativas, integrando o mecanismo de IA;
-    \item Avaliar o desempenho técnico, a usabilidade e a viabilidade de utilização; se existirem condições, realizar um piloto comparativo para estudar adesão e alterações no sono;
+    \item Construir um protótipo de aplicação móvel com diário de sono, recolha de dados, acompanhamento do progresso e notificações adaptativas, incluindo uma interface para executar e comparar políticas de decisão;
+    \item Avaliar o desempenho técnico, a usabilidade e a viabilidade de utilização; se existirem condições, realizar um piloto comparativo para estimar diferenças na evolução do ISI, na eficiência do sono e na adesão;
     \item Analisar resultados, limitações e fatores que condicionam a personalização e o momento de entrega, propondo melhorias para trabalhos futuros.
 \end{itemize}
 
 
-\section{Questões de investigação} 
+\section{Questões de investigação}
 \label{sec:chap1_researchQuestions} %For referencing this section elsewhere
 
-Pergunta 1:
-Qual o efeito de recomendações de CBT-I personalizadas e entregues em momentos adaptados ao contexto do utilizador na qualidade do sono e na adesão ao tratamento, comparativamente a recomendações genéricas entregues em horários fixos?
+\textbf{QI1:} Em adultos com queixas de insónia elegíveis após triagem, que diferenças se observam na evolução da gravidade da insónia, medida pelo Índice de Gravidade da Insónia (ISI), na eficiência do sono e na adesão à TCC-I entre recomendações personalizadas e adaptadas ao contexto e recomendações genéricas disponibilizadas em horários fixos?
 
-Pergunta 2:
-Com que desempenho é possível identificar oportunidades de intervenção de CBT-I, previamente definidas, utilizando técnicas de inteligência artificial e dados de smartwatch disponíveis no momento da decisão?
+\textbf{QI2:} Com que fiabilidade e desempenho um mecanismo de inteligência artificial identifica oportunidades de intervenção de TCC-I previamente definidas, com base nos dados do dispositivo vestível e do diário de sono disponíveis no momento da decisão, em comparação com um mecanismo baseado em regras explícitas e sob as mesmas restrições de segurança clínica?
 
-\section{Abordagem geral e contributos esperados} 
+\section{Abordagem geral e contributos esperados}
 \label{sec:chap1_approach} %For referencing this section elsewhere
 
-\section{Organização do documento} 
+O trabalho segue a investigação em ciência do design: constrói um artefacto e avalia-o face a critérios definidos antes da sua utilização (Secção~\ref{sec:chap4_methodology}). Antes do desenvolvimento, uma prova técnica com o dispositivo vestível verificará que dados ficam acessíveis à aplicação e com que atraso, delimitando as variáveis que as decisões poderão utilizar.
+
+Na primeira questão, a variação do ISI entre o início e o fim do programa será a principal medida clínica, analisada de forma exploratória. A eficiência do sono será calculada a partir do diário, como a percentagem do tempo na cama que o participante estima ter passado a dormir, e comparada em períodos equivalentes. A adesão será avaliada pela proporção de atividades previstas concluídas e de diários esperados preenchidos. A qualidade subjetiva do sono será um resultado secundário. Num piloto de pequena dimensão, a prioridade é estabelecer a viabilidade e descrever a magnitude e a incerteza das diferenças observadas.
+
+No piloto, a adaptação proposta será executada por regras previamente definidas. A segunda questão será estudada posteriormente, comparando, nos registos dos mesmos pontos de decisão, uma política baseada em regras com uma alternativa que integra um modelo preditivo simples. A contribuição de engenharia consiste em tornar cada decisão reconstituível: identificar os dados disponíveis à data, a razão para sugerir ou omitir o contacto e os eventos que a aplicação conseguiu observar até à realização da atividade.
+
+Os contributos esperados são os seguintes:
+
+\begin{itemize}
+    \item um modelo de dados que distingue os registos do diário das estimativas do dispositivo e conserva a origem, as versões e o instante em que cada registo ficou disponível;
+    \item um módulo de segurança independente das políticas de decisão, que garante o silêncio durante o repouso e os restantes limites do protocolo, e cujo cumprimento é verificado por testes de fronteira;
+    \item um protótipo móvel que integra o diário, os dados do dispositivo, o percurso de TCC-I e o registo das decisões;
+    \item uma avaliação que compara a política com o modelo e a política por regras nos mesmos pontos de decisão e descreve a viabilidade do piloto, delimitando o que os resultados permitem concluir.
+\end{itemize}
+
+A hipótese de que a adaptação melhora os resultados face às recomendações fixas permanece sujeita à avaliação. A eventual ausência de vantagem constitui também um resultado relevante para delimitar a utilidade da abordagem.
+
+\section{Organização do documento}
 \label{sec:chap1_organization} %For referencing this section elsewhere
+
+O Capítulo~\ref{chap:Chapter2} apresenta os fundamentos clínicos e os conceitos usados para medir o sono e adaptar as intervenções. O Capítulo~\ref{chap:Chapter3} descreve a estratégia de pesquisa e compara as soluções existentes, os métodos de integração de dados, os métodos computacionais de personalização e as formas de avaliar a decisão adaptativa, terminando com o posicionamento da dissertação. O Capítulo~\ref{chap:Chapter4} apresenta a abordagem metodológica, o âmbito e as premissas do protótipo, os requisitos e o seu faseamento, a prova técnica do dispositivo vestível, a arquitetura e o plano de avaliação. O Apêndice~\ref{ap:catalogoPrototipo} reúne o catálogo dos requisitos selecionados.
+
+Os capítulos dedicados à implementação, à avaliação e às conclusões serão elaborados na fase de dissertação, após o desenvolvimento do protótipo e a recolha dos dados.

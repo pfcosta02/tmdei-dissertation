@@ -1,0 +1,94 @@
+\chapter{Catálogo de requisitos do protótipo}
+\label{ap:catalogoPrototipo}
+
+Este apêndice conserva a numeração da proposta de requisitos usada na fase de preparação. As tabelas documentam a seleção realizada para o piloto, e não o estado de implementação do software. Os requisitos específicos da investigação (RF41 a RF47) e os testes críticos encontram-se nas Secções~\ref{sec:chap4_researchRequirements} e~\ref{sec:chap4_requirementVerification}.
+
+\section{Requisitos funcionais selecionados}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X@{}}
+	\caption{Requisitos funcionais selecionados para o protótipo}\label{tab:selectedFunctionalRequirements}\\
+	\toprule
+	\textbf{ID} & \textbf{Requisito no protótipo} & \textbf{Tratamento} & \textbf{Justificação}\\ \midrule
+	\endfirsthead
+	\caption[]{Requisitos funcionais selecionados para o protótipo (continuação)}\\
+	\toprule
+	\textbf{ID} & \textbf{Requisito no protótipo} & \textbf{Tratamento} & \textbf{Justificação}\\ \midrule
+	\endhead
+	\midrule\multicolumn{4}{r}{\textit{Continua na próxima página}}\\
+	\endfoot
+	\bottomrule
+	\endlastfoot
+	\multicolumn{4}{@{}l}{\textit{Avaliação inicial e acompanhamento}}\\ \midrule
+	RF01 & Perfil com identificador pseudonimizado e apenas os dados necessários ao estudo. & Núcleo & Base dos registos, com minimização dos dados recolhidos.\\ \midrule
+	RF02, RF06, RF40 & Aplicação do ISI no início e no fim do programa, com comparação entre os dois momentos. & Núcleo & Desfecho clínico principal da QI1.\\ \midrule
+	RF03, RF04 & Caracterização breve do padrão de sono, dos horários de trabalho e da medicação relacionada com o sono. & Simplificado & Integrada na avaliação inicial, sem constituir uma avaliação clínica.\\ \midrule
+	RF05, RF31, RF32 & Triagem estruturada inicial, com efeito definido sobre cada componente: inclusão, pedido de esclarecimento ou bloqueio. & Núcleo & Condição para o recrutamento; as respostas e os seus efeitos são definidos pela equipa clínica.\\ \midrule
+	\multicolumn{4}{@{}l}{\textit{Diário e dados de sono}}\\ \midrule
+	RF07 & Diário de sono diário com horários, latência estimada, despertares, vigília noturna, hora de despertar e saída da cama. & Núcleo & Fonte principal dos indicadores clínicos e da adesão.\\ \midrule
+	RF08 & Qualidade subjetiva do sono e impacto no funcionamento diurno, em campos de resposta rápida. & Núcleo & Desfecho secundário da QI1.\\ \midrule
+	RF09 & Registo opcional de sestas, cafeína e álcool. & Simplificado & Variáveis de contexto candidatas para a decisão.\\ \midrule
+	RF10 & Cálculo do TST, do TIB e da eficiência do sono a partir do diário, com convenções explícitas. & Núcleo & Medida clínica da QI1.\\ \midrule
+	RF11 & Vista de tendência semanal, sem classificação de noites individuais. & Simplificado & Retorno formativo, sem notas diárias.\\ \midrule
+	RF12 & Importação de sessões de sono e de outras medições acessíveis a partir de uma plataforma de saúde. & Núcleo & Condição para a QI2; a plataforma é escolhida após a prova técnica.\\ \midrule
+	RF13 & Identificação da origem, do instante do evento e da primeira leitura de cada registo. & Núcleo & Permite decidir apenas com os dados disponíveis à data.\\ \midrule
+	\multicolumn{4}{@{}l}{\textit{Intervenção}}\\ \midrule
+	RF14, RF15, RF16, RF21 & Percurso com módulos de psicoeducação, controlo de estímulos e higiene do sono como componente complementar. & Núcleo & Conteúdo comum às duas condições da QI1.\\ \midrule
+	RF17, RF18 & Cálculo da janela de tempo na cama e validação pelas restrições de segurança. & Simulação & Sem parâmetros aprovados nem supervisão, o horário do participante não é alterado.\\ \midrule
+	RF20 & Um ou dois exercícios de relaxamento aprovados pela equipa clínica. & Simplificado & Componente complementar de baixo risco.\\ \midrule
+	\multicolumn{4}{@{}l}{\textit{Personalização e adesão}}\\ \midrule
+	RF24 & Adaptação da seleção e do momento dos conteúdos ao perfil, ao histórico e ao contexto. & Núcleo & Define a condição adaptativa da QI1.\\ \midrule
+	RF25 & Mensagem periódica sobre as atividades concluídas e as tendências observadas. & Simplificado & Retorno sobre ações controláveis pelo participante.\\ \midrule
+	RF26 & Recomendações fundamentadas em várias noites do diário. & Núcleo & Evita atribuir significado clínico a uma métrica isolada.\\ \midrule
+	RF27 & Lembretes para o preenchimento do diário e a realização dos módulos. & Núcleo & Necessários na condição fixa e na condição adaptativa.\\ \midrule
+	RF29 & Retoma do programa sem perda de progresso. & Núcleo & Evita penalizar interrupções.\\ \midrule
+	RF30 & Ausência de notificações no intervalo individual de repouso. & Núcleo & Restrição inviolável, comum às duas condições.\\ \midrule
+	\multicolumn{4}{@{}l}{\textit{Segurança, informação e dados do participante}}\\ \midrule
+	RF33, RF35 & Informação sobre segurança, âmbito e limitações da ferramenta. & Núcleo & Conteúdo estático, necessário antes da utilização.\\ \midrule
+	RF34 & Instruções proporcionais de contacto perante sinais de alerta. & Núcleo & Os limiares e o circuito de resposta são acordados antes do piloto.\\ \midrule
+	RF38 & Perguntas frequentes e contacto do responsável pelo estudo. & Simplificado & Apoio mínimo aos participantes.\\ \midrule
+	RF39 & Consulta, correção e eliminação dos dados do participante. & Núcleo & Direitos dos titulares previstos no RGPD.\\
+\end{xltabular}
+\endgroup
+
+\section{Requisitos não funcionais}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}@{}}
+	\caption{Requisitos não funcionais aplicáveis ao protótipo}\label{tab:nonFunctionalRequirements}\\
+	\toprule
+	\textbf{ID} & \textbf{Requisito} & \textbf{Critério no protótipo} & \textbf{Tratamento}\\ \midrule
+	\endfirsthead
+	\caption[]{Requisitos não funcionais aplicáveis ao protótipo (continuação)}\\
+	\toprule
+	\textbf{ID} & \textbf{Requisito} & \textbf{Critério no protótipo} & \textbf{Tratamento}\\ \midrule
+	\endhead
+	\midrule\multicolumn{4}{r}{\textit{Continua na próxima página}}\\
+	\endfoot
+	\bottomrule
+	\endlastfoot
+	RNF01 & Compatibilidade & Um sistema operativo, escolhido após a prova técnica com o dispositivo vestível. & Simplificado\\ \midrule
+	RNF02 & Segurança e privacidade & Pseudonimização, chave de ligação guardada separadamente, cifragem, acessos restritos e avaliação de impacto antes da recolha. & Núcleo\\ \midrule
+	RNF03 & Integridade dos dados & Sincronização idempotente, com tratamento de atualizações e eliminações sem duplicar registos. & Núcleo\\ \midrule
+	RNF04 & Desempenho & Tempos de resposta definidos e medidos para o preenchimento do diário e a consulta de tendências. & Simplificado\\ \midrule
+	RNF05 & Usabilidade & Linguagem clara e diário de preenchimento rápido, avaliados com um questionário padronizado de usabilidade. & Simplificado\\ \midrule
+	RNF06 & Eficiência energética & Sem recolha contínua pela aplicação; leitura dos dados já registados pela plataforma de saúde. & Simplificado\\ \midrule
+	RNF07 & Acessibilidade & Respeito pelo tamanho de texto do sistema, contraste adequado e descrições para leitores de ecrã. & Simplificado\\ \midrule
+	RNF08 & Escalabilidade & Não aplicável à dimensão do piloto. & Adiado\\ \midrule
+	RNF09 & Funcionamento offline & Diário preenchido sem ligação e sincronizado posteriormente. & Núcleo\\ \midrule
+	RNF10 & Interoperabilidade & Uma plataforma de saúde, utilizada apenas com as permissões concedidas. & Simplificado\\ \midrule
+	RNF11 & Fiabilidade clínica & Cálculos, regras e conteúdos documentados, testados e revistos pela equipa clínica. & Núcleo\\ \midrule
+	RNF12 & Transparência & Cada indicador identifica se é autorreportado ou estimado pelo dispositivo. & Núcleo\\ \midrule
+	RNF13 & Segurança terapêutica & Restrições aplicadas antes de qualquer política; nenhum ajuste automático do horário do participante. & Núcleo\\ \midrule
+	RNF14 & Manutenção e atualização & Versões dos conteúdos e das regras registadas; atualização em produção fora do âmbito. & Simplificado\\ \midrule
+	RNF15 & Auditabilidade & Registo das decisões e das versões, sem dados pessoais desnecessários. & Núcleo\\ \midrule
+	RNF16 & Continuidade do serviço & Cópia de segurança dos dados do estudo e registo das falhas de sincronização. & Simplificado\\ \midrule
+	RNF17 & Qualidade científica & Fonte e versão identificadas para cada conteúdo terapêutico. & Núcleo\\ \midrule
+	RNF18 & Validação e avaliação & Testes técnicos, teste de usabilidade e piloto, conforme o plano de avaliação. & Núcleo\\
+\end{xltabular}
+\endgroup
+

@@ -1,0 +1,421 @@
+% Chapter 4
+%
+\chapter{Metodologia, requisitos e conceção da solução} % Main chapter title
+\label{chap:Chapter4} % For referencing the chapter elsewhere
+
+Este capítulo concretiza a forma como as questões de investigação formuladas na Secção~\ref{sec:chap1_researchQuestions} serão abordadas. Começa por apresentar a abordagem metodológica e o âmbito do protótipo. Partindo das orientações sintetizadas na Secção~\ref{sec:chap3_requirementsFromEvidence}, delimita depois os requisitos, a conceção da solução e o plano de avaliação.
+
+%-------------------------------------------------------------------------------
+\section{Abordagem metodológica}
+\label{sec:chap4_methodology}
+
+A dissertação tem como objetivo construir um artefacto, um protótipo móvel de apoio à TCC-I com um mecanismo de decisão, e avaliar se esse artefacto cumpre a finalidade para que foi concebido. Este objetivo enquadra-se na investigação em ciência do design (\textit{Design Science Research}), em que o conhecimento resulta da conceção de artefactos dirigidos a um problema relevante e da sua avaliação rigorosa \parencite{hevner2004}. A abordagem distingue-se de um projeto de desenvolvimento de software por exigir que o artefacto seja avaliado face a critérios definidos previamente e que o contributo seja delimitado pelos resultados dessa avaliação. O piloto privilegia a viabilidade da utilização e a avaliação do sistema; as diferenças nos resultados clínicos serão interpretadas de forma exploratória.
+
+\textcite{hevner2004} identificam quatro tipos de artefactos: construções, modelos, métodos e instanciações. Nesta dissertação, o contributo previsto abrange três deles: um \textbf{modelo} de dados que preserva a origem e os instantes de cada registo; \textbf{métodos} de decisão, constituídos pelo módulo de segurança, pela política de referência e pela política com um modelo simples; e uma \textbf{instanciação}, o protótipo que os integra e permite avaliá-los em utilização.
+
+O trabalho segue as atividades do processo proposto por \textcite{peffers2007}, apresentadas na Tabela~\ref{tab:dsrActivities}. As atividades não são estritamente sequenciais: os resultados da demonstração e da avaliação podem conduzir à revisão dos objetivos ou da conceção, desde que essa revisão fique registada.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+	\caption{Atividades da investigação em ciência do design aplicadas à dissertação}\label{tab:dsrActivities}\\
+	\toprule
+	\textbf{Atividade} & \textbf{Concretização na dissertação} & \textbf{Resultado} & \textbf{Localização}\\ \midrule
+	\endfirsthead
+	\caption[]{Atividades da investigação em ciência do design aplicadas à dissertação (continuação)}\\
+	\toprule
+	\textbf{Atividade} & \textbf{Concretização na dissertação} & \textbf{Resultado} & \textbf{Localização}\\ \midrule
+	\endhead
+	\midrule\multicolumn{4}{r}{\textit{Continua na próxima página}}\\
+	\endfoot
+	\bottomrule
+	\endlastfoot
+	Identificação do problema e motivação & Análise da insónia, da TCC-I, das soluções existentes e dos métodos de decisão; formulação das questões de investigação. & Problema delimitado; QI1 e QI2. & Capítulos~\ref{chap:Chapter1} a~\ref{chap:Chapter3}\\ \midrule
+	Definição dos objetivos da solução & Delimitação do âmbito e das premissas; seleção dos requisitos e definição dos critérios de aceitação. & Requisitos e critérios verificáveis. & Capítulo~\ref{chap:Chapter4}\\ \midrule
+	Conceção e desenvolvimento & Prova técnica com o dispositivo vestível; conceção da arquitetura, do módulo de segurança, das políticas e do registo; desenvolvimento incremental. & Protótipo funcional. & Capítulo~\ref{chap:Chapter4} e fase de desenvolvimento\\ \midrule
+	Demonstração & Execução das sequências de teste e utilização do protótipo pelos participantes do piloto. & Evidência de funcionamento em condições definidas. & Fase de desenvolvimento\\ \midrule
+	Avaliação & Testes técnicos e de fronteira; comparação das políticas nos mesmos pontos de decisão (QI2); piloto comparativo de viabilidade (QI1); avaliação da usabilidade. & Resultados, limitações e propostas de melhoria. & Fase de desenvolvimento\\ \midrule
+	Comunicação & Redação da dissertação, incluindo os resultados negativos ou inconclusivos. & Documento final. & Dissertação\\
+\end{xltabular}
+\endgroup
+
+As duas questões de investigação correspondem a níveis distintos de avaliação. A QI2 avalia os métodos de decisão: as duas políticas são comparadas nos mesmos pontos de decisão, sob as mesmas restrições, face a uma referência construída independentemente das suas saídas. A QI1 avalia a instanciação em utilização, através de um piloto que compara a condição adaptativa com a condição de conteúdo genérico em horários fixos. A verificação das restrições antecede ambas as avaliações: um protótipo que não respeite as restrições de segurança não pode ser utilizado com participantes, independentemente do desempenho das políticas.
+
+O desenvolvimento será organizado em incrementos, cada um concluído com a verificação dos critérios de aceitação dos requisitos correspondentes (Secção~\ref{sec:chap4_requirementVerification}). Propõe-se a seguinte ordem:
+
+\begin{enumerate}
+	\item Diário de sono, cálculo dos indicadores e armazenamento local com sincronização posterior.
+	\item Importação dos dados do dispositivo vestível, com registo da origem e dos instantes, após a prova técnica.
+	\item Percurso de conteúdos, lembretes, intervalo de silêncio e módulo de segurança.
+	\item Política de referência por regras, atribuição da condição do estudo e registo das decisões.
+	\item Testes de fronteira, avaliação da usabilidade e preparação do piloto.
+\end{enumerate}
+
+Os quatro primeiros incrementos constituem o produto mínimo viável com que se inicia o piloto. As funcionalidades necessárias apenas mais tarde, como a avaliação final, e as que operam sobre os dados recolhidos, como a política com o modelo, são concluídas em fases posteriores (Secção~\ref{sec:chap4_phasing}).
+
+Esta ordem coloca primeiro as funcionalidades de que dependem todas as outras e antecipa a integração do dispositivo, que constitui a principal incerteza técnica. O módulo de segurança é concluído antes das políticas de decisão, para que estas sejam desenvolvidas e testadas já sujeitas às restrições.
+
+%-------------------------------------------------------------------------------
+\section{Âmbito do protótipo e premissas}
+\label{sec:chap4_scope}
+
+O protótipo destina-se a apoiar as rotinas e as atividades de um percurso de TCC-I em adultos com queixas de insónia que satisfaçam os critérios da triagem inicial. Não tem finalidade de diagnóstico, não prescreve nem altera tratamentos e não substitui a avaliação por um profissional de saúde (Secção~\ref{sec:chap2_segurancaClinica}). A equipa de apoio clínico, constituída por um fisiologista do sono e por um terapeuta ocupacional com formação em TCC-I, define o percurso, revê os conteúdos e acorda os critérios de elegibilidade, suspensão e encaminhamento. Essa participação não pressupõe vigilância contínua dos participantes.
+
+Na utilização prevista, o participante preenche o diário, consulta conteúdos de psicoeducação, realiza exercícios previamente selecionados, consulta tendências ao longo de várias noites e recebe lembretes. Os cálculos de ajuste da janela de sono são implementados apenas para teste em simulação e não alteram o horário do participante. Ficam fora do âmbito o diagnóstico de perturbações do sono, a prescrição autónoma de restrição do tempo na cama, a alteração de medicação, a monitorização em tempo real, o contacto durante o período de repouso, um painel de acompanhamento clínico e a certificação como dispositivo médico.
+
+O comportamento do protótipo assenta nas premissas da Tabela~\ref{tab:scopeAssumptions}. Para cada uma, indica-se o estado atual e quem a deve confirmar. As premissas com o estado «por definir» não impedem o desenvolvimento, mas bloqueiam a funcionalidade correspondente até serem fixadas. Na ausência de parâmetros aprovados, por exemplo, a função de ajuste da janela permanece bloqueada, e os testes em simulação utilizam valores de ensaio identificados como tal.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+	\caption{Premissas do protótipo e respetivo estado}\label{tab:scopeAssumptions}\\
+	\toprule
+	\textbf{Premissa} & \textbf{Estado} & \textbf{Confirmação}\\ \midrule
+	\endfirsthead
+	\caption[]{Premissas do protótipo e respetivo estado (continuação)}\\
+	\toprule
+	\textbf{Premissa} & \textbf{Estado} & \textbf{Confirmação}\\ \midrule
+	\endhead
+	\midrule\multicolumn{3}{r}{\textit{Continua na próxima página}}\\
+	\endfoot
+	\bottomrule
+	\endlastfoot
+	Ferramenta de apoio às atividades de TCC-I, sem diagnóstico nem prescrição autónoma. & Definida & Equipa do projeto\\ \midrule
+	Nenhuma notificação, fixa ou adaptativa, durante o intervalo individual de repouso, incluindo no dispositivo vestível. & Definida & Equipa do projeto\\ \midrule
+	Limite mínimo de tempo na cama de 5~h ou de 5~h~30, entendido como limite de segurança e não como meta de sono. & Por definir & Equipa clínica\\ \midrule
+	Variação máxima da janela por revisão e intervalo mínimo entre revisões. & Por definir & Equipa clínica\\ \midrule
+	Ajustes da janela calculados apenas em simulação. & Proposta & Orientação e equipa clínica\\ \midrule
+	Precedência do diário sobre a estimativa do dispositivo, conservando os dois valores com a respetiva origem. & Proposta & Equipa clínica\\ \midrule
+	Perguntas da triagem e efeito de cada resposta sobre as componentes do programa. & Por definir & Equipa clínica\\ \midrule
+	Sinais de alerta, limiares, responsável, prazo de resposta e condições de retoma do encaminhamento. & Por definir & Equipa clínica e orientação\\ \midrule
+	Xiaomi Smart Band 10 como dispositivo vestível, com acesso aos dados através de uma plataforma de saúde. & Por verificar & Prova técnica\\ \midrule
+	Dados pseudonimizados e avaliação de impacto sobre a proteção de dados antes da recolha. & Prevista & Responsável pelo tratamento e encarregado de proteção de dados\\ \midrule
+	Desenho do piloto: critérios de inclusão, número de participantes, duração e forma de atribuição das condições. & Por definir & Orientação e equipa clínica\\
+\end{xltabular}
+\endgroup
+
+Se alguma destas premissas for alterada, os requisitos e a conceção deverão ser revistos em conformidade. Em particular, a introdução de ajustes reais da janela de sono ou de decisões que modifiquem o tratamento individual alteraria a finalidade prevista e exigiria rever o fluxo clínico, a supervisão e o enquadramento regulamentar descritos na Secção~\ref{sec:chap2_segurancaClinica}.
+
+%-------------------------------------------------------------------------------
+\section{Requisitos do protótipo}
+\label{sec:chap4_requirements}
+
+Os requisitos têm duas origens. A primeira é um catálogo inicial com 13 requisitos funcionais e 10 não funcionais, centrado no registo do sono, na psicoeducação e nas notificações. A segunda é uma proposta posterior, elaborada na fase de preparação do projeto, que acrescenta o enquadramento clínico da intervenção e organiza 40 requisitos funcionais e 18 não funcionais por prioridade: essencial, importante e complementar. Nesta secção, os identificadores RF e RNF seguem a numeração da proposta posterior; a numeração do catálogo inicial não é reutilizada.
+
+A proposta descreve uma primeira versão terapêutica completa. Classifica como essenciais 34 dos 40 requisitos funcionais, incluindo reestruturação cognitiva, prevenção de recaídas e ajuste da janela de sono segundo regras clínicas. Esse âmbito excede o que um protótipo de investigação pode implementar e avaliar num semestre, e parte dele depende de parâmetros clínicos que ainda não estão aprovados. Torna-se, por isso, necessário selecionar os requisitos que sustentam as questões de investigação e as salvaguardas da utilização, adiando os restantes de forma documentada.
+
+\subsection{Critérios de seleção}
+\label{sec:chap4_selectionCriteria}
+
+A seleção começa pela finalidade: cada requisito incluído deve contribuir para responder a pelo menos uma questão de investigação, satisfazer uma salvaguarda do estudo ou ser indispensável ao funcionamento de uma dessas componentes. A viabilidade orienta a forma de o concretizar. Assim, a importação de dados do dispositivo é prioritária porque a QI2 depende dela; já a definição de objetivos pelo utilizador, embora tecnicamente possível, pode ser adiada sem impedir a comparação. Uma salvaguarda indispensável que não possa ser cumprida bloqueia a utilização da componente em causa.
+
+Desta seleção resultam quatro tratamentos. Os requisitos do \textbf{núcleo} são implementados na forma descrita. Os requisitos \textbf{simplificados} são implementados numa versão reduzida, que preserva a sua finalidade. Os requisitos em \textbf{simulação} são implementados e testados sem efeito sobre o participante. Os requisitos \textbf{adiados} ficam documentados como trabalho futuro. A prioridade atribuída na proposta de origem é considerada, mas não determina por si só a inclusão: a prioridade essencial refere-se a uma versão terapêutica completa, enquanto a seleção responde às necessidades do estudo.
+
+\subsection{Requisitos funcionais selecionados}
+\label{sec:chap4_functionalRequirements}
+
+O núcleo funcional organiza-se em quatro tarefas: caracterizar o participante e aplicar a triagem; recolher e interpretar o diário e as sessões importadas; disponibilizar atividades de TCC-I comuns às duas condições; e controlar a segurança, o progresso e o acesso aos dados. Os lembretes distintos em cada condição incidem sobre o mesmo percurso. A Tabela~\ref{tab:selectedFunctionalRequirements}, no Apêndice~\ref{ap:catalogoPrototipo}, conserva a decisão e a justificação para cada requisito de origem.
+
+O RF12 é classificado como importante na proposta de origem e passa ao núcleo nesta seleção, porque a QI2 depende dos dados do dispositivo vestível. A sua formulação não fixa o sistema operativo nem a forma de acesso: ambos dependem da prova técnica com o equipamento, que verificará que dados são efetivamente disponibilizados e com que atraso (Secção~\ref{sec:chap3_wearableDataQuality}). O RF17 e o RF18 são implementados para testar o módulo de segurança, mas os seus resultados não são apresentados ao participante como prescrição, em coerência com a Secção~\ref{sec:chap2_segurancaClinica}.
+
+\subsection{Requisitos acrescentados para a investigação}
+\label{sec:chap4_researchRequirements}
+
+A proposta de origem descreve a aplicação na perspetiva da intervenção. Não inclui, porém, os mecanismos necessários para comparar as duas condições do estudo nem para reconstituir as decisões do sistema. A Tabela~\ref{tab:researchRequirements} acrescenta esses requisitos, que concretizam a arquitetura apresentada na Figura~\ref{fig:arquiteturaApoioSono} e constituem o núcleo do contributo de Engenharia Informática.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.8cm}@{}}
+	\caption{Requisitos funcionais acrescentados para a investigação}\label{tab:researchRequirements}\\
+	\toprule
+	\textbf{ID} & \textbf{Requisito} & \textbf{Questão}\\ \midrule
+	\endfirsthead
+	\caption[]{Requisitos funcionais acrescentados para a investigação (continuação)}\\
+	\toprule
+	\textbf{ID} & \textbf{Requisito} & \textbf{Questão}\\ \midrule
+	\endhead
+	\midrule\multicolumn{3}{r}{\textit{Continua na próxima página}}\\
+	\endfoot
+	\bottomrule
+	\endlastfoot
+	RF41 & Atribuir a cada participante a condição adaptativa ou a condição de conteúdo genérico em horários fixos, mantendo o mesmo percurso de TCC-I e o mesmo período de silêncio. & QI1\\ \midrule
+	RF42 & Reproduzir sobre os registos das mesmas oportunidades, sem envio de mensagens, uma política de referência baseada em regras explícitas e uma política com um modelo simples, ambas limitadas às opções admissíveis, incluindo adiar ou não enviar. & QI2\\ \midrule
+	RF43 & Determinar as opções admissíveis num módulo de segurança independente das políticas, que devolva também o motivo de cada bloqueio. & QI1, QI2\\ \midrule
+	RF44 & Revalidar cada contacto imediatamente antes do disparo, considerando o intervalo de repouso, a expiração, o fuso horário e alterações de horário. & QI1\\ \midrule
+	RF45 & Registar, em cada ponto de decisão, as entradas disponíveis, a versão das regras ou do modelo, a decisão, o motivo e os eventos de execução observáveis. & QI2\\ \midrule
+	RF46 & Exportar os dados do estudo de forma pseudonimizada, preservando os instantes do evento e da primeira leitura. & QI1, QI2\\ \midrule
+	RF47 & Permitir associar a cada caso de avaliação os rótulos independentes, a decisão de consenso e a partição de desenvolvimento ou teste, sem apresentar as previsões aos avaliadores. & QI2\\
+\end{xltabular}
+\endgroup
+
+O RF41 assegura que a diferença entre condições incide na adaptação do conteúdo e do momento, e não no acesso ao programa. O RF42 e o RF43 separam a decisão das restrições: nenhuma política seleciona uma opção que o módulo de segurança tenha excluído, independentemente da previsão do modelo. O RF45 permite avaliar as duas políticas nos mesmos pontos de decisão e verificar que nenhuma utilizou informação posterior ao momento da decisão.
+
+\subsection{Requisitos adiados}
+\label{sec:chap4_deferredRequirements}
+
+Os requisitos da Tabela~\ref{tab:deferredRequirements} não são implementados nesta versão. A decisão de os adiar não contesta a sua relevância terapêutica; reflete o âmbito do estudo e a dependência de conteúdos ou processos clínicos que não serão desenvolvidos durante a dissertação.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+	\caption{Requisitos funcionais adiados}\label{tab:deferredRequirements}\\
+	\toprule
+	\textbf{ID} & \textbf{Requisito} & \textbf{Motivo do adiamento}\\ \midrule
+	\endfirsthead
+	\caption[]{Requisitos funcionais adiados (continuação)}\\
+	\toprule
+	\textbf{ID} & \textbf{Requisito} & \textbf{Motivo do adiamento}\\ \midrule
+	\endhead
+	\midrule\multicolumn{3}{r}{\textit{Continua na próxima página}}\\
+	\endfoot
+	\bottomrule
+	\endlastfoot
+	RF19, RF22 & Exercícios interativos de reestruturação cognitiva e de gestão da preocupação antecipatória. & Exigem conteúdo clínico extenso e revisão especializada; a psicoeducação pode abordar estes temas sem exercícios interativos.\\ \midrule
+	RF23 & Módulo de prevenção de recaídas. & Pressupõe a conclusão de um programa mais longo do que o previsto no piloto.\\ \midrule
+	RF28 & Definição de objetivos pelo utilizador. & Não é necessário para responder às questões de investigação.\\ \midrule
+	RF36, RF37 & Relatórios e exportação para profissionais de saúde. & No piloto, a análise dos dados é feita pelo investigador; a partilha com profissionais exige um circuito de autorização próprio.\\
+\end{xltabular}
+\endgroup
+
+\subsection{Requisitos não funcionais}
+\label{sec:chap4_nonFunctionalRequirements}
+
+Para o piloto, são prioritárias a integridade dos registos, a segurança do contacto e a auditabilidade das decisões. Em particular, repetir uma sincronização não deve duplicar noites; preencher o diário sem ligação não deve provocar perda de informação; e corrigir uma medição não deve alterar a reconstrução de uma decisão passada. A acessibilidade, a usabilidade e o desempenho serão avaliados nas tarefas que o participante executa com maior frequência. A Tabela~\ref{tab:nonFunctionalRequirements}, no Apêndice~\ref{ap:catalogoPrototipo}, identifica o tratamento dado a cada RNF.
+
+A restrição a um sistema operativo e a uma plataforma de saúde reduz o esforço de integração e torna a prova técnica mais completa. Em contrapartida, limita os participantes que podem ser recrutados aos utilizadores desse sistema, o que deverá ser considerado na interpretação dos resultados.
+
+\subsection{Faseamento da implementação}
+\label{sec:chap4_phasing}
+
+A seleção anterior identifica o que a dissertação implementa, mas não exige que todos os requisitos estejam disponíveis em simultâneo. O número de dispositivos vestíveis disponíveis para o estudo é reduzido, o que obriga a acompanhar os participantes em grupos sucessivos, e cada participante tem de utilizar a aplicação durante várias semanas. Para que a recolha termine a tempo da análise, a primeira versão utilizável pelos participantes, o produto mínimo viável (\textit{minimum viable product}, MVP), está prevista entre o final de fevereiro e março.
+
+O critério para incluir um requisito no MVP é ser utilizado pelo participante desde o início ou produzir informação que tenha de ser registada desde a primeira noite. Este segundo critério é determinante para a QI2: as entradas disponíveis em cada ponto de decisão não podem ser reconstituídas posteriormente se não tiverem sido registadas no momento. Pelo contrário, as funcionalidades necessárias apenas no fim do programa e as que operam sobre os dados já recolhidos podem ser concluídas depois do início do piloto. A Tabela~\ref{tab:implementationPhases} distribui os requisitos selecionados por três fases.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+	\caption{Faseamento dos requisitos selecionados}\label{tab:implementationPhases}\\
+	\toprule
+	\textbf{Fase} & \textbf{Requisitos} & \textbf{Fundamento}\\ \midrule
+	\endfirsthead
+	\caption[]{Faseamento dos requisitos selecionados (continuação)}\\
+	\toprule
+	\textbf{Fase} & \textbf{Requisitos} & \textbf{Fundamento}\\ \midrule
+	\endhead
+	\midrule\multicolumn{3}{r}{\textit{Continua na próxima página}}\\
+	\endfoot
+	\bottomrule
+	\endlastfoot
+	MVP, antes do primeiro participante & RF01; RF02 (aplicação inicial); RF03, RF04, RF05, RF31 e RF32 (triagem); RF33, RF34 e RF35; RF07, RF08 e RF10; RF12 e RF13; RF14, RF15, RF16 e RF21; RF24 e RF26, executados por regras; RF27; RF29; RF30 e RF44; RF41; RF43, na parte relativa ao contacto; RF45; RF46. & Necessários para incluir, acompanhar e contactar o participante em segurança, e para registar desde a primeira noite os dados e as decisões que serão analisados.\\ \midrule
+	Versão intermédia, durante o piloto & RF02, RF06 e RF40 (aplicação final e comparação); RF09; RF11; RF20; RF25; RF38; RF39 na aplicação. & Só são necessários semanas após o início ou complementam o percurso sem alterar o registo. Até à disponibilização do RF39, os pedidos de consulta, correção ou eliminação são tratados por um procedimento do investigador, descrito no consentimento.\\ \midrule
+	Após a recolha & RF42 (política com modelo, executada retrospetivamente); RF47; RF17, RF18 e RF43, na parte relativa à janela de sono, em simulação. & Operam sobre os dados registados ou sobre cenários de ensaio e não dependem da utilização pelos participantes.\\
+\end{xltabular}
+\endgroup
+
+Com este faseamento, o MVP concentra cerca de 70\% dos identificadores de requisitos funcionais selecionados; os restantes são distribuídos pelas fases seguintes, sem reduzir o âmbito da dissertação. A data prevista depende, contudo, de três condições exteriores ao desenvolvimento: a conclusão da prova técnica com o dispositivo (Secção~\ref{sec:chap4_technicalProof}), que condiciona o RF12; a aprovação pela equipa clínica dos conteúdos, das perguntas da triagem, dos limiares de encaminhamento e das regras da condição adaptativa; e a conclusão dos procedimentos de ética, consentimento e proteção de dados. O desenvolvimento pode prosseguir com conteúdos provisórios, mas a utilização com participantes exige que estas três condições estejam cumpridas. A forma de armazenamento dos dados, apenas no telemóvel com exportação periódica ou com sincronização para um servidor, influencia o esforço associado ao RNF02 e ao RNF16 e será fixada na conceção da solução.
+
+\subsection{Critérios de verificação}
+\label{sec:chap4_requirementVerification}
+
+Os requisitos do núcleo que concretizam salvaguardas ou permitem reconstituir as decisões devem ter critérios de aceitação verificáveis antes da utilização com participantes. A Tabela~\ref{tab:requirementVerification} apresenta esses critérios, que operacionalizam as orientações da Secção~\ref{sec:chap3_requirementsFromEvidence}. O critério global é a ausência de violações nas sequências ensaiadas; os critérios descrevem testes a realizar e não resultados obtidos.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X@{}}
+	\caption{Critérios de aceitação dos requisitos críticos}\label{tab:requirementVerification}\\
+	\toprule
+	\textbf{Requisitos} & \textbf{Critério de aceitação}\\ \midrule
+	\endfirsthead
+	\caption[]{Critérios de aceitação dos requisitos críticos (continuação)}\\
+	\toprule
+	\textbf{Requisitos} & \textbf{Critério de aceitação}\\ \midrule
+	\endhead
+	\midrule\multicolumn{2}{r}{\textit{Continua na próxima página}}\\
+	\endfoot
+	\bottomrule
+	\endlastfoot
+	RF30, RF44 & Uma notificação agendada antes do repouso, cuja execução ocorra dentro do intervalo protegido, é suprimida nas duas condições e o motivo fica registado. Lembretes não enviados durante a noite não são libertados em conjunto no fim do intervalo.\\ \midrule
+	RF17, RF18, RF43 & No simulador, uma janela um minuto abaixo do mínimo configurado e uma alteração um minuto acima do máximo por revisão são rejeitadas, mesmo quando introduzidas como propostas de ensaio na simulação. Duas alterações no mesmo período de revisão não contornam o limite. Os valores de ensaio ficam identificados como tal; nenhum cenário altera horários reais.\\ \midrule
+	RF10 & Com registos de teste de valores conhecidos, o TST, o TIB e a eficiência coincidem com o cálculo manual segundo as convenções documentadas.\\ \midrule
+	RF12, RF13, RNF03 & A importação repetida do mesmo registo não cria duplicados; uma correção passa a ser a versão corrente sem alterar os valores usados nas decisões anteriores; uma leitura sem registos não produz uma observação de duração zero.\\ \midrule
+	RF42, RF45 & Para cada ponto de decisão ensaiado, é possível reconstituir a partir do registo as entradas disponíveis, a versão da política, a decisão e o motivo, e verificar que nenhuma entrada é posterior ao momento da decisão.\\ \midrule
+	RNF09 & Um diário preenchido sem ligação é sincronizado depois sem perda nem duplicação.\\
+\end{xltabular}
+\endgroup
+
+\subsection{Dependências e decisões pendentes}
+\label{sec:chap4_requirementDependencies}
+
+A seleção depende de duas fontes de informação ainda por obter. A primeira é a equipa de apoio clínico, que deverá aprovar os textos dos módulos e dos exercícios, definir o efeito de cada resposta da triagem e estabelecer os limiares e o circuito de encaminhamento. A aplicação apenas disponibilizará conteúdos aprovados; a redação de material terapêutico não faz parte do contributo desta dissertação. Os parâmetros de restrição do tempo na cama, em particular o limite mínimo, a variação máxima e a periodicidade das revisões, continuam por fixar e são necessários apenas para os testes em simulação.
+
+A segunda é a prova técnica com o dispositivo vestível. Até à sua realização, não se assume o acesso a estádios do sono, a sinais fisiológicos nem a dados disponíveis durante a noite. Se os dados acessíveis forem mais limitados do que o previsto, a QI2 será avaliada com as variáveis efetivamente disponíveis, e essa limitação será descrita. Em ambos os casos, a revisão da seleção deverá ficar registada, identificando os requisitos alterados e o motivo.
+
+%-------------------------------------------------------------------------------
+\section{Prova técnica dos dados do dispositivo vestível}
+\label{sec:chap4_technicalProof}
+
+A QI2 pressupõe que o mecanismo de decisão dispõe de dados do dispositivo vestível no momento em que decide. A Secção~\ref{sec:chap3_integrateWearables} mostrou que esta condição não decorre da existência de um indicador na aplicação do fabricante: os dados podem ser disponibilizados apenas depois de processados e sincronizados, com granularidade inferior à apresentada ao utilizador, ou não ser acessíveis a aplicações de terceiros. Antes de fixar a arquitetura, propõe-se, por isso, uma prova técnica com o equipamento candidato, a Xiaomi Smart Band 10.
+
+A prova técnica não pretende validar a exatidão das estimativas de sono, o que exigiria uma comparação com polissonografia numa população com insónia \parencite{chinoy2021,schyvens2025}. O seu objetivo é caracterizar o percurso dos dados até à aplicação: que dados chegam, com que atributos, com que atraso e com que regularidade. Os resultados orientarão a concretização dos requisitos RF12, RF13, RNF01, RNF03 e RNF10 e delimitam as variáveis que as políticas de decisão poderão utilizar.
+
+\subsection{Questões da prova técnica}
+\label{sec:chap4_technicalProofQuestions}
+
+A prova técnica procura responder às seguintes questões:
+
+\begin{enumerate}
+	\item \textbf{Acesso:} por que via é possível obter os dados do dispositivo numa aplicação desenvolvida para o estudo, e com que dependências?
+	\item \textbf{Conteúdo:} que tipos de dados ficam acessíveis, como sessões de sono, estádios, frequência cardíaca ou outras medições, e com que atributos de origem, identificação e atualização?
+	\item \textbf{Disponibilidade temporal:} quanto tempo decorre entre o fim de um episódio de sono e o momento em que a aplicação consegue lê-lo, e de que condições depende esse intervalo?
+	\item \textbf{Estabilidade:} os registos são alterados, duplicados ou eliminados depois da primeira leitura?
+	\item \textbf{Coerência com o diário:} os horários e as durações importados são plausíveis face ao que é registado no diário nas mesmas noites?
+\end{enumerate}
+
+\subsection{Vias de acesso a avaliar}
+\label{sec:chap4_accessPaths}
+
+Retomando as alternativas identificadas na Secção~\ref{sec:chap3_wearableInteroperability}, serão consideradas três vias. A primeira hipótese é a plataforma de saúde do sistema operativo: se a aplicação do fabricante exportar dados de sono para o \textit{Health Connect}, em Android, ou para o \textit{HealthKit}, em iOS, a aplicação do estudo poderá lê-los com as permissões concedidas pelo participante \parencite{googleHCSleep,appleAuthorizing}. A segunda é uma interface disponibilizada pelo fabricante, cuja existência, condições de acesso e termos de utilização terão de ser verificados. A terceira é a ligação direta ao dispositivo, que dependeria de protocolos não documentados publicamente, poderia interferir com a aplicação do fabricante e levantaria questões de fiabilidade e de termos de utilização; só será considerada se as anteriores forem inviáveis.
+
+A primeira via é a candidata preferencial, por utilizar interfaces documentadas e um modelo de permissões já previsto pelos sistemas operativos. Não se assume, contudo, que a aplicação do fabricante escreva nessas plataformas todos os tipos de dados que apresenta, nem que o faça com a mesma frequência em Android e em iOS. A comparação abrangerá as configurações a que o investigador tiver acesso. Uma plataforma não ensaiada ficará identificada como tal; a sua compatibilidade não será inferida a partir da outra.
+
+\subsection{Procedimento}
+\label{sec:chap4_technicalProofProcedure}
+
+A prova técnica será realizada pelo investigador, com o seu próprio dispositivo, antes de qualquer recolha com participantes. Não envolve, portanto, dados de terceiros, e os seus resultados descrevem o funcionamento técnico e não o sono de pessoas com insónia. O procedimento compreende quatro passos.
+
+Em primeiro lugar, serão registadas as condições do ensaio: modelo e versão do \textit{firmware} do dispositivo, versão da aplicação do fabricante, sistema operativo e versão do telemóvel, versão da plataforma de saúde e permissões concedidas. Estas informações são necessárias porque o comportamento observado pode mudar com atualizações de qualquer destes componentes.
+
+Em segundo lugar, será desenvolvida uma aplicação de teste mínima, que consulta a plataforma de saúde periodicamente e a pedido. Para cada registo lido, a aplicação guardará o tipo, o identificador, a origem, os instantes de início e de fim, os estádios e os metadados de atualização, quando disponíveis, e o instante em que o registo foi lido pela primeira vez. Cada tentativa de consulta terá uma marca temporal e um resultado (com registos, sem registos, falha ou falta de permissão quando identificável). A cadência prevista e os intervalos entre consultas efetivamente executadas serão documentados. Os registos lidos novamente serão comparados com a versão anterior, de forma a detetar alterações e duplicados \parencite{googleHCSync}.
+
+Em terceiro lugar, o dispositivo será utilizado durante, pelo menos, duas semanas, período coerente com o recomendado para o diário de sono (Secção~\ref{sec:chap2_diarioSono}). Em paralelo, o investigador preencherá um diário simples com as horas de deitar, de adormecer estimada, de despertar e de sair da cama, e anotará os momentos em que abriu a aplicação do fabricante. Durante esse período, serão ensaiadas condições específicas: utilização habitual; manhãs sem abrir a aplicação do fabricante; telemóvel sem ligação à Internet durante a noite; revogação e nova concessão das permissões; e, se a aplicação do fabricante o permitir, edição ou eliminação de um registo.
+
+Por fim, os registos serão analisados segundo as medidas da Tabela~\ref{tab:technicalProofMeasures}. Os valores serão apresentados com os denominadores correspondentes, distinguindo as noites com registo, sem registo e com registo incompleto.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+	\caption{Medidas da prova técnica e respetiva utilização na conceção}\label{tab:technicalProofMeasures}\\
+	\toprule
+	\textbf{Dimensão} & \textbf{Medida} & \textbf{Utilização na conceção}\\ \midrule
+	\endfirsthead
+	\caption[]{Medidas da prova técnica e respetiva utilização na conceção (continuação)}\\
+	\toprule
+	\textbf{Dimensão} & \textbf{Medida} & \textbf{Utilização na conceção}\\ \midrule
+	\endhead
+	\midrule\multicolumn{3}{r}{\textit{Continua na próxima página}}\\
+	\endfoot
+	\bottomrule
+	\endlastfoot
+	Cobertura & Proporção de noites com sessão de sono importada; tipos de dados acessíveis. & Define as variáveis candidatas para as políticas e a frequência esperada de dados em falta.\\ \midrule
+	Granularidade & Presença de estádios; intervalo entre medições sucessivas, quando existam. & Indica se é possível ir além da duração e dos horários da sessão.\\ \midrule
+	Atraso & Tempo entre o fim da sessão e a primeira leitura pela aplicação, descrito pela mediana e pelo máximo. & Mede o atraso observado pela aplicação; se às 08h30 não havia registo e a primeira leitura ocorreu às 09h00, não se presume que o registo tenha chegado exatamente às 09h00.\\ \midrule
+	Disponibilidade à decisão & Oportunidades diurnas previstas com sessão da noite anterior já lida, divididas por todas as oportunidades previstas no cenário. & Indica se os horários e a duração da sessão podem informar a política a tempo.\\ \midrule
+	Dependências & Necessidade de abrir a aplicação do fabricante ou de ligação à Internet para que os dados cheguem. & Determina se a decisão pode depender dos dados sem intervenção do participante.\\ \midrule
+	Estabilidade & Registos alterados, duplicados ou eliminados após a primeira leitura. & Orienta o tratamento de versões e a deduplicação (RF13, RNF03).\\ \midrule
+	Coerência com o diário & Diferenças entre os horários e as durações importados e os registados no diário. & Descreve discrepâncias esperadas; não constitui validação da exatidão.\\ \midrule
+	Falhas & Comportamento com permissões revogadas e sem ligação. & Define as mensagens e o comportamento do protótipo quando os dados não estão disponíveis.\\
+\end{xltabular}
+\endgroup
+
+\subsection{Consequências para a conceção}
+\label{sec:chap4_technicalProofOutcomes}
+
+Antes da primeira noite, serão registados os horários das oportunidades diurnas de ensaio, a cadência de consulta e as manhãs de utilização habitual ou de falha provocada. Para a seleção técnica da via propõe-se que os horários e a duração da sessão estejam acessíveis em pelo menos quatro de cada cinco oportunidades de utilização habitual (80\%). Este limiar de engenharia admite uma oportunidade sem dados em cada cinco; não é uma norma clínica. A proporção será apresentada também como fração, por cenário e com o conjunto completo das manhãs. As falhas induzidas avaliam a recuperação e não serão misturadas com o desempenho habitual para escolher a via. Com uma pessoa e duas semanas, o resultado sustenta uma escolha provisória de integração, não uma estimativa de cobertura na população.
+
+Os resultados da prova técnica conduzem a decisões de conceção definidas à partida, evitando ajustar a interpretação depois de conhecidos os dados:
+
+\begin{itemize}
+	\item Se os dados de uma noite apenas ficarem disponíveis depois de o participante abrir a aplicação do fabricante, os pontos de decisão que os utilizam serão posteriores a esse momento, e a ausência de sincronização será tratada como dado em falta.
+	\item Se os estádios ou as medições fisiológicas não estiverem acessíveis, as políticas utilizarão apenas os horários e a duração da sessão, a par do diário e do histórico de utilização.
+	\item Se nenhuma via ensaiada atingir o critério para o horário previsto, testar-se-á, em novas manhãs, uma oportunidade diurna posterior ou uma decisão baseada no histórico de noites anteriores. Se continuar a não haver registos do vestível utilizáveis no momento da decisão, a QI2 não poderá ser respondida na forma atual. Essa situação será discutida com a orientação, para reformular a questão ou limitar as conclusões à viabilidade técnica, e ficará documentada como limitação.
+	\item Se as duas plataformas oferecerem condições semelhantes, a escolha do sistema operativo atenderá aos dispositivos que os potenciais participantes utilizam.
+\end{itemize}
+
+Em qualquer dos casos, o protótipo não utilizará dados recolhidos durante a noite para contactar o participante no período de repouso. A prova técnica determina que informação pode apoiar as decisões diurnas, e não uma exceção ao intervalo de silêncio definido na Secção~\ref{sec:chap4_scope}.
+
+\section{Conceção da solução}
+\label{sec:chap4_concepcao}
+
+A Figura~\ref{fig:arquiteturaApoioSono} organiza o protótipo em módulos com responsabilidades distintas. A recolha recebe observações do diário e da plataforma de saúde. O cálculo de indicadores produz, para cada ponto de decisão, uma descrição do que se sabia sobre o participante nesse instante. A segurança determina que ações são admissíveis; só depois se escolhe, entre essas ações, se há motivo para contactar o participante. O meio de transporte da mensagem não decide a sua pertinência.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small}, mod/.style={draw,rounded corners,align=center,text width=3.0cm,minimum height=0.84cm}, arr/.style={->,thick}]
+\node[mod] (dados) at (0,0) {Recolha e integração};
+\node[mod] (ind) at (4,0) {Cálculo de indicadores};
+\node[mod] (seg) at (4,-1.45) {Segurança: opções admissíveis};
+\node[mod] (pol) at (0,-1.45) {Decisão: regras ou modelo simples};
+\node[mod] (agen) at (0,-3) {Agendamento e nova verificação};
+\node[mod] (saida) at (4,-3) {Envio, cancelamento ou expiração};
+\node[mod,text width=7cm] (log) at (2,-4.55) {Registo de auditoria: entradas, versões, decisão e execução};
+\draw[arr] (dados)--(ind); \draw[arr] (ind)--(seg); \draw[arr] (seg)--(pol); \draw[arr] (pol)--(agen); \draw[arr] (agen)--(saida);
+\draw[dashed,->] (pol.west) -- ++(-0.3,0) |- (log.west);
+\draw[dashed,->] (saida.south) -- (saida.south |- log.north);
+\end{tikzpicture}
+\caption{Arquitetura proposta para a decisão e a entrega de recomendações. As setas tracejadas representam o registo para auditoria.}
+\label{fig:arquiteturaApoioSono}
+\end{figure}
+
+\paragraph{Dados e versões.} Cada observação tem uma origem, um identificador, um intervalo a que se refere e o instante da primeira leitura de cada versão. O diário e a estimativa instrumental ocupam campos distintos. Uma correção substitui o valor na vista corrente; a auditoria da decisão conserva a referência à versão efetivamente usada ou o conjunto mínimo de valores derivados necessário à sua reconstrução, sujeito aos prazos de conservação e às regras de eliminação do estudo. Por exemplo, se às 09h00 a política leu uma sessão de seis horas que o fabricante corrigiu para sete às 12h00, a vista atual pode mostrar sete horas, mas a reprodução da decisão das 09h00 deve continuar a usar seis. O mesmo princípio aplica-se a um diário preenchido retrospetivamente.
+
+\paragraph{Segurança e agendamento.} Cada ponto de decisão tem um identificador, uma hora local com fuso e um instante absoluto. O módulo de segurança produz o conjunto de ações admissíveis e os códigos de bloqueio a partir da versão do protocolo, do intervalo individual de repouso e dos limites de contacto. Uma política pode devolver uma ação admissível ou abster-se. O agendador recebe o prazo de validade da ação e revalida o contacto ao disparar: se entretanto o diário foi preenchido, a janela expirou ou começou o repouso, cancela o pedido e regista o motivo. Um canal que não permita cumprir o silêncio noturno não será usado para esse contacto. Os ajustes de tempo na cama pertencem exclusivamente ao circuito de simulação, sem ligação ao agendador dos participantes.
+
+\paragraph{Separação entre utilização e análise.} O percurso apresentado no telemóvel usa conteúdos aprovados e uma política versionada. Cada oportunidade prevista origina um registo, incluindo quando não há dados ou não é enviada mensagem. O registo distingue ação proposta, autorização, envio, apresentação quando observável, abertura e atividade concluída. A exportação para investigação permite reproduzir as entradas e executar uma segunda política sem disparar contactos. Assim, é possível usar a mesma arquitetura para o piloto prospetivo e para a comparação retrospetiva, sem expor o participante a um modelo em desenvolvimento.
+
+\section{Plano de avaliação}
+\label{sec:chap4_plano}
+
+A proposta separa o uso do protótipo da aprendizagem do modelo. No piloto (QI1), a condição adaptativa utiliza regras explícitas definidas antes do primeiro participante. Para a QI2, as oportunidades registadas são posteriormente anotadas e usadas, quando em número e diversidade suficientes, para desenvolver e avaliar um modelo simples. Esta sequência permite realizar o piloto sem depender de um modelo treinado em dados ainda inexistentes. A prova de duas semanas com a pulseira do investigador verifica a integração e não integra a amostra de avaliação da IA.
+
+\subsection{QI1: viabilidade e evolução dos participantes}
+\label{sec:chap4_pilotQI1}
+
+São candidatos adultos com queixas de insónia que satisfaçam a triagem acordada com a equipa clínica. O recrutamento e a utilização dependem de se encontrarem definidos o protocolo, o circuito de resposta, o consentimento e os procedimentos institucionais aplicáveis. A duração, a dimensão amostral possível e a forma de atribuição às condições serão fixadas antes do recrutamento. Na ausência de condições para realizar o piloto comparativo, a QI1 ficará sem resposta empírica.
+
+Ambas as condições dão acesso ao mesmo percurso de atividades, têm a mesma duração, o mesmo limite máximo de contactos e o mesmo período protegido. Na condição fixa, o conteúdo e os horários dos lembretes são predefinidos; na adaptativa, as regras podem selecionar entre conteúdos aprovados e adiar ou omitir o contacto em função do contexto. Suprimir um contacto por segurança aplica-se às duas condições. Serão reportadas as quantidades efetivas de mensagens e de atividades previstas: igualdade de limites não significa igualdade de exposição.
+
+A unidade de análise principal é o participante. A viabilidade será descrita pela retenção, pelo número de participantes com medidas inicial e final e pela proporção de oportunidades para as quais o sistema executou ou suprimiu o contacto conforme previsto. O ISI será aplicado antes do programa e no final; a diferença entre a pontuação final e a inicial é a principal medida clínica exploratória. Para a eficiência do sono, propõem-se duas janelas de sete noites, uma de referência antes da intervenção e outra no fim do programa. Em cada janela será calculada a média das eficiências noturnas válidas do diário de cada participante, com indicação do número de noites disponíveis. Os campos de qualidade subjetiva do diário constituem informação secundária.
+
+A adesão será descrita por participante em duas frações: diários preenchidos sobre diários esperados e atividades concluídas sobre atividades previstas no percurso comum. O denominador não depende do número de mensagens que a política decidiu enviar. As comparações entre condições apresentarão a distribuição dos resultados, a diferença observada e, quando a amostra o permitir, a respetiva incerteza. Serão identificadas as desistências, diários em falta e questionários sem par, sem imputar-lhes o valor zero. A usabilidade será estudada separadamente com tarefas de preenchimento e consulta, dificuldades observadas e um questionário de usabilidade selecionado antes do piloto. Quaisquer diferenças dizem respeito ao conjunto da adaptação testada, incluindo diferenças na frequência efetiva dos contactos; não isolam o efeito do momento, da IA ou da TCC-I.
+
+\subsection{QI2: pertinência de um contacto em oportunidades elegíveis}
+\label{sec:chap4_modelQI2}
+
+Para tornar a comparação exequível, propõe-se como primeira tarefa decidir se, num ponto diurno previamente definido, é pertinente apresentar nesse momento um lembrete para o diário ainda por preencher. A unidade é o par participante--oportunidade. O alvo é binário: «contactar agora» ou «não contactar agora», incluindo adiamento. Mede-se a concordância com o juízo independente da equipa sobre a pertinência do contacto, e não a probabilidade de abertura da mensagem nem o seu benefício terapêutico. Pontos bloqueados por segurança são contabilizados e testados separadamente; não entram como exemplos negativos fáceis no cálculo do desempenho do modelo.
+
+Considere-se uma oportunidade às 09h00, já fora do repouso, com o diário por preencher. Se o participante costuma registar o diário pouco depois dessa hora e já recebeu um lembrete admissível nessa manhã, pode ser adequado aguardar. Num segundo caso, a hora habitual passou e não houve contacto recente. Os avaliadores ponderam se há motivo para um lembrete com base no histórico acessível nessa ocasião. Se os dados da última noite ainda não chegaram, essa ausência fica explícita; o registo que a pulseira acrescentar mais tarde não pode alterar o exemplo. Se os dois casos forem sempre resolvidos pela mesma regra, a ausência de valor adicional do modelo será um resultado informativo.
+
+Serão extraídos de ambas as condições pontos programados, com e sem envio, e não apenas aqueles a que o participante respondeu. Para cada caso, os dois profissionais de apoio clínico serão convidados a classificar a pertinência segundo um guião previamente acordado, sem acesso à condição atribuída, às saídas das políticas ou aos acontecimentos posteriores. Registar-se-ão os rótulos individuais, a concordância inicial e as divergências; os casos sem informação suficiente ficarão identificados. A referência final será obtida por consenso quando possível, reportando a cobertura e o número de casos não resolvidos. A equipa não terá de aprovar lembretes em tempo real.
+
+Para o lembrete do diário, propõe-se como referência operacional contactar no primeiro ponto elegível após a hora habitual de preenchimento em que o diário continua em falta, respeitando o limite de contactos. Na ausência de histórico suficiente usa-se a janela de preferência indicada pelo participante. O cálculo da hora habitual, o histórico mínimo e o intervalo entre tentativas serão fixados antes do piloto e não serão ajustados a partir dos rótulos de teste. Esta regra produz a previsão comparadora; os rótulos continuam a ser atribuídos independentemente. Como alternativa, propõe-se regressão logística regularizada usando um conjunto pequeno de variáveis, como hora relativa ao fim do repouso, hábito de preenchimento, tempo desde o último contacto e indicadores de noites anteriores disponíveis, com indicação da sua origem e ausência. O treino, a escolha de variáveis, o tratamento de dados em falta e o limiar de decisão usarão apenas o conjunto de desenvolvimento. O teste, definido antes do ajuste do modelo, reservará participantes distintos e oportunidades de um período posterior; não se dividirão aleatoriamente as noites de uma mesma pessoa entre treino e teste. Ambas as políticas serão reproduzidas sobre as mesmas entradas e o mesmo conjunto de opções admissíveis, sem envio de mensagens. Se a cobertura o permitir, uma comparação adicional com e sem indicadores do vestível mostrará se esses dados acrescentam informação ao diário e ao histórico.
+
+A avaliação reportará a matriz de confusão, a sensibilidade, o valor preditivo positivo, os falsos avisos por participante e a cobertura dos pontos avaliáveis. As diferenças entre políticas serão calculadas nos mesmos casos; a incerteza, quando estimável, terá em conta o agrupamento por participante. Uma métrica sem denominador será indicada como não estimável. Sem participantes independentes para teste, sem representação das duas classes ou sem rótulos suficientes, não será possível concluir sobre o desempenho fora da amostra. Nesse cenário apresentam-se a cobertura alcançada, a comparação descritiva que for possível e os resultados da verificação técnica. Exemplos simulados servem para testar o software; não substituem esta avaliação.
+
+\section{Rastreabilidade entre as questões e a avaliação}
+\label{sec:chap4_rastreio}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Plano de avaliação: unidade, referência e interpretação por questão.}
+\label{tab:chap4_planoQI}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.25cm}*{2}{>{\raggedright\arraybackslash}X}@{}}
+\toprule
+ & \textbf{QI1: piloto} & \textbf{QI2: comparação de políticas} \\ \midrule
+Unidade & Participante seguido no programa. & Oportunidade diurna elegível de cada participante. \\ \midrule
+Dados & ISI inicial e final, diário, atividades previstas e concluídas, contactos e retenção. & Estado do diário, histórico, dados do vestível e respetiva disponibilidade à hora da decisão. \\ \midrule
+Comparador e referência & Apoio genérico em horário fixo vs. adaptação por regras; linha de base individual para a evolução. & Regras vs. modelo nas mesmas entradas; referência independente anotada pelos profissionais. \\ \midrule
+Indicadores & Viabilidade, adesão, variação do ISI e da eficiência do sono; qualidade subjetiva secundária. & Sensibilidade, valor preditivo positivo, falsos avisos por participante, cobertura e concordância dos avaliadores. \\ \midrule
+Requisitos-chave & RF02, RF07, RF10, RF24, RF30, RF41, RF44 e RF46. & RF12, RF13, RF42, RF43, RF45, RF46, RF47, RNF03 e RNF15. \\ \midrule
+Conclusão permitida & Viabilidade e diferenças exploratórias entre as condições utilizadas. & Capacidade de reproduzir a referência em casos independentes; não demonstra melhoria clínica. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A Tabela~\ref{tab:chap4_planoQI} relaciona cada pergunta com a evidência necessária para lhe responder. A passagem a utilização com participantes depende primeiro de testes de fronteira, de sincronização e de auditoria (Secção~\ref{sec:chap4_requirementVerification}). Um bloqueio que evite uma intervenção indevida constitui um resultado correto da segurança; não é, por si só, um acerto preditivo da IA. A interpretação final distinguirá estes resultados técnicos das observações do piloto e dos resultados do modelo em teste independente.

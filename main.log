@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.10.13)  15 NOV 2026 23:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2025.10.13)  10 DEC 2026 22:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -88,21 +88,16 @@ on input line 2078.
 File: bblopts.cfg 2005/09/08 v0.1 add Arabic and Farsi to "declared" options of
  babel
 )
-(C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/babel-english\english.l
-df
-Language: english 2017/06/06 v3.3r English support from the babel system
+(C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/babel-portuges\portugue
+se.ldf
+Language: portuges 2021/07/09 v1.2t Portuguese support from the babel system
 
-(C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/en\babel
--english.tex
-Package babel Info: Importing font and identification data for english
-(babel)             from babel-en.ini. Reported on input line 12.
+(C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/generic/babel/locale/pt\babel
+-portuguese.tex
+Package babel Info: Importing font and identification data for portuguese
+(babel)             from babel-pt.ini. Reported on input line 12.
 )
-Package babel Info: Hyphen rules for 'canadian' set to \l@english
-(babel)             (\language0). Reported on input line 102.
-Package babel Info: Hyphen rules for 'australian' set to \l@ukenglish
-(babel)             (\language73). Reported on input line 105.
-Package babel Info: Hyphen rules for 'newzealand' set to \l@ukenglish
-(babel)             (\language73). Reported on input line 108.
+Package babel Info: Making " an active character on input line 143.
 ))
 (C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrbase.sty
 Package: scrbase 2025/09/09 v3.48 KOMA-Script package (KOMA-Script-independent 
@@ -455,17 +450,19 @@ Package: tracklang 2026/05/24 v1.6.8 (NLCT) Track Languages
 
 (C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/generic/tracklang\tracklang.t
 ex)
-Package tracklang Info: Tracking dialect `english' (language `english') on inpu
-t line 52.
+Package tracklang Info: Tracking dialect `portuguese' (language `portuges') on 
+input line 52.
 )
 (C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/translator\translator.s
 ty
 Package: translator 2021-05-31 v1.12d Easy translation of strings in LaTeX
 )
-(C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/glossaries-english\glos
-saries-english.ldf
-File: glossaries-english.ldf 2014/11/23 v1.0
-)
+(C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/glossaries-portuges\glo
+ssaries-portuges.ldf
+File: glossaries-portuges.ldf 2014/11/23 v1.0
+
+(C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/glossaries-portuges\glo
+ssaries-portuges-utf8.ldf))
 (C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/datatool\datatool-base.
 sty
 Package: datatool-base 2026/07/31 v3.4.4 (NLCT)
@@ -568,8 +565,8 @@ File: datatool-utf8.ldf 2026/07/31 v3.4.4 (NLCT)
 \@dtl@foreach@level=\count370
 
 
-Package tracklang Warning: No `datatool' support for dialect `english'  on inpu
-t line 9924.
+Package tracklang Warning: No `datatool' support for dialect `portuguese'  on i
+nput line 9924.
 
 \dtl@codeA=\count371
 \dtl@codeB=\count372
@@ -1536,7 +1533,10 @@ LaTeX Font Info:    Trying to load font information for T1+lmr on input line 12
  (C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-(main.aux)
+(main.aux
+Package babel Info: 'portuguese' activates 'portuges' shorthands.
+(babel)             Reported on input line 18.
+)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 121.
@@ -1557,14 +1557,8 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 121.
 LaTeX Font Info:    ... okay on input line 121.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 121.
 LaTeX Font Info:    ... okay on input line 121.
-
-(C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/translations/dicts\tran
-slations-basic-dictionary-english.trsl
-File: translations-basic-dictionary-english.trsl (english translation file `tra
-nslations-basic-dictionary')
-)
-Package translations Info: loading dictionary `translations-basic-dictionary' f
-or `english'. on input line 121.
+Package translations Info: no dictionary file `translations-basic-dictionary-po
+rtuges.trsl' found. on input line 121.
 
 (C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
 ii
@@ -1636,26 +1630,30 @@ Package caption Info: End \AtBeginDocument code.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package scrbase Info: activating english \dissertationdisclamer on input line 1
-21.
-Package scrbase Info: activating english \advisorlabel on input line 121.
-Package scrbase Info: activating english \coadvisorlabel on input line 121.
-Package scrbase Info: activating english \supervisorlabel on input line 121.
-Package scrbase Info: activating english \cosupervisorlabel on input line 121.
-Package scrbase Info: activating english \evallabel on input line 121.
-Package scrbase Info: activating english \presidentlabel on input line 121.
-Package scrbase Info: activating english \memberslabel on input line 121.
-Package scrbase Info: activating english \statementlabel on input line 121.
-Package scrbase Info: activating english \statementtext on input line 121.
-Package scrbase Info: activating english \dedicationlabel on input line 121.
-Package scrbase Info: activating english \abslabel on input line 121.
-Package scrbase Info: activating english \keywordslabel on input line 121.
-Package scrbase Info: activating english \abslabelotherlang on input line 121.
-Package scrbase Info: activating english \abbrevname on input line 121.
-Package scrbase Info: activating english \constantsname on input line 121.
-Package scrbase Info: activating english \symbolsname on input line 121.
-Package scrbase Info: activating english \acknowledgementlabel on input line 12
+Package scrbase Info: activating portuguese \dissertationdisclamer on input lin
+e 121.
+Package scrbase Info: activating portuguese \advisorlabel on input line 121.
+Package scrbase Info: activating portuguese \coadvisorlabel on input line 121.
+Package scrbase Info: activating portuguese \supervisorlabel on input line 121.
+
+Package scrbase Info: activating portuguese \cosupervisorlabel on input line 12
 1.
+Package scrbase Info: activating portuguese \evallabel on input line 121.
+Package scrbase Info: activating portuguese \presidentlabel on input line 121.
+Package scrbase Info: activating portuguese \memberslabel on input line 121.
+Package scrbase Info: activating portuguese \statementlabel on input line 121.
+Package scrbase Info: activating portuguese \statementtext on input line 121.
+Package scrbase Info: activating portuguese \dedicationlabel on input line 121.
+
+Package scrbase Info: activating portuguese \abslabel on input line 121.
+Package scrbase Info: activating portuguese \keywordslabel on input line 121.
+Package scrbase Info: activating portuguese \abslabelotherlang on input line 12
+1.
+Package scrbase Info: activating portuguese \abbrevname on input line 121.
+Package scrbase Info: activating portuguese \constantsname on input line 121.
+Package scrbase Info: activating portuguese \symbolsname on input line 121.
+Package scrbase Info: activating portuguese \acknowledgementlabel on input line
+ 121.
 Package pgfplots notification 'compat/show suggested version=true': document ha
 s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
@@ -1664,12 +1662,12 @@ Package hyperref Info: Link coloring OFF on input line 121.
 \@outlinefile=\write8
 \openout8 = `main.out'.
 
-Package biblatex Info: Trying to load language 'english'...
-Package biblatex Info: ... file 'english.lbx' found.
+Package biblatex Info: Trying to load language 'portuguese'...
+Package biblatex Info: ... file 'portuguese.lbx' found.
 
-(C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/lbx\english.lb
-x
-File: english.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
+(C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/biblatex/lbx\portuguese
+.lbx
+File: portuguese.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
 )
 Package biblatex Info: Input encoding 'utf8' detected.
 Package biblatex Info: Automatic encoding selection.
@@ -1686,7 +1684,7 @@ Package biblatex Info: Reference segment=0 on input line 121.
 \openout9 = `main.glsdefs'.
 
 )
-<frontmatter/assets/isep_logo.pdf, id=310, 8130.375pt x 993.7125pt>
+<frontmatter/assets/isep_logo.pdf, id=410, 8130.375pt x 993.7125pt>
 File: frontmatter/assets/isep_logo.pdf Graphic file (type pdf)
 <use frontmatter/assets/isep_logo.pdf>
 Package pdftex.def Info: frontmatter/assets/isep_logo.pdf  used on input line 1
@@ -1709,8 +1707,28 @@ sets/isep_logo.pdf>]
 
 ]
 --------------------
- Statement of Integrity
+ Declara\c {c}\~ao de Integridade
 --------------------
+
+Underfull \hbox (badness 10000) in paragraph at lines 18--19
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 18--19
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 18--19
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 18--19
+
+ []
+
 
 
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 2
@@ -1750,7 +1768,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 ]
 --------------------
- Dedicatory
+ Dedicat\'oria
 --------------------
 
 
@@ -1762,15 +1780,8 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 ]
 --------------------
- Abstract
+ Resumo
 --------------------
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 4
-7.
-(C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
-(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 47.
 
 
 [7
@@ -1781,14 +1792,10 @@ LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10.95> not available
 
 ]
 --------------------
- Abstract
+ Resumo
 --------------------
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 58.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 58.
 --------------------
- Acknowledgement
+ Agradecimentos
 --------------------
 
 
@@ -1806,27 +1813,21 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 ] (main.toc
 
-[13])
+[13]
+
+[14])
 \tf@toc=\write10
 \openout10 = `main.toc'.
 
 
 
-[14] (main.lof)
-\tf@lof=\write11
-\openout11 = `main.lof'.
-
-
-
-[15
-
-]
+[15]
 
 [16
 
-] (main.lot)
-\tf@lot=\write12
-\openout12 = `main.lot'.
+] (main.lof)
+\tf@lof=\write11
+\openout11 = `main.lof'.
 
 
 
@@ -1834,52 +1835,45 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 
 [18
 
-] (main.loa)
-\tf@loa=\write13
-\openout13 = `main.loa'.
+] (main.lot)
+\tf@lot=\write12
+\openout12 = `main.lot'.
 
+
+No file main.acr.
 
 
 [19]
 
 [20
 
-] (main.lol)
-\tf@lol=\write14
-\openout14 = `main.lol'.
-
-
-No file main.acr.
-
-
-[21]
-
-[22
-
 ]) (ch1/chapter1.tex
-Chapter 1.
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 2
-9.
-(C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
-File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
+Cap\'{\i }tulo 1.
+
 
 [1
 
-{C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]) 
-(ch2/chapter2.tex
-
-[2]
-Chapter 2.
-
-
-[3
-
 ]
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 4
+1.
+ (C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
+File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+
+Package babel Info: 'portuguese' activates 'portuges' shorthands.
+(babel)             Reported on input line 46.
+[2{C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
+
+
+[3]) (ch2/chapter2.tex
 
 [4]
+Cap\'{\i }tulo 2.
 
-[5]
+
+[5
+
+]
 
 [6]
 
@@ -1889,18 +1883,24 @@ Chapter 2.
 
 [9]
 
+[10]
+
+[11]
+
 LaTeX Warning: Command \^ invalid in math mode on input line 165.
 
 
 
-[10{C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.e
+[12{C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.e
 nc}{C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{
 C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}]
 
+Overfull \hbox (2.11195pt too wide) in paragraph at lines 198--199
+[]\T1/lmr/m/n/10.95 Por fim, a ava-li-a-ção do sis-tema de-verá dis-tin-guir a 
+qua-li-dade das es-ti-ma-ti-vas do \T1/lmr/m/it/10.95 smartwatch
+ []
 
-[11]
 
-[12]
 
 [13]
 
@@ -1908,50 +1908,42 @@ C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}]
 
 [15]
 
-LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 320.
-
-
-
 [16]
 
 [17]
 
-[18]) (ch3/chapter3.tex
+LaTeX Warning: No positions in optional float specifier.
+               Default added (so using `tbp') on input line 322.
+
+
+
+[18]
 
 [19]
 
-[20
-
-]
-Chapter 3.
-
-Overfull \hbox (2.05896pt too wide) in paragraph at lines 16--17
-[]\T1/lmr/m/n/10.95 O capí-tulo começa por ap-re-sen-tar a es-traté-gia de pesq
-uisa e se-leção dos tra-bal-hos. Seguida-
- []
-
-
+[20]) (ch3/chapter3.tex
 
 [21]
 
-[22]
+[22
+
+]
+Cap\'{\i }tulo 3.
+
 
 [23]
 
 [24]
 
 [25]
-Overfull \hbox (6.29657pt too wide) in paragraph at lines 138--139
-[]\T1/lmr/m/n/10.95 A doc-u-men-tação es-clarece que a apli-cação não sub-sti-t
-ui os cuida-dos profis-sion-ais necessários
- []
-
-
 
 [26]
 
 [27]
+
+[28]
+
+[29]
 Overfull \hbox (1.7096pt too wide) in paragraph at lines 243--243
 []|\T1/lmr/bx/n/10.95 SleepWatch|  
  []
@@ -1961,31 +1953,15 @@ Overfull \hbox (1.91803pt too wide) in paragraph at lines 243--243
 []|\T1/lmr/bx/n/10.95 BetterSleep|  
  []
 
-[28]
+[30]
 
-[29] [30]
-
-[31]
-Overfull \hbox (3.88458pt too wide) in paragraph at lines 300--301
-[]\T1/lmr/m/n/10.95 Chinoy et al. (2021) avaliaram sete dis-pos-i-tivos de con-
-sumo em 34 adul-tos jovens saudáveis,
- []
-
-
-
-[32]
+[31] [32]
 
 [33]
 
 [34]
 
 [35]
-Overfull \hbox (4.04594pt too wide) in paragraph at lines 427--428
-[]\T1/lmr/m/n/10.95 Para uma apli-cação de TCC-I, esta pos-si-bil-i-dade pode s
-er con-cretizada através de condições
- []
-
-
 
 [36]
 
@@ -1997,63 +1973,114 @@ er con-cretizada através de condições
 
 [40]
 
-[41] [42]
+[41]
 
-[43]
+[42]
 
-[44]
+[43] [44]
 
-[45])
-
-LaTeX Warning: Empty bibliography on input line 148.
-
-(appendices/appendixA.tex
+[45]
 
 [46]
-Appendix A.
+
+[47]) (ch4/chapter4.tex
+
+[48]
+Cap\'{\i }tulo 4.
+
+
+[49
+
+]
+
+[50] [51]
+
+[52] [53] [54]
+
+[55]
+
+[56]
+
+[57]
+
+[58] [59]
+
+[60]
+
+[61]
+
+[62]
+
+[63])
+
+[64]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
+48.
+ (C:\Users\pedro\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 
-[47
+[65
 
-] (main.aux)
+] (appendices/requisitos-prototipo.tex
+
+[66]
+Ap\^endice A.
+[67
+
+] [68] [69])
+
+[70] (main.aux)
  ***********
 LaTeX2e <2025-06-01> patch level 1
 L3 programming layer <2020/03/25>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 185C9857581253FD83F7219B75A31D3E;20093.
+(rerunfilecheck)             Checksum: 73EAF70382AF08E323E27F22DBAD5BB7;25682.
+
+Package biblatex Warning: Please rerun LaTeX.
+(biblatex)                Page breaks have changed.
+
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 59770 strings out of 468130
- 1438726 string characters out of 5430632
- 2417957 words of memory out of 5000000
- 87370 multiletter control sequences out of 15000+600000
- 716618 words of font info for 87 fonts, out of 8000000 for 9000
+ 60120 strings out of 468130
+ 1439483 string characters out of 5430632
+ 2427615 words of memory out of 5000000
+ 87644 multiletter control sequences out of 15000+600000
+ 703516 words of font info for 80 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 101i,20n,131p,2475b,2920s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 101i,20n,131p,2475b,2777s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-pdfTeX warning (dest): name{table.44.8} has been referenced but does not exist,
+pdfTeX warning (dest): name{table.56.6} has been referenced but does not exist,
+ replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.55.5} has been referenced but does not exist,
+ replaced by a fixed one
+
+
+pdfTeX warning (dest): name{table.49.1} has been referenced but does not exist,
  replaced by a fixed one
 
 <C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb>
 <C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb>
-<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx9.pfb><
-C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb>
-<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb>
-<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><
-C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr6.pfb><C:
-/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/U
-sers/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Use
-rs/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Use
-rs/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmro10.pfb><C:/Use
-rs/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Use
-rs/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb>
-Output written on main.pdf (69 pages, 565368 bytes).
+<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb
+><C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb
+><C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb>
+<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb>
+<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmro10.pfb>
+<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb>
+<C:/Users/pedro/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
+Output written on main.pdf (90 pages, 612407 bytes).
 PDF statistics:
- 861 PDF objects out of 1000 (max. 8388607)
- 184 named destinations out of 1000 (max. 500000)
- 626 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1221 PDF objects out of 1440 (max. 8388607)
+ 270 named destinations out of 1000 (max. 500000)
+ 826 words of extra memory for PDF output out of 10000 (max. 10000000)
 
