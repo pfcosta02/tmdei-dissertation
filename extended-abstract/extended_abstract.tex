@@ -1,104 +1,150 @@
+% Compilar duas vezes com XeLaTeX. Referências incluídas no fim.
 \documentclass[11pt,a4paper]{article}
-
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage[portuguese]{babel}
-\usepackage{lmodern}
+\usepackage[provide=*,portuguese]{babel}
 \usepackage[margin=2.3cm]{geometry}
-\usepackage{microtype}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{array}
-\usepackage{enumitem}
-\usepackage{pgfgantt}
-\usepackage{csquotes}
+\usepackage{booktabs,tabularx,pgfgantt}
 \usepackage[hidelinks]{hyperref}
-\usepackage{xurl}
-\usepackage[style=authoryear-comp,backend=biber,maxcitenames=2,uniquelist=minyear,maxbibnames=7,minbibnames=6]{biblatex}
-\DeclareDelimFormat{nameyeardelim}{\addcomma\space}
-\setcounter{biburlnumpenalty}{9000}
-\setcounter{biburllcpenalty}{7000}
-\setcounter{biburlucpenalty}{8000}
-\addbibresource{../mainbibliography.bib}
-
-\setlength{\parskip}{0.45em}
+\linespread{1.105}
+\setlength{\parskip}{0.82em plus 1pt minus 1pt}
+\setlength{\intextsep}{14pt}
+\raggedbottom
 \setlength{\parindent}{0pt}
-\setlist{nosep,leftmargin=1.3em}
-\renewcommand{\arraystretch}{1.15}
-
-\title{\textbf{Decisão adaptativa e segura do apoio numa aplicação móvel de TCC-I: integração do diário de sono e de um dispositivo vestível}\\[0.4em]
-\large Extended abstract}
-\author{Pedro Costa\\
-\small Mestrado em Engenharia Informática -- Engenharia de Software\\
-\small Instituto Superior de Engenharia do Porto\\
-\small Orientadora: Professora Paula Escudeiro \quad Coorientadora: Professora Raquel Almeida}
-\date{\today}
-
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\tema}[1]{\textbf{#1.}\enspace}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \begin{document}
-\maketitle
-
-%-------------------------------------------------------------------------------
-\section{Título provisório}
-
-\textit{Decisão adaptativa e segura do apoio numa aplicação móvel de TCC-I: integração do diário de sono e de um dispositivo vestível.}
-
-%-------------------------------------------------------------------------------
+\begin{center}
+{\small Instituto Superior de Engenharia do Porto \quad|\quad PREPD \quad|\quad \textit{Extended abstract}\par}
+\vspace{0.65em}
+{\Large\bfseries Decisão adaptativa numa aplicação móvel de TCC-I:\\[2pt]
+integração do diário de sono e de dados de um dispositivo vestível\par}
+\vspace{0.6em}
+\textbf{Pedro Costa} \quad Mestrado em Engenharia Informática -- Engenharia de Software\\
+{\small Orientadora: Professora Paula Escudeiro \quad Coorientadora: Professora Raquel Almeida\\
+Dezembro de 2026}
+\end{center}
 \section{Introdução e enquadramento do problema}
+Estima-se que 16,2\% dos adultos tenham insónia clinicamente significativa \cite{benjafield2025}. A Terapia Cognitivo-Comportamental para a Insónia (TCC-I), tratamento de primeira linha da insónia crónica \cite{riemann2023}, pode ser disponibilizada por meios digitais \cite{vedaa2020}. Uma aplicação móvel pode apoiar atividades entre sessões, como o preenchimento do diário de sono.
 
-A insónia afeta uma parte significativa da população adulta: uma estimativa global aponta para 16,2\% de adultos com insónia clinicamente relevante \parencite{benjafield2025}. A TCC-I é o tratamento de primeira linha da insónia crónica \parencite{riemann2023,edinger2021} e pode ser disponibilizada por meios digitais com benefício na gravidade da insónia \parencite{vedaa2020}. Grande parte do tratamento decorre entre sessões, em atividades como o diário de sono, que uma aplicação móvel pode apoiar com conteúdos e lembretes.
+Um lembrete para preencher o diário ilustra o problema. Se o participante ainda estiver a dormir, o contacto pode interromper o repouso. Se já tiver preenchido o diário, o lembrete é redundante. Mesmo que o dispositivo vestível estime corretamente o fim do sono, essa estimativa pode chegar à aplicação depois da hora prevista para o contacto.
 
-Programas digitais estabelecidos já adaptam recomendações a partir do diário \parencite{ritterband2017}, e os dispositivos vestíveis acrescentam estimativas recolhidas automaticamente, embora com limitações na identificação da vigília \parencite{chinoy2021}. Está por demonstrar se combinar estas fontes melhora as decisões sobre \textit{que} apoio apresentar, \textit{quando} e \textit{se} o participante deve ser contactado. A questão é técnica antes de ser clínica: um dado só pode informar uma decisão se estiver disponível no momento em que esta é tomada, e um lembrete noturno pode prejudicar o próprio sono que pretende apoiar.
+O desafio é decidir \textbf{se, quando e como apoiar o participante} com os dados disponíveis nesse instante, respeitando o repouso e permitindo reconstituir a decisão após sincronizações tardias.
 
-O problema delimitado é, assim, \textbf{conceber e avaliar um mecanismo que seleciona apoio de um percurso de TCC-I aprovado e decide o momento de o apresentar, usando apenas a informação disponível à data, sob restrições de segurança verificáveis e com decisões reconstituíveis}. O trabalho não diagnostica, não prescreve e não ajusta autonomamente o horário de sono dos participantes.
+Um fisiologista do sono e um terapeuta ocupacional com formação em TCC-I definirão o percurso dos adultos com queixas de insónia. As orientadoras acompanham a investigação, a instituição supervisiona a proteção de dados e as interfaces dos fornecedores condicionam o acesso aos registos.
 
-As principais partes interessadas são: os adultos com queixas de insónia que participam no piloto; a equipa de apoio clínico, constituída por um fisiologista do sono e um terapeuta ocupacional com formação em TCC-I, que define o percurso, os conteúdos e os critérios de encaminhamento; as orientadoras e a instituição; o responsável pelo tratamento de dados e o encarregado de proteção de dados; e os fornecedores do dispositivo e das plataformas de saúde, cujas interfaces condicionam os dados acessíveis.
-
-%-------------------------------------------------------------------------------
 \section{Perguntas de investigação e objetivos}
+\tema{Pergunta principal}Como conceber e avaliar um mecanismo de decisão adaptativa numa aplicação móvel de apoio à TCC-I que integre o diário de sono e os dados de um dispositivo vestível, respeite as restrições de segurança clínica e permita reconstituir cada decisão?
 
-\textbf{Pergunta principal:} em que medida a integração do diário de sono e de um dispositivo vestível permite decidir, de forma segura e reconstituível, que apoio de TCC-I apresentar e quando?
+\textbf{QI1:} Em adultos com queixas de insónia elegíveis após triagem, que diferenças se observam na evolução da gravidade da insónia, medida pelo Índice de Gravidade da Insónia (ISI), na eficiência do sono e na adesão à TCC-I entre recomendações personalizadas e adaptadas ao contexto e recomendações genéricas disponibilizadas em horários fixos?
 
-\begin{itemize}
-	\item \textbf{QI1:} Em adultos com queixas de insónia elegíveis após triagem, que diferenças se observam na evolução da gravidade da insónia, medida pelo Índice de Gravidade da Insónia (ISI), na eficiência do sono e na adesão à TCC-I entre recomendações personalizadas e adaptadas ao contexto e recomendações genéricas disponibilizadas em horários fixos?
-	\item \textbf{QI2:} Com que fiabilidade e desempenho um mecanismo de inteligência artificial identifica oportunidades de intervenção de TCC-I previamente definidas, com base nos dados do dispositivo vestível e do diário de sono disponíveis no momento da decisão, em comparação com um mecanismo baseado em regras explícitas e sob as mesmas restrições de segurança clínica?
-\end{itemize}
+\textbf{QI2:} Com que fiabilidade e desempenho um mecanismo de inteligência artificial identifica oportunidades de intervenção de TCC-I previamente definidas, com base nos dados do dispositivo vestível e do diário de sono disponíveis no momento da decisão, em comparação com um mecanismo baseado em regras explícitas e sob as mesmas restrições de segurança clínica?
 
-\textbf{Objetivos:} (O1) verificar que dados do dispositivo ficam acessíveis à aplicação, com que atraso e regularidade; (O2) definir com a equipa clínica o percurso, os conteúdos e os critérios de oportunidade; (O3) desenvolver um protótipo móvel com diário, importação de dados, percurso de TCC-I, módulo de segurança e registo de decisões; (O4) verificar por testes de fronteira que nenhuma decisão viola as restrições, em particular o silêncio durante o repouso; (O5) realizar um piloto de viabilidade que compare as duas condições da QI1; (O6) comparar retrospetivamente um modelo simples e regras explícitas nos mesmos pontos de decisão, face a uma referência independente.
+\tema{Objetivo geral}Desenvolver e avaliar um protótipo móvel de apoio à TCC-I que utilize dados do diário de sono e de um dispositivo vestível para personalizar o conteúdo e o momento das recomendações, visando melhorar a adesão à TCC-I e reduzir a gravidade da insónia em adultos.
 
-\textbf{Contributos esperados:} um modelo de dados que distingue o diário das estimativas do dispositivo e conserva origem, versões e instante de disponibilidade; um módulo de segurança independente das políticas de decisão; um protótipo funcional; e uma avaliação que delimita o que a adaptação e o modelo acrescentam face a regras explícitas, incluindo a possibilidade de não acrescentarem.
+\textbf{Objetivos específicos}
+\begin{description}
+\setlength{\itemsep}{0.58em}
+\item[O1] Medir a cobertura e o atraso dos dados.
+\item[O2] Definir conteúdos e critérios com a equipa clínica.
+\item[O3] Implementar o protótipo.
+\item[O4] Testar a segurança e a rastreabilidade.
+\item[O5] Avaliar a usabilidade e comparar as duas condições no piloto (QI1).
+\item[O6] Comparar retrospetivamente o modelo e as regras (QI2).
+\end{description}
 
-%-------------------------------------------------------------------------------
+\tema{Contributos esperados}Um módulo de segurança independente, decisões auditáveis e uma avaliação do valor acrescentado dos dados do dispositivo.
+
+
 \section{Estado da arte}
+\tema{Pesquisa documental}O levantamento exploratório procurou identificar que dados as aplicações usam para adaptar o conteúdo e o momento do apoio e como avaliam essas decisões. A pesquisa será consolidada na PubMed, IEEE Xplore e ACM Digital Library, complementada pela Scopus ou Web of Science e pela consulta de referências e citações. Combinar-se-ão termos relativos à insónia (\textit{insomnia}, \textit{CBT-I}), à tecnologia (\textit{mobile app}, \textit{digital intervention}, \textit{wearable}, \textit{consumer sleep tracker}) e à decisão (\textit{just-in-time adaptive intervention}, \textit{receptivity}, \textit{micro-randomized trial}).
 
-\textbf{Processo de pesquisa.} Foi realizado um levantamento exploratório, a consolidar numa pesquisa estruturada na PubMed, IEEE Xplore e ACM Digital Library, complementada por Scopus ou Web of Science e pela consulta das referências e citações dos trabalhos selecionados. Objetivo: identificar como as soluções digitais para a insónia usam dados individuais para adaptar o conteúdo e o momento do apoio, e com que evidência. Palavras-chave em inglês, combinadas por eixo: \textit{insomnia}, \textit{CBT-I}, \textit{digital intervention}, \textit{mobile app}, \textit{wearable}, \textit{consumer sleep tracker}, \textit{just-in-time adaptive intervention}, \textit{receptivity}, \textit{micro-randomized trial}, \textit{reinforcement learning}. Inclusão: adultos, português ou inglês, publicações desde 2015 (com exceções fundamentadas), estudos de intervenção, validação de dispositivos, desenvolvimento de sistemas e orientações clínicas. Exclusão: materiais promocionais sem fundamentação verificável e estudos exclusivamente pediátricos sem contributo metodológico.
+Serão incluídos estudos com adultos, validações de dispositivos, descrições técnicas e orientações clínicas em português ou inglês desde 2015, admitindo trabalhos anteriores de referência. Excluem-se materiais promocionais sem suporte verificável e estudos exclusivamente pediátricos sem contributo metodológico. A pesquisa documentará as expressões usadas, as datas, os critérios de seleção e os motivos de exclusão.
 
-\textbf{TCC-I digital e personalização.} Os programas automatizados de TCC-I demonstraram benefício face a controlos educativos \parencite{vedaa2020,ritterband2017} e já adaptam recomendações a partir do diário. Os ensaios avaliam, contudo, o programa completo: não isolam o efeito da personalização nem do momento de entrega. A plataforma iREST liga aplicação e portal clínico, mas a decisão sobre as componentes cabe ao profissional \parencite{pulantara2018}.
+\tema{Personalizar o conteúdo ou escolher o momento}O levantamento inicial de onze aplicações permitiu distinguir programas estruturados de TCC-I, ferramentas de apoio entre consultas e aplicações centradas na monitorização ou no relaxamento. No programa SHUTi, os dados do diário permitem adaptar as recomendações \cite{ritterband2017}. Os ensaios que comparam programas digitais completos com conteúdos educativos mostram benefícios na gravidade da insónia \cite{vedaa2020,ritterband2017}, mas não permitem atribuir a melhoria ao horário dos lembretes.
 
-\textbf{Dispositivos vestíveis.} Os dispositivos de consumo identificam melhor o sono do que a vigília e o desempenho varia entre equipamentos \parencite{chinoy2021}. Integrados numa intervenção digital, aumentaram o preenchimento do diário sem diferença significativa na evolução do ISI \parencite{aji2022}. A literatura raramente descreve quando os dados ficam disponíveis à aplicação, o que determina se podem informar uma decisão.
+\tema{Medição e disponibilidade}Na comparação com a polissonografia, os dispositivos de consumo estudados por Chinoy e colaboradores identificaram melhor o sono do que a vigília, com diferenças entre equipamentos \cite{chinoy2021}. A imobilidade durante a vigília pode, por isso, originar discrepâncias face ao diário. A precisão da estimativa e a sua disponibilidade são problemas distintos: um registo sincronizado à tarde pode ser útil para analisar tendências, mas não permite justificar retrospetivamente uma decisão tomada de manhã.
 
-\textbf{Decisão adaptativa.} O modelo das intervenções adaptativas no momento certo (JITAI) organiza pontos de decisão, variáveis de adaptação, opções (incluindo não intervir) e regras de decisão \parencite{nahumshani2018}. As abordagens vão de regras explícitas a modelos de recetividade \parencite{mishra2021} e a aprendizagem por reforço \parencite{liao2020}. Na comparação, as regras são inspecionáveis e funcionam sem dados de treino; os modelos preditivos exigem rótulos e validação temporal e preveem resposta, não benefício; a aprendizagem por reforço exige uma recompensa fundamentada e um volume de decisões que um piloto pequeno não oferece. Os ensaios microaleatorizados permitem estimar efeitos proximais de opções repetidas \parencite{klasnja2015}; no sono, foram usados para avaliar \textit{feedback} diário a partir de um dispositivo \parencite{takeuchi2024}, sem comparar políticas de seleção do momento.
+Num ensaio piloto com 128 participantes, Aji e colaboradores observaram mais entradas no diário no grupo com dispositivo vestível do que no grupo que recebeu apenas a intervenção digital (médias de 22,4 e 14,1, respetivamente). A diferença entre grupos na evolução do ISI não foi estatisticamente significativa \cite{aji2022}. Estes resultados justificam medir separadamente a adesão ao diário e a evolução dos sintomas.
 
-\textbf{Lacuna.} No levantamento realizado, não foi identificado um trabalho que, para a TCC-I, (i) use apenas informação disponível à data da decisão, combinando diário e dispositivo vestível, (ii) imponha restrições de contacto verificáveis independentes da política e (iii) compare um modelo com regras explícitas nos mesmos pontos de decisão, face a uma referência independente. É este conjunto que o projeto pretende trabalhar.
+\tema{Decisão adaptativa}As intervenções adaptativas no momento oportuno (\textit{Just-in-Time Adaptive Interventions}, JITAI) definem pontos de decisão, informação contextual, opções de apoio e regras de seleção. Uma das opções é não intervir \cite{nahumshani2018}. Na insónia, o iREST exemplifica a implementação deste modelo com apoio profissional. O estudo de usabilidade descreve a interação com o sistema, mas não estabelece qual a melhor política de contacto \cite{pulantara2018}.
 
-%-------------------------------------------------------------------------------
+As regras explícitas permitem inspecionar cada decisão sem dados de treino. Os modelos de recetividade estimam a probabilidade de resposta \cite{mishra2021}, que não equivale à adequação clínica do contacto. No domínio do sono, Takeuchi e colaboradores avaliaram uma intervenção adaptativa que fornecia informação diária sobre a duração do sono \cite{takeuchi2024}. Avaliar o efeito de uma mensagem é diferente de verificar se um algoritmo identifica um momento adequado para a enviar.
+
+\tema{Lacuna}Nos trabalhos analisados, não se identificou uma comparação de regras e modelos para apoio à TCC-I que reúna três condições: reconstruir os dados do diário e do dispositivo disponíveis em cada instante, aplicar as mesmas restrições de contacto e avaliar ambas as políticas nos mesmos instantes perante uma referência clínica independente das suas previsões.
+
+\newpage
 \section{Metodologia proposta}
 
-O trabalho segue a investigação em ciência do design \parencite{hevner2004}, organizada segundo as atividades de \textcite{peffers2007}: identificação do problema, definição dos objetivos da solução, conceção e desenvolvimento, demonstração, avaliação e comunicação. Antes do desenvolvimento, uma \textbf{prova técnica} de duas semanas com a Xiaomi Smart Band 10, usada pelo investigador, verifica a via de acesso aos dados, a cobertura, o atraso entre o fim do sono e a primeira leitura, a estabilidade dos registos e o comportamento perante falhas. O protótipo é desenvolvido em incrementos, cada um fechado com critérios de aceitação; um módulo de segurança determina as opções admissíveis antes de qualquer política e revalida cada contacto antes do disparo.
+O projeto segue o modelo de \textit{Design Science Research} de Peffers e colaboradores \cite{peffers2007}. Durante pelo menos duas semanas, o investigador usará a Xiaomi Smart Band 10 e preencherá o diário. Medirá atrasos, estabilidade após sincronização e cobertura em horários diurnos predefinidos, distinguindo o uso habitual das falhas provocadas. Propõe-se, como critério técnico preliminar, que os horários e a duração do sono estejam acessíveis em pelo menos 80\% das oportunidades de decisão em uso habitual. Caso contrário, testar-se-ão horários posteriores e dados históricos.
 
-A \textbf{QI1} é estudada num piloto de viabilidade com duas condições que partilham o mesmo percurso e o mesmo período de silêncio; na condição adaptativa, as decisões são tomadas por regras definidas antes do primeiro participante. Mede-se a variação do ISI, a eficiência do sono pelo diário e a adesão, com denominadores explícitos e interpretação exploratória \parencite{eldridge2016}. A \textbf{QI2} é estudada retrospetivamente: os pontos de decisão registados são anotados pela equipa clínica sem acesso às saídas das políticas; a política por regras e uma regressão logística regularizada são reproduzidas sobre as mesmas entradas, com separação de participantes e respeito pela ordem temporal. Reportam-se sensibilidade, valor preditivo positivo, falsos avisos por participante e cobertura. Esta separação permite realizar o piloto sem depender de um modelo treinado com dados ainda inexistentes.
+\tema{Arquitetura}Cada registo conserva origem, versão, hora do evento e da leitura. Só os dados já disponíveis entram nos indicadores. O módulo de segurança limita as ações antes da decisão e revalida o contacto antes da emissão (Figura~\ref{fig:arquitetura}). A auditoria distingue agendamento, emissão e abertura, quando observável.
 
-%-------------------------------------------------------------------------------
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1.3cm, every node/.style={font=\small}, mod/.style={draw,rounded corners,align=center,text width=4cm,minimum height=1.05cm}, arr/.style={->,thick}]
+\node[mod] (dados) at (0,0) {Recolha: diário e dispositivo};
+\node[mod] (ind) at (5,0) {Cálculo de indicadores};
+\node[mod] (seg) at (10,0) {Segurança: ações admissíveis};
+\node[mod] (pol) at (10,-1.22) {Piloto: decisão por regras};
+\node[mod] (agen) at (5,-1.22) {Agendamento e nova verificação};
+\node[mod] (saida) at (0,-1.22) {Emissão, supressão ou expiração};
+\node[mod,text width=14cm] (log) at (5,-2.42) {Registo de auditoria: entradas disponíveis, versões, decisão, motivo e execução};
+\draw[arr] (dados)--(ind); \draw[arr] (ind)--(seg); \draw[arr] (seg)--(pol); \draw[arr] (pol)--(agen); \draw[arr] (agen)--(saida);
+\draw[dashed,->] (pol.south) -- (pol.south |- log.north);
+\draw[dashed,->] (saida.south) -- (saida.south |- log.north);
+\end{tikzpicture}
+\caption{Percurso no piloto. O modelo é avaliado apenas retrospetivamente.}
+\label{fig:arquitetura}
+\end{figure}
+
+\tema{Repouso}O participante define e pode alterar as horas de deitar e levantar, com margem a validar pela equipa clínica. Em ambas as condições, os lembretes expiram antes do repouso. Alterações de horário cancelam os pedidos pendentes. Antes da emissão, o sistema revalida o horário e regista eventuais bloqueios. Excluem-se canais que não impeçam a apresentação tardia, incluindo no dispositivo vestível. De manhã, a decisão é recalculada.
+
+\tema{Diário e dispositivo}Propõe-se, sob validação clínica, dar prioridade ao diário. Para latências de 90 minutos no diário e 15 no dispositivo, guardam-se ambas e a diferença de 75 minutos, sem inferir um diagnóstico. O dispositivo não substitui entradas em falta.
+
+\tema{Supervisão e simulação}A equipa clínica aprovará previamente a triagem, os conteúdos, as regras e o encaminhamento, sem validar cada decisão nem assegurar vigilância contínua. A restrição do tempo na cama será apenas simulada, sem alterar horários nem apresentar propostas aos participantes. A simulação exige a validação do mínimo na cama (5~h ou 5~h~30, valores em discussão), do ajuste máximo por revisão e do intervalo mínimo entre revisões. Os testes cobrirão cada limite e desvios de um minuto em ambos os sentidos.
+
+\tema{Agravamento}Antes do piloto, a equipa clínica definirá os limiares, a duração dos sinais, o responsável pela revisão, o prazo de resposta e as condições de retoma. Uma alteração isolada do ISI não determinará a urgência. Os eventos e as ações serão registados.
+
+{\small\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.34\linewidth}Y@{}}
+\toprule
+\textbf{Sinal a avaliar} & \textbf{Resposta proposta, sujeita a validação clínica}\\ \midrule
+Triagem com sinais de outra perturbação do sono, antecedentes de mania ou epilepsia não controlada & Suspender a inclusão até avaliação pelo profissional competente.\\ \midrule
+Sonolência que comprometa a segurança & Recomendar que se evitem atividades de risco e orientar para o profissional assistente ou SNS~24 (808~24~24~24), se não houver emergência.\\ \midrule
+Agravamento persistente ou incapacidade funcional & Suspender o apoio adaptativo, orientar para avaliação clínica e avisar o responsável pelo circuito acordado.\\ \midrule
+Emergência & Indicar o contacto imediato com o 112.\\
+\bottomrule
+\end{tabularx}\par}
+
+
+\subsection*{Avaliação do protótipo}
+\tema{QI1: piloto de viabilidade}O protocolo fixará a dimensão da amostra, a duração do acompanhamento e a forma de atribuição às condições, atendendo aos dispositivos disponíveis, ao recrutamento e ao parecer clínico. Com o mesmo percurso, limite de contactos e repouso protegido, comparar-se-ão recomendações adaptadas por regras e recomendações genéricas em horários fixos. A comparação não isola os efeitos do conteúdo e do momento.
+
+Serão descritos, por condição, o recrutamento, a retenção, os dados em falta e a adesão (dias com diário preenchido sobre dias previstos e atividades concluídas sobre planeadas). A usabilidade será avaliada pela conclusão de tarefas e pelas dificuldades observadas. Comparar-se-ão, de forma exploratória, a variação do ISI entre o início e o fim e a eficiência média do sono nas sete noites iniciais e nas sete finais (percentagem do tempo na cama passado a dormir, segundo o diário). O piloto não pretende demonstrar eficácia clínica \cite{eldridge2016}.
+
+\tema{QI2: avaliação retrospetiva}Nos pontos elegíveis de ambas as condições, com e sem envio, os dois profissionais classificarão de forma independente se o contacto deve ocorrer naquele momento ou ser adiado ou omitido. Verão apenas os dados disponíveis à data, sem acesso às previsões ou à resposta posterior. Registar-se-ão a concordância inicial e os desacordos. Após discussão, os casos sem consenso serão excluídos da referência final. Os bloqueios de segurança serão testados à parte.
+
+Nos mesmos pontos elegíveis, sob restrições de segurança comuns, comparar-se-ão as regras explícitas com diário e dispositivo (M0) e uma regressão logística regularizada com essas fontes e o histórico de utilização (M2). Se houver dados suficientes, ajustar-se-á também a regressão apenas com o diário e o histórico (M1). M0 e M2 respondem à QI2; a comparação entre M1 e M2 estima o contributo adicional do dispositivo.
+
+O treino e o teste separarão participantes e respeitarão a ordem temporal. Medir-se-ão a sensibilidade, o valor preditivo positivo, os falsos avisos por participante e a cobertura. Sem exemplos suficientes de ambas as classes, a análise limitar-se-á à cobertura e à concordância.
+
+\newpage
 \section{Plano de trabalho}
+\tema{PREPD, até 6 de janeiro de 2027}Consolidar a pesquisa, os instrumentos, a metodologia e a análise de riscos; iniciar a prova técnica e a definição clínica do percurso; identificar a comissão de ética, preparar o pedido de parecer, concluir o documento e preparar a apresentação.
 
-\textbf{Até à avaliação de PREPD:} consolidar e documentar a pesquisa estruturada; concluir o capítulo de metodologia, requisitos e conceção; iniciar a prova técnica; fechar com a equipa clínica o percurso, a triagem e os critérios de encaminhamento; preparar o pedido de parecer ético e a avaliação de impacto sobre a proteção de dados; preparar a apresentação.
+\tema{DIMEI}A prova técnica (E1) orientará a escolha da plataforma. Antes da primeira inclusão, serão testados no protótipo (E2) o consentimento, a triagem, as avaliações inicial e final, o diário, a integração, as regras de segurança, as notificações, a auditoria e o exercício de direitos. O relatório de testes (E3) apoiará a estabilização da versão e do protocolo (E4).
 
-\textbf{Até à tese (DIMEI)}, os entregáveis são: E1 -- relatório da prova técnica; E2 -- produto mínimo viável (MVP), com diário, importação, conteúdos, regras, silêncio noturno e registo de decisões; E3 -- relatório dos testes de fronteira e de usabilidade; E4 -- versão intermédia (avaliação final, tendências e direitos dos titulares na aplicação); E5 -- conjunto de dados pseudonimizado do piloto; E6 -- avaliação comparativa das políticas (QI2); E7 -- tese. A Figura~\ref{fig:gantt} apresenta a calendarização preliminar; as datas das provas de PREPD estão por confirmar.
+O piloto depende da validação clínica, de parecer ético favorável e da análise da proteção de dados e do enquadramento regulamentar. Sem parecer favorável, realizar-se-ão apenas testes técnicos simulados. A capacidade dos dispositivos determinará o número de grupos sucessivos. Durante a recolha (E5), só se admitem alterações que preservem a comparabilidade entre grupos.
 
-\begin{figure}[htbp]
+Após a recolha, os dados pseudonimizados servirão de base à análise da QI1 e à avaliação retrospetiva da QI2 (E6). A restrição do tempo na cama será testada em simulação. A dissertação (E7) documentará as limitações da amostra. Sem dados úteis do dispositivo, será necessário rever a QI2.
+
+
+\begin{figure}[!ht]
 \centering
 \begin{ganttchart}[
 	hgrid, vgrid,
-	x unit=1.3cm, y unit chart=0.52cm,
+ x unit=1.08cm, y unit chart=0.77cm,
 	title height=1,
 	bar height=0.55,
 	group height=0.4,
@@ -110,41 +156,59 @@ A \textbf{QI1} é estudada num piloto de viabilidade com duas condições que pa
 ]{1}{8}
 	\gantttitle{2026}{1}\gantttitle{2027}{7}\\
 	\gantttitle{Dez}{1}\gantttitle{Jan}{1}\gantttitle{Fev}{1}\gantttitle{Mar}{1}\gantttitle{Abr}{1}\gantttitle{Mai}{1}\gantttitle{Jun}{1}\gantttitle{Jul}{1}\\
-	\ganttbar{Documento e prova de PREPD}{1}{3}\\
-	\ganttbar{Prova técnica (E1)}{1}{2}\\
-	\ganttbar{Protocolo, conteúdos, triagem}{1}{3}\\
-	\ganttbar{Ética e proteção de dados}{2}{3}\\
-	\ganttbar{Desenvolvimento do MVP (E2)}{2}{3}\\
-	\ganttbar{Testes e usabilidade (E3)}{3}{4}\\
-	\ganttbar{Piloto e versão intermédia (E4, E5)}{4}{6}\\
-	\ganttbar{Anotação e avaliação QI2 (E6)}{6}{7}\\
-	\ganttbar{Análise e redação da tese (E7)}{6}{8}\\
-	\ganttmilestone{M1 prova técnica concluída}{2}\\
-	\ganttmilestone{M2 MVP e início do piloto}{3}\\
-	\ganttmilestone{M3 fim da recolha}{6}\\
-	\ganttmilestone{M4 entrega da tese}{8}
+	\ganttbar{PREPD: entrega a 6 de janeiro}{1}{2}\\
+\ganttbar{E1: prova técnica e plataforma}{1}{2}\\
+\ganttbar{Protocolo e avaliações prévias}{1}{4}\\
+\ganttbar{E2: protótipo funcional}{2}{3}\\
+\ganttbar{E3: testes e usabilidade}{3}{4}\\
+\ganttmilestone{E4: protocolo e versão validados}{4}\\
+\ganttbar{E5: piloto e dados pseudonimizados}{5}{6}\\
+\ganttbar{E6: anotação e análises QI1 e QI2}{6}{7}\\
+\ganttbar{E7: redação e entrega da tese}{4}{8}
 \end{ganttchart}
-\caption{Calendarização preliminar, por mês.}
-\label{fig:gantt}
+\caption{Entregáveis e marcos previstos. As datas de DIMEI estão por confirmar.}
 \end{figure}
 
-O caminho crítico não é apenas o desenvolvimento: o início do piloto depende da prova técnica, da aprovação clínica dos conteúdos e regras e do parecer ético. Como o número de dispositivos é reduzido, os participantes serão acompanhados em grupos sucessivos, o que justifica o MVP no final de fevereiro ou em março. As funcionalidades necessárias apenas no fim do programa ou que operam sobre os dados recolhidos são desenvolvidas depois do início do piloto.
-
-%-------------------------------------------------------------------------------
+\newpage
 \section{Considerações éticas e profissionais}
+O Código de Ética e Conduta Profissional da ACM \cite{acm2018} e a Declaração de Helsínquia \cite{wma2025} orientam as decisões sobre participação voluntária, prevenção de dano, privacidade e comunicação dos resultados.
 
-O projeto segue o Código de Ética e Conduta Profissional da ACM \parencite{acm2018}, em particular os princípios de evitar dano, respeitar a privacidade e ser honesto quanto às capacidades e limites do sistema, e os princípios da Declaração de Helsínquia para investigação com participantes humanos \parencite{wma2025}. Estes princípios traduzem-se em decisões concretas:
+\subsection*{Participação e privacidade}
+Os participantes poderão desistir sem penalização. Antes do consentimento informado serão explicados os riscos, a utilização dos registos, os destinatários, os prazos de conservação e o procedimento de retirada. O responsável pelo tratamento, com o apoio do encarregado de proteção de dados, documentará a base de licitude e a condição aplicável aos dados de saúde, os fluxos para o fabricante e a plataforma e a avaliação de impacto sobre a proteção de dados \cite{rgpd2016}. Serão recolhidos apenas os dados necessários, com cifragem, acessos por função e pseudonimização. A chave de ligação ficará separada dos dados de investigação.
 
-\begin{itemize}
-	\item \textbf{Participação humana e dados de saúde.} O piloto envolve adultos e dados de saúde, categoria especial ao abrigo do Regulamento Geral sobre a Proteção de Dados \parencite[art.~9.º]{rgpd2016}. A recolha só começará após parecer ético e consentimento informado. Os dados serão pseudonimizados, com a chave de ligação guardada separadamente, minimizados e cifrados; o fluxo de dados que passa pelo fabricante e pela plataforma de saúde será documentado, e será realizada uma avaliação de impacto sobre a proteção de dados antes da recolha \parencite{cnpd2018}.
-	\item \textbf{Evitar dano.} Nenhuma notificação é enviada durante o repouso, em nenhuma das condições. A restrição do tempo na cama é calculada apenas em simulação e nunca apresentada como prescrição. Uma triagem inicial e instruções de encaminhamento, definidas pela equipa clínica, protegem pessoas para quem componentes da TCC-I exigem avaliação própria. A interface evita notas diárias e penalizações que possam aumentar a preocupação com o sono.
-	\item \textbf{Honestidade e limites.} A aplicação não diagnostica, não prescreve e não substitui acompanhamento clínico; para a finalidade prevista, a equipa não a enquadra como dispositivo médico, enquadramento que seria revisto se o âmbito passasse a incluir decisões terapêuticas. Os resultados do piloto serão apresentados como exploratórios, e uma ausência de vantagem será reportada.
-	\item \textbf{Justiça e responsabilidade social.} A limitação a um sistema operativo restringe quem pode participar; esta limitação será explicitada na interpretação. A prova técnica usa apenas dados do próprio investigador.
-\end{itemize}
+\subsection*{Prevenção de dano e equidade}
+A interface apresentará tendências e sugestões, evitando pontuações diárias e penalizações que possam aumentar a preocupação com o sono. A aplicação explicitará a ausência de vigilância em tempo real. A compatibilidade com apenas um sistema operativo poderá excluir potenciais participantes. Esta limitação e as falhas de sincronização serão consideradas na interpretação dos resultados.
 
-\textbf{Competências profissionais.} As decisões clínicas (conteúdos, triagem, limiares) cabem à equipa de apoio clínico, e não ao investigador; as decisões metodológicas são acompanhadas pelas orientadoras. As competências técnicas em desenvolvimento móvel, integração de dados de saúde e avaliação de modelos serão consolidadas durante a prova técnica e o desenvolvimento incremental, com testes de aceitação definidos antes de cada incremento.
+\subsection*{Finalidade e responsabilidade}
+A equipa considera preliminarmente que o protótipo de apoio ao percurso de TCC-I poderá não se enquadrar como dispositivo médico. A ausência de diagnóstico ou prescrição autónoma não basta para essa conclusão. Antes do piloto, a equipa fundamentará a qualificação com base na finalidade prevista, nas funções concretas de personalização e encaminhamento e na informação apresentada ao utilizador, à luz do Regulamento (UE) 2017/745 e das orientações do MDCG \cite{mdr2017,mdcg2019rev1}. Uma alteração dessas funções exigirá nova apreciação.
 
-%-------------------------------------------------------------------------------
-\printbibliography[title={Referências bibliográficas}]
+\subsection*{Competências profissionais}
+A equipa clínica é responsável pelos conteúdos, pela triagem e pelos critérios de segurança. As orientadoras acompanham o desenho do estudo e a análise dos resultados. O investigador verificará a integração móvel na prova técnica e testará cada incremento com critérios de aceitação previamente definidos. Serão comunicados os resultados desfavoráveis, inconclusivos ou sem vantagem observada.
 
+\newpage
+\begingroup
+\linespread{1.0}\fontsize{10}{12}\selectfont
+\renewcommand{\refname}{Referências bibliográficas}
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{0.56em}\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+\bibitem{benjafield2025} Benjafield AV, Sert Kuniyoshi FH, Malhotra A, et al. Estimation of the global prevalence and burden of insomnia: a systematic literature review-based analysis. \textit{Sleep Medicine Reviews}. 2025;82:102121. \href{https://doi.org/10.1016/j.smrv.2025.102121}{doi:10.1016/j.smrv.2025.102121}.
+\bibitem{riemann2023} Riemann D, Espie CA, Altena E, et al. The European Insomnia Guideline: An update on the diagnosis and treatment of insomnia 2023. \textit{Journal of Sleep Research}. 2023;32(6):e14035. \href{https://doi.org/10.1111/jsr.14035}{doi:10.1111/jsr.14035}.
+\bibitem{vedaa2020} Vedaa Ø, Kallestad H, Scott J, et al. Effects of digital cognitive behavioural therapy for insomnia on insomnia severity: a large-scale randomised controlled trial. \textit{The Lancet Digital Health}. 2020;2(8):e397--e406. \href{https://doi.org/10.1016/s2589-7500(20)30135-7}{doi:10.1016/s2589-7500(20)30135-7}.
+\bibitem{ritterband2017} Ritterband LM, Thorndike FP, Ingersoll KS, et al. Effect of a Web-Based Cognitive Behavior Therapy for Insomnia Intervention With 1-Year Follow-up: A Randomized Clinical Trial. \textit{JAMA Psychiatry}. 2017;74(1):68--75. \href{https://doi.org/10.1001/jamapsychiatry.2016.3249}{doi:10.1001/jamapsychiatry.2016.3249}.
+\bibitem{chinoy2021} Chinoy ED, Cuellar JA, Huwa KE, et al. Performance of seven consumer sleep-tracking devices compared with polysomnography. \textit{Sleep}. 2021;44(5):zsaa291. \href{https://doi.org/10.1093/sleep/zsaa291}{doi:10.1093/sleep/zsaa291}.
+\bibitem{aji2022} Aji M, Glozier N, Bartlett DJ, et al. The Effectiveness of Digital Insomnia Treatment with Adjunctive Wearable Technology: A Pilot Randomized Controlled Trial. \textit{Behavioral Sleep Medicine}. 2022;20(5):570--583. \href{https://doi.org/10.1080/15402002.2021.1967157}{doi:10.1080/15402002.2021.1967157}.
+\bibitem{nahumshani2018} Nahum-Shani I, Smith SN, Spring BJ, et al. Just-in-Time Adaptive Interventions ({JITAIs}) in Mobile Health: Key Components and Design Principles for Ongoing Health Behavior Support. \textit{Annals of Behavioral Medicine}. 2018;52(6):446--462. \href{https://doi.org/10.1007/s12160-016-9830-8}{doi:10.1007/s12160-016-9830-8}.
+\bibitem{pulantara2018} Pulantara IW, Parmanto B, Germain A. Development of a Just-in-Time Adaptive mHealth Intervention for Insomnia: Usability Study. \textit{JMIR Human Factors}. 2018;5(2):e21. \href{https://doi.org/10.2196/humanfactors.8905}{doi:10.2196/humanfactors.8905}.
+\bibitem{mishra2021} Mishra V, Künzler F, Kramer J, et al. Detecting Receptivity for mHealth Interventions in the Natural Environment. \textit{Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies}. 2021;5(2):1--24. \href{https://doi.org/10.1145/3463492}{doi:10.1145/3463492}.
+\bibitem{takeuchi2024} Takeuchi H, Ishizawa T, Kishi A, et al. Just-in-Time Adaptive Intervention for Stabilizing Sleep Hours of Japanese Workers: Microrandomized Trial. \textit{Journal of Medical Internet Research}. 2024;26:e49669. \href{https://doi.org/10.2196/49669}{doi:10.2196/49669}.
+\bibitem{peffers2007} Peffers K, Tuunanen T, Rothenberger MA, et al. A Design Science Research Methodology for Information Systems Research. \textit{Journal of Management Information Systems}. 2007;24(3):45--77. \href{https://doi.org/10.2753/mis0742-1222240302}{doi:10.2753/mis0742-1222240302}.
+\bibitem{eldridge2016} Eldridge SM, Chan CL, Campbell MJ, et al. {CONSORT} 2010 statement: extension to randomised pilot and feasibility trials. \textit{BMJ}. 2016;355:i5239. \href{https://doi.org/10.1136/bmj.i5239}{doi:10.1136/bmj.i5239}.
+\bibitem{acm2018} {Association for Computing Machinery}. \href{https://www.acm.org/code-of-ethics}{\textit{{ACM} Code of Ethics and Professional Conduct}}. 2018.
+\bibitem{wma2025} {World Medical Association}. World Medical Association Declaration of Helsinki: Ethical Principles for Medical Research Involving Human Participants. \textit{{JAMA}}. 2025;333(1):71--74. \href{https://doi.org/10.1001/jama.2024.21972}{doi:10.1001/jama.2024.21972}.
+\bibitem{rgpd2016} {Parlamento Europeu e Conselho da União Europeia}. \href{https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32016R0679}{\textit{Regulamento ({UE}) 2016/679 -- Regulamento Geral sobre a Proteção de Dados}}. Jornal Oficial da União Europeia, L 119, 4 de maio de 2016, pp. 1--88.
+\bibitem{mdr2017} {Parlamento Europeu e Conselho da União Europeia}. \href{https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:32017R0745}{\textit{Regulamento ({UE}) 2017/745 relativo aos dispositivos médicos}}. Jornal Oficial da União Europeia, L 117, 5 de maio de 2017, pp. 1--175.
+\bibitem{mdcg2019rev1} {Medical Device Coordination Group}. \href{https://health.ec.europa.eu/document/download/b45335c5-1679-4c71-a91c-fc7a4d37f12b_en?filename=mdcg_2019_11_en.pdf}{\textit{{MDCG} 2019-11 rev.1: Guidance on qualification and classification of software in Regulation ({EU}) 2017/745 -- {MDR} and Regulation ({EU}) 2017/746 -- {IVDR}}}. 2025.
+\end{thebibliography}
+\endgroup
 \end{document}

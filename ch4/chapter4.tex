@@ -83,7 +83,10 @@ O comportamento do protótipo assenta nas premissas da Tabela~\ref{tab:scopeAssu
 	\bottomrule
 	\endlastfoot
 	Ferramenta de apoio às atividades de TCC-I, sem diagnóstico nem prescrição autónoma. & Definida & Equipa do projeto\\ \midrule
+	Não enquadramento como dispositivo médico para a finalidade prevista. & Avaliação preliminar & Orientação, a fundamentar antes do piloto\\ \midrule
 	Nenhuma notificação, fixa ou adaptativa, durante o intervalo individual de repouso, incluindo no dispositivo vestível. & Definida & Equipa do projeto\\ \midrule
+	Intervalo de repouso definido pelo participante a partir das horas habituais de deitar e de levantar, com uma margem de segurança. & Proposta & Equipa clínica (valor da margem)\\ \midrule
+	Aprovação prévia dos conteúdos, da triagem, das regras de decisão e dos critérios de encaminhamento, sem aprovação de cada decisão individual. & Proposta & Equipa clínica\\ \midrule
 	Limite mínimo de tempo na cama de 5~h ou de 5~h~30, entendido como limite de segurança e não como meta de sono. & Por definir & Equipa clínica\\ \midrule
 	Variação máxima da janela por revisão e intervalo mínimo entre revisões. & Por definir & Equipa clínica\\ \midrule
 	Ajustes da janela calculados apenas em simulação. & Proposta & Orientação e equipa clínica\\ \midrule
@@ -365,7 +368,32 @@ A Figura~\ref{fig:arquiteturaApoioSono} organiza o protótipo em módulos com re
 
 \paragraph{Dados e versões.} Cada observação tem uma origem, um identificador, um intervalo a que se refere e o instante da primeira leitura de cada versão. O diário e a estimativa instrumental ocupam campos distintos. Uma correção substitui o valor na vista corrente; a auditoria da decisão conserva a referência à versão efetivamente usada ou o conjunto mínimo de valores derivados necessário à sua reconstrução, sujeito aos prazos de conservação e às regras de eliminação do estudo. Por exemplo, se às 09h00 a política leu uma sessão de seis horas que o fabricante corrigiu para sete às 12h00, a vista atual pode mostrar sete horas, mas a reprodução da decisão das 09h00 deve continuar a usar seis. O mesmo princípio aplica-se a um diário preenchido retrospetivamente.
 
-\paragraph{Segurança e agendamento.} Cada ponto de decisão tem um identificador, uma hora local com fuso e um instante absoluto. O módulo de segurança produz o conjunto de ações admissíveis e os códigos de bloqueio a partir da versão do protocolo, do intervalo individual de repouso e dos limites de contacto. Uma política pode devolver uma ação admissível ou abster-se. O agendador recebe o prazo de validade da ação e revalida o contacto ao disparar: se entretanto o diário foi preenchido, a janela expirou ou começou o repouso, cancela o pedido e regista o motivo. Um canal que não permita cumprir o silêncio noturno não será usado para esse contacto. Os ajustes de tempo na cama pertencem exclusivamente ao circuito de simulação, sem ligação ao agendador dos participantes.
+\paragraph{Diário e dispositivo.} Propõe-se, sujeito a confirmação da equipa clínica, que o diário prevaleça nos indicadores de acompanhamento, por refletir a experiência do participante (Secção~\ref{sec:chap2_integration}). Para cada noite em que existam as duas fontes, regista-se a diferença entre os valores comparáveis, como a latência ou o tempo total de sono. Se o diário indicar 90 minutos até adormecer e o dispositivo estimar 15, usam-se os 90 minutos nos indicadores e a diferença de 75 minutos fica registada. Divergências repetidas podem justificar uma revisão pela equipa, mas não constituem diagnóstico. Um diário em falta permanece em falta, e a estimativa do dispositivo não o substitui nem fundamenta qualquer ajuste restritivo.
+
+\paragraph{Período de repouso.} O intervalo protegido é definido por cada participante na configuração inicial, a partir das horas habituais de deitar e de levantar, com uma margem de segurança antes e depois cujo valor será fixado pela equipa clínica. O participante pode alterá-lo na aplicação; a alteração aplica-se de imediato aos pedidos pendentes. Para evitar entregas tardias, os lembretes são notificações locais com um prazo de validade que termina antes do início do intervalo. Não se utilizam mensagens enviadas a partir de um servidor para contactos sujeitos ao intervalo, porque o seu atraso de entrega não é controlado pela aplicação (Secção~\ref{sec:chap3_notificationExecution}).
+
+\paragraph{Segurança e agendamento.} Cada ponto de decisão tem um identificador, uma hora local com fuso e um instante absoluto. O módulo de segurança produz o conjunto de ações admissíveis e os códigos de bloqueio a partir da versão do protocolo, do intervalo individual de repouso e dos limites de contacto. Uma política pode devolver uma ação admissível ou abster-se. O agendador recebe o prazo de validade da ação e, quando a plataforma o permite, revalida o contacto ao disparar: se entretanto o diário foi preenchido, a janela expirou ou começou o repouso, cancela o pedido e regista o motivo. Quando a plataforma entrega a notificação sem executar código da aplicação, só são agendados pedidos cujo prazo termina antes do intervalo, e os pendentes são cancelados quando o horário muda. Lembretes não entregues durante a noite não são libertados de manhã: a pertinência do contacto é calculada de novo depois do fim do intervalo. Um canal que não permita cumprir o silêncio noturno, como o espelhamento descontrolado para o dispositivo vestível, não será usado para esse contacto.
+
+\paragraph{Aprovação clínica.} A equipa clínica aprova previamente os conteúdos, as perguntas da triagem, as regras de decisão da condição adaptativa e os critérios de encaminhamento. Não há aprovação de cada decisão individual nem vigilância em tempo real: as decisões resultam das regras aprovadas, sujeitas às restrições do módulo de segurança, e ficam registadas para revisão. Qualquer alteração às regras ou aos conteúdos durante o piloto gera uma nova versão, aprovada antes de entrar em utilização.
+
+\paragraph{Simulação da restrição do tempo na cama.} O cálculo da janela de sono pertence exclusivamente a um circuito de simulação, sem ligação ao agendador dos participantes. O simulador aplica as duas restrições definidas na Secção~\ref{sec:chap4_scope}: um tempo mínimo na cama, de 5~h ou de 5~h~30, e um ajuste máximo por revisão, com um intervalo mínimo entre revisões. Estes valores serão validados pela equipa clínica; até lá, os testes usam valores de ensaio identificados como tal e a função permanece bloqueada para utilização real. Os critérios de aceitação da Tabela~\ref{tab:requirementVerification} verificam as fronteiras destas restrições.
+
+\paragraph{Agravamento e encaminhamento.} A aplicação não presta vigilância permanente: as situações são identificadas quando o participante responde à triagem, ao diário ou ao ISI. Os critérios e os limiares serão fixados pela equipa clínica antes do piloto. A Tabela~\ref{tab:referralResponses} apresenta a estrutura proposta. Em todos os casos, as opções restritivas ficam bloqueadas e o evento é registado; uma alteração isolada do ISI não determina, por si só, urgência.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Estrutura proposta para as respostas de agravamento e encaminhamento, com limiares a validar pela equipa clínica}
+\label{tab:referralResponses}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Situação identificada} & \textbf{Resposta da aplicação} \\ \midrule
+Resposta da triagem que sugere outra perturbação do sono, antecedentes de mania ou hipomania, ou epilepsia não controlada. & Bloqueio da componente afetada e recomendação de avaliação pelo profissional assistente antes de prosseguir. \\ \midrule
+Sonolência diurna que compromete a segurança, por exemplo na condução. & Instrução para evitar atividades de risco e contactar o profissional assistente ou a Linha SNS~24 (808~24~24~24). \\ \midrule
+Agravamento persistente ou incapacidade para as atividades habituais. & Recomendação de contacto com o profissional assistente e aviso ao responsável do estudo pelo circuito acordado. \\ \midrule
+Situação de emergência. & Indicação para contactar o 112. \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \paragraph{Separação entre utilização e análise.} O percurso apresentado no telemóvel usa conteúdos aprovados e uma política versionada. Cada oportunidade prevista origina um registo, incluindo quando não há dados ou não é enviada mensagem. O registo distingue ação proposta, autorização, envio, apresentação quando observável, abertura e atividade concluída. A exportação para investigação permite reproduzir as entradas e executar uma segunda política sem disparar contactos. Assim, é possível usar a mesma arquitetura para o piloto prospetivo e para a comparação retrospetiva, sem expor o participante a um modelo em desenvolvimento.
 
