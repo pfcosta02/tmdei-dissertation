@@ -1,0 +1,374 @@
+\chapter{Fundamentação teórica}
+\label{chap:Chapter2}
+
+Para decidir se deve enviar um lembrete para preencher o diário de sono, uma aplicação precisa de distinguir três questões: o que aconteceu durante a noite, como o participante viveu essa experiência e que informação está disponível quando o sistema decide. Um dispositivo vestível pode fornecer uma estimativa do tempo de sono, mas não indica, por si só, se a pessoa se sente descansada ou se está disponível para receber apoio.
+
+Este capítulo apresenta os fundamentos do sono e da insónia, analisa os métodos usados para os avaliar e descreve as componentes da terapia cognitivo-comportamental para a insónia (TCC-I). A partir destes conceitos, discute-se como selecionar o conteúdo e o momento do apoio digital e que limites devem orientar a conceção do protótipo.
+
+\section{Fundamentos do sono}
+\label{sec:chap2_sleepFundaments}
+
+A duração é apenas uma das dimensões que caracterizam o sono. A continuidade, o horário, a regularidade e a qualidade percebida também contribuem para a sua avaliação \parencite{grandner2022,ramar2021}. Duas pessoas podem dormir o mesmo número de horas e, ainda assim, apresentar padrões distintos de despertares e de funcionamento diurno. Interessa, portanto, compreender o que representa cada indicador antes de o utilizar numa recomendação.
+
+\subsection{Funções do sono}
+\label{sec:chap2_sleepFunctions}
+
+O sono participa na consolidação da memória, processo pelo qual a informação adquirida se torna mais estável após a aprendizagem. Numa experiência de aprendizagem de vocabulário, \textcite{gais2006} observaram que os participantes recordavam melhor o material quando dormiam nas horas seguintes à aprendizagem. A atenção e a regulação emocional são outras funções associadas à qualidade e à duração do sono \parencite{ramar2021,cdc2024}.
+
+No domínio fisiológico, o sono relaciona-se com o funcionamento cardiovascular, a regulação hormonal, o metabolismo e a atividade imunitária. A atividade destes sistemas varia entre a vigília e os diferentes estados de sono. Por exemplo, durante o sono sem movimentos oculares rápidos (NREM, de \textit{non-rapid eye movement}), a frequência cardíaca e a pressão arterial tendem a diminuir. Durante o sono com movimentos oculares rápidos (REM, de \textit{rapid eye movement}), estes parâmetros apresentam maior variabilidade e podem aproximar-se dos valores observados na vigília \parencite{nhlbiWhySleep}.
+
+Em adultos, dormir regularmente menos de sete horas por noite está associado a maior risco de hipertensão arterial, diabetes, doença cardiovascular e depressão. Entre as consequências associadas ao sono insuficiente contam-se ainda alterações da função imunitária, dificuldades de desempenho e maior risco de erros e acidentes \parencite{watson2015}. Estas associações populacionais não permitem atribuir uma causa às queixas de uma pessoa a partir do número de horas que dormiu.
+
+\subsection{Arquitetura e estádios do sono}
+\label{sec:chap2_sleepCycle}
+
+A arquitetura do sono descreve a sucessão e a distribuição dos estados de sono ao longo de um episódio. Na classificação clínica, os \textit{estádios} correspondem a categorias atribuídas a intervalos do registo de acordo com padrões de atividade cerebral, movimentos oculares e tónus muscular \parencite{memar2018,patel2025}. A distinção entre NREM e REM assenta, portanto, em características fisiológicas que não se reduzem à presença ou ausência de movimento.
+
+O sono NREM compreende três estádios. O N1 corresponde à transição da vigília para o sono. O N2 distingue-se por padrões específicos de atividade cerebral, como os fusos do sono e os complexos K. O N3, também designado sono profundo ou de ondas lentas, caracteriza-se pela presença de ondas de baixa frequência e elevada amplitude. No sono REM, a atividade cerebral aproxima-se, em alguns aspetos, da observada durante a vigília, enquanto o tónus da maioria dos músculos esqueléticos diminui acentuadamente \parencite{nhlbiStages2022,patel2025}.
+
+Ao longo da noite, os estados NREM e REM alternam em ciclos de composição variável. O N3 tende a predominar na primeira parte da noite e os períodos REM tornam-se geralmente mais longos na parte final. Podem ocorrer despertares breves entre ciclos \parencite{nhlbiStages2022}. Assim, a mera presença de um despertar num registo não caracteriza, por si só, uma dificuldade em manter o sono.
+
+\subsection{Regulação circadiana e homeostática}
+\label{sec:chap2_regulacaoCircadiana}
+
+O modelo dos dois processos, proposto por \textcite{borbely1982}, explica a propensão para dormir através da interação entre um processo homeostático (S) e um processo circadiano (C).
+
+O \textbf{processo S} representa a pressão para dormir, que aumenta ao longo da vigília e diminui durante o sono. A atividade de ondas lentas no sono NREM é um dos seus indicadores fisiológicos: tende a aumentar após vigília prolongada e a diminuir ao longo do episódio de sono \parencite{borbely1982,dijk1995}.
+
+O \textbf{processo C} traduz a influência dos ritmos biológicos com um período próximo de 24 horas. A luz é um dos principais sinais de sincronização do relógio circadiano central, localizado no núcleo supraquiasmático do hipotálamo. Através deste mecanismo, o ciclo ambiental de luz e escuridão contribui para organizar os períodos de sono e vigília \parencite{nhlbiSleepWake}.
+
+A interação entre estes processos ajuda a explicar por que razão a propensão para dormir pode diferir mesmo após períodos de vigília de duração semelhante \parencite{dijk1995}. Para o sistema em estudo, a hora do dia adquire significado quando interpretada em relação à rotina de cada participante. A hora habitual de levantar fornece uma referência prática para organizar os lembretes, mas não constitui uma medição da fase circadiana.
+
+\subsection{Variabilidade individual}
+\label{sec:chap2_variabilidade}
+
+As necessidades de sono variam com a idade e entre pessoas da mesma faixa etária \parencite{hirshkowitz2015}. Para adultos dos 18 aos 60 anos, a recomendação de sete ou mais horas de sono por noite constitui uma referência populacional \parencite{watson2015,cdc2024}. Não corresponde a um limiar de diagnóstico de insónia nem determina o tempo que cada participante deve passar na cama.
+
+O \textit{cronótipo} traduz diferenças individuais na tendência para dormir e despertar mais cedo ou mais tarde. Num estudo populacional nos Estados Unidos, \textcite{fischer2017} observaram variações do horário de sono associadas à idade e ao sexo. O horário efetivamente praticado depende também das exigências profissionais, dos compromissos sociais e da exposição à luz \parencite{grandner2022,nhlbiSleepWake}.
+
+Convém distinguir a variabilidade entre pessoas das alterações que ocorrem na mesma pessoa de uma noite para outra. A primeira justifica que o participante possa indicar o seu intervalo habitual de repouso. A segunda favorece a análise de tendências ao longo de várias noites, com indicação do número de registos disponíveis, em vez de classificar uma noite isolada por comparação com uma meta uniforme.
+
+\section{Insónia e dificuldades de sono}
+\label{sec:chap2_insomnia}
+
+Uma queixa de sono, uma pontuação elevada num questionário e um diagnóstico de insónia representam níveis distintos de informação. Esta distinção orienta a seleção dos participantes, a interpretação dos dados e os limites das recomendações que uma aplicação pode apresentar.
+
+\subsection{Conceito e manifestações da insónia}
+\label{sec:chap2_insomniaManifest}
+
+A insónia pode manifestar-se por dificuldade em adormecer, despertares noturnos com dificuldade em retomar o sono ou despertar antes da hora pretendida sem conseguir voltar a dormir. Na avaliação clínica, importa estabelecer se estas dificuldades persistem apesar de existirem condições e oportunidade para dormir e se têm repercussões durante o dia \parencite{riemann2023}.
+
+A frequência e a duração das queixas ajudam a distinguir uma dificuldade transitória de um quadro persistente. Na insónia crónica, as dificuldades de sono e as repercussões diurnas ocorrem pelo menos três vezes por semana durante um período mínimo de três meses. A avaliação inclui a história clínica, as rotinas e a investigação de outras condições que possam explicar ou acompanhar as queixas \parencite{riemann2023,nhlbiInsomnia}.
+
+Considere-se, por exemplo, uma pessoa que dispõe de apenas seis horas para dormir devido ao horário de trabalho e outra que dorme as mesmas seis horas apesar de reservar oito horas para o sono. No segundo caso, interessa compreender se houve dificuldade em adormecer, vigília prolongada durante a noite ou um despertar precoce. A duração observada é igual nos dois casos, mas as perguntas a colocar são diferentes. Nenhum destes registos, isoladamente, permite estabelecer um diagnóstico.
+
+\subsection{Prevalência e interpretação das estimativas}
+\label{sec:chap2_prevalencia}
+
+A comparação de estimativas epidemiológicas depende da população estudada, da definição de caso e do período de referência. A literatura sobre a infância e a adolescência aborda as perturbações do sono no contexto do desenvolvimento \parencite{trosman2021}. Dado o âmbito do protótipo, a análise seguinte incide nos adultos e retoma os dois estudos apresentados na Secção~\ref{sec:chap1_context}.
+
+Na análise mundial de \textcite{benjafield2025}, os 18 estudos selecionados abrangeram 262~582 participantes. Apenas 31 dos 237 países e territórios considerados dispunham de uma estimativa nacional adequada, pelo que os autores recorreram a extrapolações para os restantes. A prevalência estimada de insónia clinicamente relevante em adultos foi de 16,2\%, o que corresponde a cerca de 852 milhões de pessoas.
+
+Em Portugal, \textcite{oliveira2024} analisaram as respostas de 14~341 adultos ao Inquérito Nacional de Saúde de 2019. A pergunta abrangia dificuldade em adormecer, sono insuficiente ou sono excessivo nas duas semanas anteriores. A proporção de 42,9\% refere-se a estas queixas autorreportadas. A pergunta não distingue os três tipos de queixa nem permite verificar os critérios de cronicidade e de repercussão diurna. No piloto proposto, a presença de queixas justifica a triagem; a elegibilidade dependerá dos critérios definidos pela equipa clínica.
+
+\subsection{Desenvolvimento e manutenção da insónia}
+\label{sec:chap2_fatoresInsonia}
+
+O modelo dos três fatores, ou modelo dos 3P, distingue as condições que aumentam a vulnerabilidade à insónia dos acontecimentos que a desencadeiam e dos processos que a mantêm \parencite{spielman1987,walker2022}.
+
+Os \textbf{fatores predisponentes} incluem características individuais, como uma maior tendência para a ativação cognitiva perante situações de tensão. Os \textbf{fatores precipitantes} são acontecimentos que podem desencadear as dificuldades, como uma doença ou uma alteração exigente da rotina profissional. Os \textbf{fatores perpetuantes} correspondem a comportamentos e processos cognitivos que mantêm as dificuldades depois de o acontecimento inicial ter perdido relevância.
+
+Por exemplo, após várias noites de sono insatisfatório, uma pessoa pode começar a deitar-se cada vez mais cedo para tentar compensar o sono perdido. Se ainda não sentir sonolência, poderá passar mais tempo acordada na cama. A repetição desta experiência pode reforçar a associação entre a cama, a vigília e a preocupação com o sono \parencite{spielman1987,walker2022}.
+
+Este mecanismo ajuda a compreender o papel da TCC-I: mesmo quando não é possível modificar o acontecimento precipitante, pode ser possível intervir sobre as estratégias adotadas em resposta às dificuldades. Também explica por que motivo uma aplicação que incentive indiscriminadamente o aumento do tempo na cama pode entrar em conflito com os objetivos terapêuticos.
+
+\subsection{Diagnóstico diferencial e triagem}
+\label{sec:chap2_outrasDificuladades}
+
+A fragmentação do sono e a dificuldade em adormecer podem ter diferentes origens. A insónia pode ainda coexistir com outras perturbações do sono \parencite{mcardle2022,riemann2023}. Duas situações particularmente relevantes para a triagem são a apneia obstrutiva do sono (AOS) e a síndrome das pernas inquietas (SPI).
+
+Na AOS, episódios de obstrução das vias aéreas superiores reduzem ou interrompem o fluxo de ar durante o sono. O ressonar intenso, as pausas respiratórias observadas por outra pessoa e a sonolência diurna podem justificar avaliação clínica \parencite{nhlbiApnea}. Na SPI, a necessidade de mover as pernas, frequentemente acompanhada por sensações desagradáveis, surge ou agrava-se em repouso, sobretudo ao final do dia ou à noite, e tende a aliviar temporariamente com o movimento \parencite{nindsRLS}.
+
+A triagem deve ainda considerar condições que possam tornar inadequada uma componente da intervenção. A orientação da \textit{American Academy of Sleep Medicine} (AASM) identifica precauções específicas relativas à restrição do tempo na cama em pessoas com predisposição para episódios de mania ou hipomania, crises epiléticas mal controladas ou atividades profissionais de risco, como a condução e a operação de maquinaria pesada \parencite{edinger2021}. Estas precauções dizem respeito à componente restritiva e não implicam a exclusão automática de todas as atividades de TCC-I.
+
+Para o piloto, propõe-se uma triagem por perguntas estruturadas sobre estes antecedentes, sintomas respiratórios, desconforto nas pernas e sonolência com impacto na segurança. Antes do recrutamento, a equipa clínica definirá as respostas compatíveis com a inclusão, as que exigem esclarecimento por um profissional e as que impedem o acesso a determinada componente. A aplicação registará o resultado da triagem sem atribuir um diagnóstico.
+
+\subsection{Impacto no funcionamento diário e no bem-estar}
+\label{sec:chap2_impacto}
+
+A fadiga, a irritabilidade e as dificuldades de atenção ou concentração podem interferir com o trabalho, o estudo e a participação social \parencite{nhlbiInsomnia,walker2022}. No estudo português, os adultos que referiram dificuldades de sono apresentaram menor satisfação com a vida. O desenho transversal do estudo não permite estabelecer a direção desta associação \parencite{oliveira2024}.
+
+Na perspetiva da terapia ocupacional, o sono integra o conjunto das ocupações quotidianas e relaciona-se com a organização do autocuidado, do trabalho e do lazer. A análise conjunta da pessoa, do ambiente e das rotinas ajuda a identificar obstáculos à realização das atividades propostas \parencite{ho2018,faulkner2022}. Por exemplo, a ausência de um registo de manhã pode refletir a incompatibilidade do lembrete com o início do horário de trabalho. O registo em falta, por si só, não esclarece a razão da omissão.
+
+Esta distinção tem consequências para a avaliação: a gravidade percebida dos sintomas, o padrão de sono descrito no diário e a adesão às atividades devem ser acompanhados separadamente. A secção seguinte caracteriza as fontes que permitem observar cada uma destas dimensões.
+
+\section{Avaliação e monitorização do sono}
+\label{sec:chap2_sleepMonitoring}
+
+Na avaliação da insónia, a história clínica e a experiência relatada pela pessoa são centrais. Os questionários permitem caracterizar um período de várias noites; o diário descreve cada episódio de sono; os métodos instrumentais registam sinais fisiológicos ou comportamentais \parencite{riemann2023}. A integração destas fontes exige conhecer o que cada uma mede, o intervalo a que se refere e o grau de incerteza associado.
+
+\subsection{Questionários de avaliação do sono e da insónia}
+\label{sec:chap2_questionarioSono}
+
+O \textit{Insomnia Severity Index} (ISI) avalia a gravidade percebida da insónia e permite acompanhar a sua evolução \parencite{bastien2001}. Os sete itens abrangem as dificuldades em adormecer e manter o sono, o despertar precoce, a satisfação com o sono, a interferência no funcionamento diurno, a perceção de que o problema é notado por outras pessoas e a preocupação que provoca. Cada item é cotado de 0 a 4. A pontuação total varia de 0 a 28, correspondendo os valores mais elevados a maior gravidade \parencite{morin2011}.
+
+A validação da versão em português europeu por \textcite{clemente2021} fundamenta a sua escolha para o estudo. A versão a utilizar e o período de referência indicado nas respetivas instruções deverão ser documentados antes do piloto e mantidos nas duas avaliações. A principal medida clínica exploratória da QI1 será a diferença entre a pontuação final e a inicial. Uma diferença negativa indica uma redução da gravidade percebida; a sua magnitude e o contexto de avaliação condicionam a interpretação clínica.
+
+O \textit{Pittsburgh Sleep Quality Index} (PSQI) tem um âmbito mais amplo. Os seus 19 itens de autorresposta avaliam o mês anterior e dão origem a sete componentes: qualidade subjetiva, latência, duração, eficiência habitual do sono, perturbações do sono, utilização de medicação para dormir e disfunção diurna. A pontuação global varia de 0 a 21, com valores superiores a indicar maiores dificuldades \parencite{buysse1989}.
+
+A distinção entre os instrumentos evita tratar a qualidade global do sono e a gravidade da insónia como medidas equivalentes. No plano de avaliação proposto, a qualidade subjetiva será recolhida no diário como medida secundária. O PSQI é apresentado para enquadramento e não integra o conjunto de instrumentos previsto para o piloto (Secção~\ref{sec:chap4_pilotQI1}).
+
+\subsection{Diário de sono e indicadores de acompanhamento}
+\label{sec:chap2_diarioSono}
+
+O diário de sono regista, de forma prospetiva, a experiência de cada noite. O \textit{Consensus Sleep Diary} distingue a hora de deitar da hora a que a pessoa tentou adormecer, bem como o despertar final da saída da cama. Inclui ainda a latência estimada, o número e a duração dos despertares e a apreciação subjetiva do sono. O preenchimento de manhã permite recolher esta informação sem solicitar registos durante a noite \parencite{carney2012}.
+
+A orientação europeia recomenda que a avaliação da insónia seja apoiada por um diário preenchido durante 7 a 14 dias \parencite{riemann2023}. A repetição do registo permite observar variações que uma única noite não revela. Para a aplicação, é igualmente necessário fixar as convenções de cálculo: duas implementações podem obter valores diferentes a partir do mesmo diário se tratarem de forma distinta a vigília antes da tentativa de adormecer ou após o despertar final.
+
+A Tabela~\ref{tab:chap2_diaryMetrics} apresenta as convenções propostas para o protótipo, a partir dos campos descritos por \textcite{carney2012}. Os intervalos referem-se ao episódio principal de sono. O cálculo deverá usar as datas e as horas dos registos, tendo em conta o fuso horário e eventuais mudanças da hora legal. Assim, a duração corresponde ao tempo decorrido, mesmo quando o episódio atravessa a meia-noite ou ocorre uma mudança de hora.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.16}
+\caption{Indicadores do diário de sono: convenções de cálculo}
+\label{tab:chap2_diaryMetrics}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Indicador} & \textbf{Definição operacional para cada noite} \\ \midrule
+Tempo na cama (TIB) & Intervalo entre a entrada na cama e a saída definitiva da cama, incluindo os períodos de vigília nesse intervalo. \\ \midrule
+Latência de adormecimento (SOL) & Tempo estimado entre a primeira tentativa de adormecer e o início do sono. \\ \midrule
+Vigília após o início do sono (WASO) & Soma da duração dos despertares entre o início do sono e o despertar final. Exclui a vigília posterior ao despertar final. \\ \midrule
+Tempo total de sono (TST) & Intervalo entre a tentativa de adormecer e o despertar final, descontando a SOL e a WASO. \\ \midrule
+Eficiência do sono (SE) & Percentagem do tempo na cama que o participante estima ter passado a dormir. \\ \midrule
+Qualidade subjetiva & Apreciação do participante sobre o sono dessa noite, registada independentemente das durações calculadas. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Para cada noite com dados válidos, exprimindo as duas durações na mesma unidade, a eficiência do sono é dada por:
+\begin{equation}
+\label{eq:chap2_sleepEfficiency}
+\mathrm{SE}\,(\%) = \frac{\mathrm{TST}}{\mathrm{TIB}}\times 100,
+\qquad \mathrm{TIB}>0.
+\end{equation}
+
+\begin{samepage}
+\textbf{Exemplo de cálculo.} Uma pessoa deita-se às 23h00, tenta adormecer às 23h15 e estima uma latência de 20 minutos. Os despertares noturnos somam 25 minutos. O despertar final ocorre às 06h45 e a pessoa levanta-se às 07h00. Obtêm-se os seguintes valores:
+\begin{itemize}
+    \item Entre as 23h00 e as 07h00 decorrem 480 minutos (TIB).
+    \item Entre as 23h15 e as 06h45 decorrem 450 minutos. Descontando a latência e a vigília noturna, o TST é de \(450 - 20 - 25 = 405\) minutos.
+    \item Pela Equação~\ref{eq:chap2_sleepEfficiency}, a eficiência do sono é de \(405/480 \times 100 \approx 84{,}4\,\%\).
+\end{itemize}
+Os 15 minutos anteriores à tentativa de adormecer e os 15 posteriores ao despertar final entram no denominador, mas não no numerador.
+\end{samepage}
+
+Este exemplo permite verificar o cálculo previsto no requisito RF10 (Tabela~\ref{tab:requirementVerification}). Se faltar um campo indispensável ou se as durações forem incompatíveis, por exemplo, se o TST exceder o TIB, o indicador deverá ficar por calcular até à confirmação do registo. Uma duração desconhecida não equivale a zero. Na QI1, a proposta é calcular, por participante, a média das eficiências noturnas válidas em duas janelas de sete noites, uma antes da intervenção e outra no final do programa, indicando quantas noites contribuíram para cada média.
+
+\subsection{Polissonografia e actigrafia}
+\label{sec:chap2_polissonografia}
+
+A polissonografia regista em simultâneo sinais como a atividade cerebral, os movimentos oculares, a atividade muscular, o fluxo respiratório e a saturação de oxigénio. A combinação destes sinais permite classificar os estádios do sono e investigar alterações respiratórias ou motoras \parencite{nhlbiStudies2022}. A sua utilização pode justificar-se perante a suspeita de outras perturbações do sono, mas não é necessária por rotina para estabelecer o diagnóstico de insónia \parencite{riemann2023}.
+
+A actigrafia estima períodos de sono e vigília a partir de registos de movimento, habitualmente recolhidos no pulso ao longo de vários dias. A AASM recomenda de forma condicional a sua utilização para estimar parâmetros do sono em adultos com insónia \parencite{smith2018}. Esta recomendação refere-se à actigrafia clínica e não valida, por extensão, os algoritmos de qualquer relógio ou pulseira de consumo.
+
+\subsection{Monitorização com dispositivos vestíveis de consumo}
+\label{sec:chap2_monitoringSmartWatch}
+
+Os relógios inteligentes e as pulseiras de atividade podem combinar movimento e sinais cardíacos para estimar o início, a duração e os estádios do sono. Os sensores disponíveis, o processamento dos sinais e os critérios de classificação variam consoante o equipamento. Na insónia, uma dificuldade particularmente relevante é distinguir o sono da vigília com pouco movimento \parencite{chinoy2021,schyvens2025}.
+
+Num estudo com 34 adultos jovens saudáveis, \textcite{chinoy2021} compararam sete dispositivos de consumo com a polissonografia. Quando o sono foi tratado como a classe positiva, a sensibilidade foi de pelo menos 0,93, enquanto a especificidade variou entre 0,18 e 0,54. Isto significa que os dispositivos reconheceram a maioria dos intervalos de sono, mas classificaram como sono uma parte considerável dos intervalos de vigília. A assimetria é relevante para a interpretação da latência e dos despertares.
+
+Num estudo posterior com seis dispositivos de pulso, \textcite{schyvens2025} encontraram diferenças face à polissonografia em vários indicadores, incluindo o tempo total de sono, a eficiência e a vigília após o início do sono. Os resultados de ambos os estudos dizem respeito aos equipamentos, versões e populações avaliados. Não permitem atribuir os mesmos valores de desempenho à Xiaomi Smart Band~10, candidata à prova técnica desta dissertação.
+
+Interessa, por isso, separar duas questões. A \textbf{validade da estimativa} diz respeito à correspondência com uma referência adequada. A \textbf{disponibilidade do registo} diz respeito à possibilidade de a aplicação aceder ao valor a tempo de o utilizar. A prova técnica da Secção~\ref{sec:chap4_technicalProof} avaliará a segunda questão. Mesmo que a importação de todos os registos seja bem-sucedida, esse resultado não demonstrará a exatidão clínica das estimativas.
+
+\subsection{Integração das fontes de informação}
+\label{sec:chap2_integration}
+
+O ISI descreve a gravidade percebida dos sintomas durante o período de referência do questionário. O diário permite acompanhar a experiência de cada noite. A pulseira acrescenta estimativas produzidas a partir dos sinais que recolhe. Antes de calcular a diferença entre duas fontes, o sistema deverá verificar se os valores se referem à mesma noite, à mesma grandeza e a intervalos comparáveis.
+
+Considere-se uma latência de 90 minutos no diário e de 15 minutos no dispositivo. Se ambas as estimativas tiverem a mesma referência temporal, a diferença será de 75 minutos. Se o dispositivo apenas indicar uma hora provável de início do sono, sem identificar quando a pessoa tentou adormecer, não existe uma segunda medida de latência diretamente comparável. Neste caso, o sistema deverá conservar os dois registos sem calcular uma diferença entre grandezas distintas.
+
+Para o piloto, propõe-se que o diário prevaleça no cálculo dos indicadores de acompanhamento, decisão a confirmar pela equipa clínica. No primeiro exemplo, a latência utilizada será de 90 minutos. A discrepância ficará registada com a origem de cada valor. Divergências recorrentes podem justificar revisão, mas não permitem, por si só, diagnosticar insónia paradoxal. Se faltar o diário, a estimativa instrumental não o substituirá nem contará como preenchimento para efeitos de adesão.
+
+Esta separação é igualmente necessária na avaliação da IA. A ausência de informação da pulseira numa oportunidade de decisão pode resultar de atraso na sincronização. O sistema deverá distinguir um valor ainda indisponível de uma observação efetiva, como uma noite sem despertares reportados.
+
+\section{Terapia Cognitivo-Comportamental para a Insónia}
+\label{sec:chap2_tcc}
+
+A TCC-I, designada em inglês por \textit{Cognitive Behavioral Therapy for Insomnia} (CBT-I), é uma intervenção estruturada que combina estratégias comportamentais e cognitivas. A orientação europeia recomenda-a como tratamento de primeira linha da insónia crónica em adultos, incluindo pessoas com outras condições clínicas, e admite a sua realização presencial ou digital \parencite{riemann2023}. A AASM apresenta igualmente uma recomendação forte a favor da TCC-I multicomponente nesta população \parencite{edinger2021}.
+
+\subsection{Fundamentos e objetivos da intervenção}
+\label{sec:chap2_fundamentoTCC}
+
+A relação entre a TCC-I e o modelo dos 3P (Secção~\ref{sec:chap2_fatoresInsonia}) torna-se clara quando se consideram os fatores perpetuantes. Se a cama se tornou um contexto de vigília e preocupação, a intervenção procura restabelecer a associação entre a cama e o sono. Se a pessoa antecipa consequências inevitavelmente graves após uma noite insatisfatória, a intervenção cognitiva ajuda-a a examinar essa previsão à luz da sua experiência \parencite{walker2022}.
+
+Os objetivos incluem consolidar o sono, reduzir a preocupação associada às dificuldades noturnas e melhorar o funcionamento diurno. A evolução pode, por isso, manifestar-se em menos tempo acordado durante a noite ou em menor interferência nas atividades diárias, mesmo que a duração total do sono se altere pouco \parencite{trauer2015,walker2022}.
+
+\subsection{Principais componentes da TCC-I}
+\label{sec:chap2_componenteTCC}
+
+As componentes da TCC-I desempenham funções distintas. A sua articulação depende do protocolo e da avaliação da pessoa. Para delimitar o protótipo, interessa distinguir o que pode ser apresentado como conteúdo educativo do que envolve uma decisão individual sobre o tratamento.
+
+\paragraph{Psicoeducação e higiene do sono.}
+A sensibilização pública para a importância do sono, ilustrada por iniciativas como o Dia Mundial do Sono \parencite{roland2023}, tem um objetivo distinto da psicoeducação em contexto terapêutico. Na TCC-I, a explicação da regulação do sono e da variabilidade entre noites ajuda o participante a compreender a finalidade de cada estratégia. A higiene do sono incide sobre hábitos e condições ambientais que podem interferir com o repouso. Embora estas orientações possam integrar um programa estruturado, a AASM desaconselha a higiene do sono como intervenção isolada para a insónia crónica \parencite{edinger2021,walker2022}. Esta distinção é relevante na análise de aplicações que disponibilizam apenas sugestões gerais.
+
+\paragraph{Controlo de estímulos.}
+O controlo de estímulos procura restabelecer a associação entre a cama e o sono, reduzindo o tempo que a pessoa permanece acordada na cama a realizar outras atividades \parencite{nhlbiInsomniaTreatment2022,walker2022}. No contexto móvel, uma solicitação para consultar o ecrã durante a noite pode contrariar esse objetivo. A opção de explicar as estratégias durante o dia e proteger o intervalo de repouso decorre desta preocupação.
+
+\paragraph{Restrição e compressão do tempo na cama.}
+A restrição do tempo na cama procura aproximar o intervalo reservado ao sono do tempo que a pessoa estima dormir, com revisões ao longo do tratamento. A compressão procura reduzir esse intervalo de forma gradual. Em ambos os casos, a variável ajustada é a oportunidade de sono; o objetivo é favorecer a sua consolidação \parencite{riemann2023,jernelov2025}.
+
+Num ensaio aleatorizado com 234 adultos, \textcite{jernelov2025} observaram melhorias da gravidade da insónia nos dois grupos. O grupo da compressão apresentou maior adesão, mas a melhoria dos sintomas foi mais lenta. Os resultados não permitiram demonstrar a não inferioridade da compressão face à restrição segundo a margem definida no ensaio. A diferença entre estes resultados ilustra a importância de avaliar a adesão e a evolução clínica separadamente.
+
+No protótipo, os ajustes serão estudados \textbf{exclusivamente em simulação}, sem alterar o horário do participante. O simulador deverá respeitar um limite inferior de tempo na cama, uma variação máxima por revisão e um intervalo mínimo entre revisões. Os valores de 5~h e 5~h~30 são alternativas em discussão para o limite inferior do protocolo, não metas de duração do sono nem limites universais. Os parâmetros dependem de validação clínica. Até à sua aprovação, apenas serão usados valores de ensaio identificados como tal (Tabela~\ref{tab:scopeAssumptions}).
+
+\paragraph{Intervenção cognitiva.}
+A reestruturação cognitiva ajuda a identificar, examinar e reformular interpretações que intensificam a preocupação com o sono. Uma previsão como a de que uma noite insatisfatória inviabilizará todas as atividades do dia seguinte pode ser confrontada com o que ocorreu em situações anteriores \parencite{walker2022}.
+
+A versão de 16 itens da escala \textit{Dysfunctional Beliefs and Attitudes about Sleep} (DBAS-16) avalia crenças acerca das consequências da insónia, da preocupação e da falta de controlo, das expectativas sobre o sono e da medicação \parencite{morin2007}. Ao contrário do ISI, que mede a gravidade percebida dos sintomas, a DBAS-16 caracteriza crenças relevantes para a intervenção cognitiva. Poderá apoiar a escolha dos temas dos exercícios se a equipa clínica aprovar a sua utilização e a versão linguística. A sua aplicação não é um requisito da avaliação da QI1.
+
+\paragraph{Relaxamento.}
+As técnicas de relaxamento procuram reduzir a ativação física e cognitiva associada à dificuldade em adormecer. Podem incluir exercícios de relaxamento muscular progressivo ou de respiração \parencite{edinger2021,nhlbiInsomniaTreatment2022}. A aplicação poderá disponibilizar instruções para a aprendizagem e a prática destes exercícios em momentos acordados, sem depender da deteção de um despertar noturno.
+
+\subsection{Organização do tratamento e adesão}
+\label{sec:chap2_tccAdesao}
+
+A TCC-I desenvolve-se habitualmente ao longo de várias sessões. A avaliação inicial e o diário orientam a escolha das estratégias. Nas sessões seguintes, revê-se a evolução, identificam-se dificuldades na aplicação das orientações e ajusta-se o plano. A fase final procura consolidar as aprendizagens e preparar a pessoa para gerir eventuais recaídas \parencite{walker2022}.
+
+A adesão diz respeito à realização das atividades acordadas. Abrir a aplicação, consultar as instruções de um exercício e praticá-lo são acontecimentos distintos. O primeiro pode ser observado pelo sistema; o último pode depender de confirmação pelo participante. O registo deve indicar como foi determinada a conclusão de cada atividade.
+
+Para a QI1, a adesão será descrita por participante através de duas proporções: diários preenchidos face aos esperados e atividades concluídas face às previstas no percurso comum. O número de notificações enviadas não integra os denominadores. Assim, se uma pessoa preencher o diário espontaneamente e o sistema dispensar o lembrete, o preenchimento continuará a contar para a adesão.
+
+\subsection{Evidência de eficácia}
+\label{sec:chap2_tccEficacia}
+
+Na revisão sistemática e meta-análise de \textcite{trauer2015}, 20 estudos, com um total de 1~162 participantes, compararam a TCC-I presencial multicomponente com condições de controlo inativas em adultos com insónia crónica. Os estudos incluídos excluíram casos de insónia associada a outras perturbações do sono ou a condições médicas ou psiquiátricas concomitantes, o que limita a generalização dos resultados.
+
+Após a intervenção, as diferenças médias a favor da TCC-I corresponderam a uma redução de 19,03 minutos na latência de adormecimento e de 26,00 minutos na vigília após o início do sono, bem como a um aumento de 9,91 pontos percentuais na eficiência do sono. Para o tempo total de sono, a diferença média foi de 7,61 minutos, com um intervalo de confiança de 95\% entre \(-0{,}51\) e \(15{,}74\) minutos \parencite{trauer2015}.
+
+O intervalo relativo ao tempo total de sono inclui o zero. Uma avaliação centrada apenas na duração poderia, portanto, não captar melhorias na continuidade do sono. Estes resultados sustentam a escolha de indicadores complementares na QI1. Como os comparadores eram inativos, o estudo não permite concluir que a TCC-I e o tratamento farmacológico tenham eficácia equivalente.
+
+\subsection{Adequação clínica e acompanhamento}
+\label{sec:chap2_tccAdequacao}
+
+A restrição do tempo na cama pode aumentar temporariamente a fadiga e a sonolência diurna, com implicações para a condução e outras tarefas que exigem atenção sustentada \parencite{edinger2021,riemann2023}. Por essa razão, a adequação clínica envolve tanto a triagem inicial como a apreciação de alterações no funcionamento diário ao longo do programa.
+
+No modelo de apoio proposto, a equipa clínica definirá previamente os conteúdos, as regras e os critérios de atuação perante sinais de agravamento. Não se prevê que um profissional aprove cada lembrete ou acompanhe o participante em tempo real. O sistema deverá tornar este limite claro desde o início da participação e indicar como procurar ajuda quando necessário (Secção~\ref{sec:chap2_segurancaClinica}).
+
+\subsection{Implicações para a aplicação proposta}
+\label{sec:chap2_tccAplicacao}
+
+O percurso terapêutico determina \textit{que atividades} fazem sentido em cada fase. A política de decisão determina \textit{se e quando} deve apresentar um conteúdo já aprovado. Por exemplo, a aprendizagem de um exercício pode justificar instruções no início de um módulo; uma dificuldade em manter a rotina de registo pode justificar um lembrete numa manhã posterior. Nenhuma destas decisões exige que a aplicação altere o tratamento.
+
+A eficácia da TCC-I fundamenta a escolha do percurso de apoio. O contributo específico da aplicação depende de outra questão: saber se a seleção contextual dos conteúdos e dos momentos de contacto melhora a realização das atividades e se é possível avaliar a pertinência de cada decisão a partir dos dados disponíveis.
+
+\section{Intervenções digitais e personalização}
+\label{sec:chap2_digitalInterventions}
+
+As aplicações móveis de saúde (\textit{mobile health}, mHealth) permitem registar comportamentos, consultar instruções e acompanhar a realização de atividades no contexto em que ocorrem. As revisões de aplicações para o sono identificam técnicas como o autorregisto, a definição de objetivos e a apresentação de informação sobre o progresso \parencite{arroyo2022,lancaster2023}. A presença destas técnicas descreve as funcionalidades da aplicação. Para avaliar o seu contributo, é necessário conhecer o programa em que se inserem, a população a que se destinam e os resultados observados.
+
+\subsection{TCC-I digital: modalidades e evidência}
+\label{sec:chap2_tccDigital}
+
+A TCC-I digital disponibiliza um programa estruturado através de meios eletrónicos, com diferentes graus de automatização e apoio profissional \parencite{riemann2023}. Uma aplicação pode, por exemplo, complementar o trabalho realizado em consulta ou conduzir o participante por uma sequência de módulos. Por sua vez, uma ferramenta que apenas estima o sono ou apresenta conselhos gerais pode apoiar o acompanhamento sem oferecer o conjunto das componentes terapêuticas.
+
+Num ensaio aleatorizado com 1~721 participantes, \textcite{vedaa2020} compararam um programa automatizado de TCC-I digital com educação sobre o sono disponibilizada pela Internet. Às nove semanas, a diferença média estimada na variação do ISI foi de \(-4{,}7\) pontos a favor da TCC-I digital, com um intervalo de confiança de 95\% de \(-5{,}4\) a \(-4{,}1\) pontos. O ensaio avaliou o programa no seu conjunto e não isolou o efeito de personalizar horários ou mensagens.
+
+O tipo de medida também condiciona a interpretação. Na revisão de \textcite{grotto2024}, os cinco estudos sobre intervenções móveis em adultos mais velhos relataram melhorias na qualidade subjetiva do sono. Apenas dois recorreram também à actigrafia e, nesses estudos, as melhorias abrangeram apenas parte dos indicadores instrumentais. A dimensão reduzida desta base de evidência limita a generalização dos resultados.
+
+A usabilidade responde a uma questão distinta. Por exemplo, \textcite{pulantara2018} avaliaram a facilidade de utilização da plataforma iREST, que associa uma aplicação móvel a um portal clínico. A possibilidade de executar as tarefas previstas é relevante para a adoção da ferramenta, mas não permite concluir que uma determinada estratégia de contacto melhora o sono. Na presente dissertação, a avaliação de usabilidade será igualmente distinguida da avaliação clínica exploratória.
+
+\subsection{Dimensões da personalização}
+\label{sec:chap2_personalizacao}
+
+Para analisar o apoio disponibilizado pela aplicação, distinguem-se três dimensões de personalização:
+
+\begin{description}
+    \item[Conteúdo.] Seleção de uma explicação, exercício ou lembrete entre as opções aprovadas para a fase atual do programa.
+    \item[Acompanhamento.] Adequação do apoio à progressão do participante e às dificuldades registadas, como a ausência repetida de preenchimento do diário.
+    \item[Momento.] Escolha entre contactar agora, adiar a decisão ou dispensar o contacto, considerando a rotina do participante e as restrições de segurança.
+\end{description}
+
+Estas dimensões podem ser implementadas por regras explícitas. A inclusão de um modelo de IA exige identificar a decisão que se pretende melhorar e a informação adicional que o modelo poderá aproveitar. A mesma exigência aplica-se à integração de uma nova fonte de dados.
+
+No ensaio piloto de \textcite{aji2022}, o grupo que utilizou um dispositivo vestível em conjunto com uma intervenção comportamental digital preencheu, em média, 22,4 registos no diário, face a 14,1 no grupo sem dispositivo. A diferença entre grupos na variação do ISI não atingiu significância estatística. O estudo sugere que a integração pode influenciar a participação sem que se demonstre uma vantagem correspondente na gravidade da insónia. Também não permite determinar quais dos dados recolhidos ajudariam a escolher o momento de um lembrete.
+
+\subsection{Intervenções adaptativas no momento certo (JITAI)}
+\label{sec:chap2_jitai}
+
+As \textit{Just-in-Time Adaptive Interventions} (JITAI) procuram ajustar o tipo, a quantidade e o momento do apoio à evolução das necessidades e da recetividade da pessoa \parencite{nahumshani2018}. Uma intervenção pode avaliar o contexto a horas predefinidas e, ainda assim, ser adaptativa: o que varia é a ação escolhida em cada oportunidade. Esta distinção permite comparar duas políticas que partilham o mesmo calendário de avaliação, mas respondem de forma diferente à informação disponível.
+
+A Tabela~\ref{tab:jitai} aplica as seis componentes descritas por \textcite{nahumshani2018} ao caso do lembrete para o diário de sono. Os exemplos correspondem à proposta desta dissertação.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.16}
+\caption{Componentes de uma JITAI aplicadas ao diário de sono}
+\label{tab:jitai}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Componente} & \textbf{Função} & \textbf{Exemplo no protótipo} \\ \midrule
+Resultado distal & Objetivo global do programa. & Redução da gravidade percebida da insónia entre o início e o fim do programa. \\ \midrule
+Resultado proximal & Alteração observável num intervalo próximo da decisão. & Preenchimento do diário dentro da janela definida para essa manhã. \\ \midrule
+Ponto de decisão & Instante em que o sistema avalia as opções. & Momento diurno previamente definido, após o período de repouso. \\ \midrule
+Variáveis de adaptação & Informação disponível que pode alterar a escolha. & Estado do diário, hora habitual de preenchimento e tempo desde o último contacto. \\ \midrule
+Opções de intervenção & Ações possíveis no ponto de decisão. & Enviar um lembrete ou não contactar nesse momento. \\ \midrule
+Regra de decisão & Critério que associa a informação observada a uma opção. & No primeiro ponto elegível após a hora habitual, lembrar o participante se o diário continuar por preencher. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+O \textbf{resultado distal} exprime a finalidade do programa, enquanto o \textbf{resultado proximal} permite observar um comportamento mais próximo da intervenção. A pessoa pode preencher o diário sem receber um lembrete. Por isso, a conclusão da tarefa após uma mensagem não demonstra, por si só, que a mensagem tenha causado o preenchimento.
+
+O \textbf{ponto de decisão} é o instante em que a aplicação avalia se deve atuar. As \textbf{variáveis de adaptação} descrevem a situação nesse instante. Por exemplo, às 09h00, o diário pode estar por preencher porque o participante só costuma fazê-lo às 09h30. Nesse caso, o horário habitual ajuda a interpretar a ausência do registo. Uma estimativa de sono que só fique acessível mais tarde não pode integrar a decisão das 09h00.
+
+As \textbf{opções de intervenção} delimitam o que o sistema pode fazer. As \textbf{regras de decisão} determinam qual dessas opções selecionar. Se o horário habitual ainda não tiver passado, a política pode optar por aguardar. Se o período de repouso estiver em vigor, o módulo de segurança impede o contacto antes de a política escolher. Embora o resultado visível seja o mesmo, o primeiro caso representa uma decisão de adiamento e o segundo um bloqueio obrigatório.
+
+A necessidade de apoio, a recetividade e o benefício são conceitos distintos. Abrir uma notificação pode indicar disponibilidade para interagir, mas não prova que o contacto tenha sido útil. Os ensaios microaleatorizados permitem estudar efeitos proximais através da atribuição aleatória de opções em sucessivos pontos de decisão \parencite{klasnja2015}. O piloto proposto não prevê essa aleatorização em cada oportunidade. A QI2 avaliará a concordância com o juízo independente dos profissionais sobre a pertinência do contacto, não o efeito causal de cada lembrete.
+
+\subsection{Dados disponíveis e limites da adaptação}
+\label{sec:chap2_dadosDisponiveis}
+
+Uma decisão só pode utilizar a versão de cada registo que a aplicação já conhecia quando decidiu. Para o conseguir demonstrar, o sistema deverá conservar o intervalo a que a observação se refere, a origem e o instante em que cada versão ficou acessível. Uma correção posterior do diário poderá alterar uma tendência apresentada ao participante, mas não deverá modificar os dados usados para reconstituir uma decisão anterior.
+
+A decisão também tem um prazo de validade. Se o participante preencher o diário entre o agendamento e o envio, o lembrete deixa de ter utilidade. Se entretanto começar o período protegido, o contacto deixa de ser admissível. Propõe-se que o agendador cancele os pedidos desatualizados e que, no fim do repouso, a aplicação volte a avaliar a necessidade de apoio em vez de entregar mensagens acumuladas.
+
+No piloto, a condição adaptativa usará regras explícitas. A comparação posterior com um modelo preditivo utilizará os mesmos pontos de decisão elegíveis, incluindo aqueles em que não houve envio. Os bloqueios de segurança serão testados em separado, evitando atribuir ao modelo o mérito de rejeitar uma opção que nunca esteve disponível.
+
+\subsection{Adesão e ansiedade associada à monitorização do sono}
+\label{sec:chap2_adesaoDigital}
+
+A forma de apresentar os dados pode influenciar a relação da pessoa com o sono. \textcite{baron2017} utilizaram o termo \textit{ortossónia} para descrever casos em que os participantes procuravam atingir um padrão de sono ideal com base nas métricas dos seus dispositivos. Estes relatos identificam um risco a considerar na conceção da interface, mas não permitem estimar a sua frequência nem concluir que a monitorização provoca ansiedade em todos os utilizadores.
+
+A aplicação apresentará tendências ao longo de várias noites e indicará quantos registos sustentam cada comparação. Em vez de atribuir uma pontuação à noite ou de a classificar como «fraca», poderá apresentar informação sobre uma ação realizada: «Preencheu o diário em quatro manhãs. Pode comparar os horários desses dias.» A ausência de registos será explicada como uma limitação da análise. O participante poderá retomar as atividades sem perder o progresso por ter interrompido uma sequência de utilização.
+
+A proteção do repouso abrange também a forma de contacto. Num estudo experimental, \textcite{chang2015} observaram alterações no adormecimento e no ritmo circadiano após leitura noturna num dispositivo emissor de luz, em comparação com a leitura em papel. O estudo não quantificou o efeito de uma notificação isolada. A decisão de impedir contactos durante o repouso é uma medida de conceção do protótipo, coerente com o controlo de estímulos e com o objetivo de evitar interrupções do sono.
+
+\subsection{Segurança clínica, privacidade e enquadramento regulamentar}
+\label{sec:chap2_segurancaClinica}
+
+\paragraph{Proteção do repouso.}
+O período protegido será definido a partir das horas habituais de deitar e levantar indicadas pelo participante, com uma margem a validar pela equipa clínica. Durante esse intervalo, nenhuma notificação da aplicação, fixa ou adaptativa, deverá ser apresentada no telemóvel ou na pulseira. A ausência de dados, a deteção de movimento ou uma estimativa de vigília não constituem exceções. Um canal que não permita impedir a entrega tardia ou a reprodução da mensagem no dispositivo vestível não deverá ser usado para esse contacto.
+
+\paragraph{Agravamento e encaminhamento.}
+A equipa clínica definirá a resposta a três tipos de alerta: sonolência que comprometa a segurança, incapacidade para realizar as atividades habituais e agravamento persistente dos sintomas. Uma alteração isolada da pontuação do ISI não determina a urgência da situação. As opções restritivas permanecerão bloqueadas e o sistema apresentará as orientações aprovadas para a situação identificada.
+
+A proposta distingue o contacto com o profissional assistente, a orientação para a Linha SNS~24 quando é necessária triagem e o recurso ao 112 em caso de emergência \parencite{govpt2026contactos}. Os limiares, o responsável pela revisão, o prazo de resposta e as condições de retoma terão de ser definidos antes do piloto (Tabela~\ref{tab:referralResponses}). O registo de um alerta na aplicação não significa que um profissional o tenha recebido ou analisado em tempo real.
+
+\paragraph{Privacidade e proteção de dados.}
+Os registos de saúde constituem uma categoria especial de dados pessoais. No estudo, prevê-se substituir os identificadores diretos por um código e conservar separadamente, com acesso restrito, a informação que permite restabelecer a associação ao participante. O Regulamento Geral sobre a Proteção de Dados (RGPD) continua a aplicar-se a estes registos, uma vez que a pseudonimização não elimina a possibilidade de identificar o participante \parencite[artigos~4.º, 5.º e 9.º]{rgpd2016}.
+
+Antes da recolha, o responsável pelo tratamento deverá documentar a finalidade, o fundamento de licitude e a condição aplicável ao tratamento dos dados de saúde. O desenho do estudo deverá limitar os dados recolhidos ao necessário, identificar os fluxos que envolvem o fabricante e a plataforma móvel e especificar as permissões, a cifragem, os prazos de conservação e a eliminação dos registos. Prevê-se uma avaliação de impacto sobre a proteção de dados, com o apoio do encarregado de proteção de dados, atendendo à transmissão de dados de saúde por dispositivos eletrónicos \parencites[artigos~6.º, 9.º, 32.º e 35.º]{rgpd2016}[ponto~1]{cnpd2018}.
+
+\paragraph{Finalidade prevista do protótipo.}
+O âmbito acordado para o piloto é o apoio às rotinas e atividades de TCC-I, sem diagnóstico, prescrição autónoma ou alteração do horário de sono dos participantes. A equipa considera preliminarmente que, neste âmbito, o protótipo não se enquadra como dispositivo médico. A qualificação depende da finalidade prevista e das funções efetivas do programa, incluindo a utilização de dados individuais para selecionar recomendações. A ausência de diagnóstico ou de prescrição autónoma não basta para fundamentar a conclusão \parencites[considerando~19 e artigo~2.º]{mdr2017}{mdcg2019rev1}. A equipa deverá documentar esta avaliação antes do piloto e revê-la se a aplicação passar a tomar decisões que alterem o tratamento individual.
+
+\subsection{Implicações para a presente dissertação}
+\label{sec:chap2_implicacoesDigitais}
+
+A fundamentação apresentada permite formular três critérios para analisar as soluções existentes. Em primeiro lugar, é necessário saber \textbf{o que cada solução mede}: a experiência relatada no diário, a gravidade dos sintomas e as estimativas de um dispositivo têm significados distintos. Em segundo lugar, importa compreender \textbf{como decide}: que informação estava disponível, que alternativas eram admissíveis e que motivo levou ao envio ou à omissão de um contacto. Por último, interessa conhecer \textbf{como é avaliada}: uma medida de utilização, a concordância com o juízo clínico e a evolução da insónia respondem a perguntas diferentes.
+
+Estes critérios orientam a revisão do estado da arte no Capítulo~\ref{chap:Chapter3}. A comparação incidirá nas soluções digitais de apoio ao sono, nas formas de integrar os dados dos dispositivos vestíveis e nos métodos usados para selecionar e avaliar as intervenções. A síntese dessa análise fundamentará os requisitos e o plano de avaliação do Capítulo~\ref{chap:Chapter4}.

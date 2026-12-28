@@ -1,0 +1,80 @@
+\chapter{Introdução}
+\label{chap:Chapter1}
+
+\section{Contextualização}
+\label{sec:chap1_context}
+
+A insónia pode manifestar-se por dificuldade em adormecer, dificuldade em manter o sono ou despertar precoce. Estas dificuldades ocorrem apesar de haver oportunidade e condições adequadas para dormir e afetam o funcionamento diurno \parencite{riemann2023}. À escala mundial, \textcite{benjafield2025} estimaram que 16,2\% dos adultos apresentavam insónia clinicamente relevante. Em Portugal, 42,9\% dos adultos que participaram no Inquérito Nacional de Saúde de 2019 referiram pelo menos uma de três queixas nas duas semanas anteriores: dificuldade em adormecer, sono insuficiente ou sono excessivo \parencite{oliveira2024}. O indicador português abrange queixas mais amplas e não permite uma comparação direta com a estimativa mundial de insónia.
+
+A terapia cognitivo-comportamental para a insónia (TCC-I) é o tratamento de primeira linha recomendado para a insónia crónica em adultos \parencite{riemann2023,edinger2021}. Entre sessões, os participantes registam o sono num diário e põem em prática estratégias comportamentais e cognitivas \parencite{walker2022}. Os programas digitais permitem acompanhar estas atividades e adaptar recomendações à informação fornecida por cada participante \parencite{espie2012,ritterband2017}. Num ensaio aleatorizado com 1~721 participantes, \textcite{vedaa2020} observaram que, ao fim de nove semanas, a gravidade da insónia diminuiu mais no grupo que recebeu TCC-I digital do que no grupo que recebeu informação sobre o sono pela Internet.
+
+A personalização pode incidir tanto no conteúdo da recomendação como no momento em que esta é apresentada. No modelo das intervenções adaptativas no momento certo (\textit{Just-in-Time Adaptive Interventions}, JITAI), a decisão de intervir depende da necessidade de apoio e da recetividade da pessoa naquele momento \parencite{nahumshani2018}. No caso do diário de sono, saber que o registo está em falta permite identificar uma tarefa pendente, mas não basta para concluir que é oportuno enviar um lembrete.
+
+Os dispositivos vestíveis podem complementar o diário com estimativas do sono. \textcite{chinoy2021} compararam sete dispositivos de consumo, quatro dos quais vestíveis, com a polissonografia. Os dispositivos identificaram melhor os períodos de sono do que os de vigília. Num estudo-piloto sobre uma intervenção comportamental digital para a insónia, \textcite{aji2022} observaram mais registos no diário no grupo que utilizou um dispositivo vestível. A diferença entre grupos na evolução da gravidade da insónia não foi, contudo, estatisticamente significativa. Estes resultados justificam que se avaliem separadamente a adesão às atividades e a evolução dos sintomas.
+
+\section{Enquadramento do projeto}
+\label{sec:chap1_enquadramento}
+
+O projeto insere-se no Mestrado em Engenharia Informática do Instituto Superior de Engenharia do Porto, na área de especialização em Engenharia de Software. A fase de preparação (PREPD) abrange a revisão da literatura, a definição dos requisitos, a conceção da solução e o plano de avaliação. A implementação e a avaliação do protótipo estão previstas para a fase de dissertação (DIMEI).
+
+O protótipo destina-se a adultos com queixas de insónia que satisfaçam os critérios de triagem. A equipa de apoio clínico integra um fisiologista do sono e um terapeuta ocupacional com formação em TCC-I. Prevê-se que estes profissionais definam o percurso de atividades, aprovem previamente os conteúdos e as regras de decisão e estabeleçam os critérios de elegibilidade, suspensão e encaminhamento. Não se prevê a aprovação de cada lembrete nem a monitorização clínica contínua.
+
+\section{Problema e motivação}
+\label{sec:chap1_problem}
+
+Considere-se a seguinte situação: às 9h00, o período de repouso terminou e a aplicação avalia se deve enviar um lembrete para preencher o diário. A pulseira recolheu dados durante a noite, mas a aplicação só os recebe às 9h30. Usá-los para avaliar a decisão das 9h00 daria ao sistema acesso retrospetivo a informação que não possuía quando decidiu.
+
+Distinguir o instante da observação do instante de acesso aos dados é, portanto, essencial. A documentação das soluções analisadas nem sempre permite reconstituir a informação disponível, as regras aplicadas ou o motivo para omitir um contacto (Secção~\ref{sec:chap3_evidenceSynthesis}). Esta limitação dificulta a comparação entre o apoio adaptado ao contexto e os lembretes de horário fixo. Também permanece em aberto se os dados do dispositivo acrescentam informação útil ao diário e ao histórico de utilização para decidir quando intervir.
+
+O problema de investigação consiste em conceber e avaliar um mecanismo que selecione conteúdos de TCC-I e decida quando enviar, adiar ou omitir uma notificação, com base apenas na informação disponível nesse momento. Para comparar alternativas, o sistema terá de permitir a reprodução de cada decisão, incluindo as que não originam mensagens.
+
+Propõe-se dar precedência ao diário e conservar separadamente as estimativas do dispositivo, registando as divergências entre as duas fontes. Um módulo de segurança independente das regras de personalização e do modelo preditivo impedirá notificações durante o período individual de repouso, tanto na condição fixa como na adaptativa. O protótipo não efetuará diagnósticos nem alterará a janela de sono dos participantes. Os cálculos de ajuste dessa janela serão testados apenas em simulação.
+
+\section{Objetivos}
+\label{sec:chap1_objectives}
+
+O \textbf{objetivo geral} é desenvolver e avaliar um protótipo móvel de apoio à TCC-I que combine dados do diário de sono e de um dispositivo vestível para adaptar o conteúdo e o momento das recomendações. Pretende-se, deste modo, favorecer a adesão às atividades e contribuir para a redução da gravidade da insónia em adultos.
+
+Para concretizar este objetivo, definem-se seis \textbf{objetivos específicos}:
+
+\begin{enumerate}
+    \item Identificar os dados relevantes para a decisão e medir a disponibilidade e o atraso dos registos do dispositivo vestível numa prova técnica.
+    \item Especificar, com a equipa clínica, as atividades, os conteúdos elegíveis, os momentos em que a aplicação pode intervir e as restrições de segurança.
+    \item Implementar um protótipo que integre o diário, os dados do dispositivo, a consulta de tendências e o envio de recomendações em duas modalidades: uma fixa e outra adaptada por regras explícitas.
+    \item Testar as restrições de segurança, a reprodução das decisões e o tratamento de registos em falta, tardios ou duplicados.
+    \item Avaliar a usabilidade do protótipo e, se estiverem reunidas as condições para um estudo-piloto, analisar a viabilidade da sua utilização e estimar as diferenças entre modalidades na evolução dos sintomas, na eficiência do sono e na adesão.
+    \item Comparar retrospetivamente um modelo de aprendizagem automática com regras explícitas na decisão de enviar lembretes do diário e, se possível, quantificar o contributo adicional dos dados do dispositivo.
+\end{enumerate}
+
+\section{Questões de investigação}
+\label{sec:chap1_researchQuestions}
+
+Na primeira questão, a unidade de análise é o participante. Na segunda, é cada oportunidade de contacto com esse participante.
+
+\textbf{QI1.} Em adultos com queixas de insónia, que diferenças se observam entre o apoio adaptado ao contexto por regras explícitas e o apoio genérico em horários fixos quanto à evolução da gravidade da insónia, à eficiência do sono e à adesão às atividades de TCC-I?
+
+\textbf{QI2.} Com que fiabilidade um modelo de inteligência artificial (IA) identifica os momentos em que a equipa clínica considera pertinente enviar um lembrete para preencher o diário de sono e como se compara o seu desempenho com o de um mecanismo baseado em regras explícitas?
+
+Na QI1, a gravidade dos sintomas será avaliada pelo Índice de Gravidade da Insónia (\textit{Insomnia Severity Index}, ISI). Na QI2, os dois mecanismos estarão sujeitos às mesmas restrições de segurança clínica e utilizarão apenas os dados do diário, do dispositivo vestível e do histórico de utilização disponíveis no momento da decisão.
+
+\section{Abordagem geral e contributos esperados}
+\label{sec:chap1_approach}
+
+A dissertação segue a abordagem de investigação em ciência do design (\textit{Design Science Research}), que articula a conceção de um artefacto com a sua avaliação segundo critérios previamente definidos \parencite{hevner2004,peffers2007}. Uma prova técnica com a pulseira Xiaomi Smart Band~10 permitirá verificar que indicadores ficam disponíveis a tempo de apoiar as decisões diurnas. A prova avalia o acesso aos dados, não a exatidão clínica das estimativas. Se nenhum registo do dispositivo estiver disponível a tempo, a QI2 terá de ser revista (Secção~\ref{sec:chap4_technicalProofOutcomes}).
+
+\textbf{Avaliação do protótipo (QI1).} A viabilidade do piloto será avaliada pela retenção dos participantes, pela disponibilidade de medidas iniciais e finais e pelo cumprimento das regras de contacto. As duas modalidades partilharão o percurso de atividades, a duração do programa, o limite de contactos e o período de repouso. A adaptação será executada por regras explícitas. As diferenças observadas dirão respeito ao conjunto das alterações no conteúdo, no momento e na frequência dos contactos, sem isolar o efeito de cada uma. Se não for possível realizar o piloto comparativo, a QI1 ficará sem resposta empírica.
+
+A principal medida clínica, de caráter exploratório, será a variação da pontuação do ISI entre o início e o fim do programa \parencite{bastien2001,morin2011}. A eficiência do sono será calculada a partir do diário, como a percentagem do tempo na cama que o participante estima ter passado a dormir \parencite{carney2012}. A adesão será descrita, por participante, pela proporção de diários preenchidos face aos esperados e pela proporção de atividades concluídas face às previstas. A qualidade subjetiva do sono será uma medida secundária.
+
+\textbf{Avaliação do mecanismo de decisão (QI2).} A comparação retrospetiva incidirá sobre os registos das duas modalidades, incluindo os casos sem envio de mensagem. O modelo de IA não determinará os contactos no piloto. Para cada oportunidade diurna elegível em que o diário esteja por preencher, a decisão será «contactar agora» ou «não contactar agora». Os dois profissionais da equipa clínica serão convidados a avaliar os mesmos casos sem conhecer as previsões nem os acontecimentos posteriores. A classificação obtida por consenso servirá de referência para comparar uma regressão logística regularizada com as regras explícitas. Interessa avaliar a concordância com o juízo dos profissionais, e não prever a abertura da mensagem ou inferir o seu benefício clínico.
+
+Os bloqueios de segurança serão testados à parte. A avaliação abrangerá a sensibilidade, o valor preditivo positivo, o número de falsos avisos por participante e a proporção de oportunidades com classificação de referência. Os dados de teste deverão provir de um período posterior e de participantes que não tenham contribuído para o desenvolvimento do modelo. Se a cobertura dos dados o permitir, serão comparados modelos com e sem indicadores da pulseira. Sem dados suficientes para um teste independente, a análise da QI2 ficará limitada à verificação técnica e à descrição dos casos disponíveis (Secção~\ref{sec:chap4_modelQI2}).
+
+\textbf{Contributos esperados.} O protótipo permitirá reconstituir cada decisão a partir da origem e da versão dos dados, do instante em que ficaram disponíveis e das regras aplicadas. Este registo permitirá comparar estratégias em condições equivalentes e distinguir a opção de adiar o contacto de um bloqueio de segurança ou de uma falha de entrega, quando observável.
+
+\section{Organização do documento}
+\label{sec:chap1_organization}
+
+O Capítulo~\ref{chap:Chapter2} apresenta os fundamentos do sono, da insónia e da TCC-I, bem como os conceitos necessários à medição do sono e à personalização do apoio. O Capítulo~\ref{chap:Chapter3} compara as soluções digitais, os métodos de integração de dados e as estratégias de decisão e avaliação que fundamentam a proposta. O Capítulo~\ref{chap:Chapter4} descreve a metodologia, os requisitos, a prova técnica, a arquitetura e o plano de avaliação. O Apêndice~\ref{ap:catalogoPrototipo} reúne os requisitos selecionados para o protótipo.
+
+Na fase de DIMEI, o documento será complementado com a descrição da implementação, a análise e discussão dos resultados e as conclusões da investigação.

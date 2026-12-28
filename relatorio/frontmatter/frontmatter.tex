@@ -1,0 +1,51 @@
+\frontmatter
+\pagestyle{plain}
+
+% Designações da capa específicas desta dissertação.
+\renewcommand{\advisorlabel}{Orientadora}
+\renewcommand{\coadvisorlabel}{Coorientadora}
+\maketitlepage
+
+\begin{integritystatement}
+\end{integritystatement}
+
+\begin{abstract}
+\setlength{\parskip}{0.6\baselineskip}
+Na terapia cognitivo-comportamental para a insónia (TCC-I), o participante realiza várias atividades entre sessões, como o preenchimento do diário de sono. Uma aplicação móvel pode apoiar estas atividades, mas um lembrete pode interromper o repouso ou chegar depois de a tarefa estar concluída. Resta saber se as estimativas de um dispositivo vestível, por vezes disponíveis apenas após a sincronização, acrescentam informação útil ao diário para decidir quando intervir.
+
+Esta dissertação propõe desenvolver e avaliar um protótipo móvel que selecione conteúdos aprovados pela equipa clínica e adapte o momento das recomendações. Seguindo a abordagem de \textit{Design Science Research}, o trabalho começará por uma prova técnica para medir a disponibilidade e o atraso dos dados. Um módulo de segurança independente bloqueará o envio de notificações durante o período de repouso. A aplicação registará os dados disponíveis e as razões para enviar, adiar ou omitir cada lembrete.
+
+Se estiverem reunidas as condições para um estudo-piloto com adultos com queixas de insónia, serão comparadas recomendações adaptadas por regras e recomendações genéricas em horários fixos. A análise exploratória incidirá na variação da gravidade da insónia, medida pelo \textit{Insomnia Severity Index} (ISI), na eficiência do sono e na adesão às atividades.
+
+Numa análise retrospetiva, serão comparadas as decisões de uma regressão logística regularizada e de regras explícitas sobre a pertinência de enviar um lembrete para preencher o diário. Os dois profissionais da equipa clínica serão convidados a avaliar os mesmos casos sem conhecer as previsões. Se os dados o permitirem, serão comparados modelos com e sem indicadores do dispositivo para estimar o contributo adicional desses indicadores.
+\par
+\end{abstract}
+
+\begin{abstractotherlanguage}
+\begin{otherlanguage*}{english}
+\setlength{\parskip}{0.6\baselineskip}
+In cognitive behavioural therapy for insomnia (CBT-I), participants carry out several activities between sessions, such as completing a sleep diary. A mobile application can support these activities, but a reminder may interrupt sleep or arrive after the participant has completed the task. It remains unclear whether wearable estimates, sometimes available only after synchronisation, add useful information to diary entries when deciding when to intervene.
+
+This dissertation proposes to develop and evaluate a mobile prototype that selects content approved by the clinical team and adapts the timing of recommendations. Following a design science research approach, the project will begin with a technical feasibility study to measure data availability and latency. An independent safety module will block notifications from being sent during the participant's rest period. The application will log the available data and the reasons for sending, postponing or withholding each reminder.
+
+If the conditions for a pilot study with adults reporting insomnia symptoms are met, the study will compare recommendations adapted using explicit rules with generic recommendations delivered at fixed times. The exploratory analysis will examine changes in insomnia severity, measured using the Insomnia Severity Index (ISI), sleep efficiency and adherence to the activities.
+
+A retrospective analysis will compare regularised logistic regression with explicit rules to determine when a diary reminder is appropriate. The two members of the clinical team will be invited to assess the same cases without seeing the predictions. If sufficient data are available, models with and without wearable features will be compared to estimate the added value of those features.
+
+\bigskip
+\noindent\textbf{Keywords:} Insomnia, CBT-I, mobile health, wearable devices, personalisation, adaptive notifications
+\end{otherlanguage*}
+\end{abstractotherlanguage}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% As siglas também aparecem em texto corrido e em citações institucionais.
+\glsaddall[types={\acronymtype}]
+\begingroup
+\small
+\setlength{\glsdescwidth}{0.76\linewidth}
+\printnoidxglossary[type=\acronymtype,title={Lista de siglas e acrónimos},style=long]
+\endgroup
+\glsresetall
