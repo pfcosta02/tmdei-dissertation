@@ -1,7 +1,7 @@
 \chapter{Estado da arte}
 \label{chap:Chapter3}
 
-Um diário de sono por preencher pode justificar um lembrete. A aplicação pode enviá-lo à hora escolhida pelo participante, aguardar um acontecimento que sugira disponibilidade ou dispensar o contacto se o registo entretanto for concluído. Estas alternativas colocam duas questões distintas: que efeito tem o apoio prestado ao longo do programa e com que fundamento se escolhe uma ação em cada oportunidade? A primeira incide na evolução do participante; a segunda, no critério usado para decidir.
+Um diário de sono por preencher pode justificar um lembrete. A aplicação pode enviá-lo à hora escolhida pelo participante, aguardar um acontecimento que sugira disponibilidade ou dispensar o contacto se o registo entretanto for concluído. Estas alternativas colocam duas questões distintas: que diferenças se observam entre modalidades de apoio ao longo do programa e com que fundamento se escolhe uma ação em cada oportunidade? A primeira incide na evolução do participante; a segunda, no critério usado para decidir.
 
 Este capítulo examina as respostas que a literatura oferece a essas questões. Começa por comparar programas de terapia cognitivo-comportamental para a insónia (TCC-I) e aplicações com funções complementares. Analisa depois o percurso dos dados desde o dispositivo vestível até à decisão, os métodos de personalização e os desenhos de avaliação. A síntese final relaciona as limitações da evidência com os requisitos do protótipo e com as duas questões de investigação (Secção~\ref{sec:chap1_researchQuestions}).
 
@@ -41,13 +41,13 @@ Validação & \textit{machine learning digital health repeated measurements iden
 
 Privilegiaram-se estudos em adultos que descrevessem a intervenção, os dados utilizados ou o método de avaliação. Para analisar o efeito de uma componente, deu-se particular atenção aos estudos que mantiveram o restante programa comparável. A revisão inclui também trabalhos sobre atividade física e avaliação momentânea quando estes descrevem métodos aplicáveis à seleção do momento de contacto. Os resultados obtidos nesses domínios são discutidos apenas quanto ao método.
 
-A comparação distingue três tipos de fonte. Os estudos primários e as revisões permitem analisar os resultados e os respetivos comparadores. As orientações clínicas da \textit{American Academy of Sleep Medicine} (AASM) e da \textit{European Sleep Research Society} (ESRS) enquadram as componentes da TCC-I discutidas no capítulo anterior \parencite{edinger2021,riemann2023}. A documentação dos produtos e das plataformas descreve funcionalidades, permissões e condições de execução. Quando uma fonte não especifica o algoritmo, a interface ou o tratamento de falhas, essa informação permanece desconhecida. Não se realizou uma auditoria do código das aplicações.
+A comparação distingue três tipos de fonte. Os estudos primários e as revisões permitem analisar os resultados e os respetivos comparadores. As orientações clínicas da \textit{American Academy of Sleep Medicine} (AASM) e da \textit{European Sleep Research Society} (ESRS) enquadram as componentes da TCC-I discutidas no capítulo anterior \parencite{edinger2021,riemann2023}. A documentação dos produtos e das plataformas descreve funcionalidades, permissões e condições de execução. Uma funcionalidade não documentada é tratada como desconhecida, e não como inexistente. Não se realizou uma auditoria do código das aplicações.
 
 \subsection{Limitações e consolidação prevista}
 
 A seleção por relevância pode favorecer soluções com maior visibilidade e documentação pública. O levantamento não constitui uma revisão sistemática, nem permite estimar a frequência de uma funcionalidade no mercado. Em particular, a versão de uma aplicação descrita num ensaio pode diferir da versão atualmente distribuída.
 
-Para consolidar a pesquisa, prevê-se consultar diretamente a PubMed, a IEEE Xplore e a ACM Digital Library e, consoante o acesso institucional, a Scopus ou a Web of Science. Serão combinados sinónimos com \texttt{OR} dentro de cada conceito e conceitos com \texttt{AND}, adaptando os campos e a sintaxe a cada base. Por exemplo, uma pesquisa sobre adesão poderá combinar \texttt{(insomnia OR CBT-I) AND (reminder OR notification) AND (adherence OR engagement)}. A consulta das referências e das citações posteriores permitirá localizar trabalhos relacionados.
+A atualização prevista incluirá pesquisas estruturadas na PubMed, na IEEE Xplore e na ACM Digital Library e, se houver acesso institucional, na Scopus ou na Web of Science. Serão combinados sinónimos com \texttt{OR} dentro de cada conceito e conceitos com \texttt{AND}, adaptando os campos e a sintaxe a cada base. Por exemplo, uma pesquisa sobre adesão poderá combinar \texttt{(insomnia OR CBT-I) AND (reminder OR notification) AND (adherence OR engagement)}. A consulta das referências e das citações posteriores permitirá localizar trabalhos relacionados.
 
 Serão considerados textos em português e inglês desde 2015 até à atualização, incluindo trabalhos anteriores que descrevam os sistemas de referência. A consulta da Associação Portuguesa do Sono (APS) e da Direção-Geral da Saúde (DGS) complementará o enquadramento nacional. Após a remoção de duplicados, a seleção por título e resumo precederá a leitura integral. Serão excluídos trabalhos sem relação com as questões ou sem informação suficiente para caracterizar o método. Para cada pesquisa serão registados a fonte, a data, a expressão, os filtros e os resultados; para cada trabalho, a decisão de inclusão ou o motivo de exclusão.
 
@@ -116,7 +116,7 @@ Calm & Permite selecionar exercícios e conteúdos de relaxamento. & A seleção
 \subsection{Efeito dos lembretes e da personalização do conteúdo}
 \label{sec:chap3_componentStudies}
 
-Para a QI1, a comparação mais informativa é a que mantém o programa e altera apenas uma parte do apoio. No estudo de \textcite{horsch2017}, 45 participantes experimentaram, por ordem aleatória, três condições: lembretes à hora que tinham escolhido, lembretes desencadeados por eventos e ausência de lembretes. No caso do diário, o evento correspondia à primeira utilização do telemóvel de manhã. A adesão ao diário e ao exercício de relaxamento foi superior com ambos os tipos de lembrete face à condição sem avisos. Os autores não detetaram uma diferença entre elas. O resultado sustenta a utilidade de testar lembretes, mas deixa em aberto se o contexto acrescenta valor a uma hora já adequada à rotina individual.
+Para isolar o efeito dos lembretes, interessa manter o restante programa constante. No estudo de \textcite{horsch2017}, 45 participantes experimentaram, por ordem aleatória, três condições: lembretes à hora que tinham escolhido, lembretes desencadeados por eventos e ausência de lembretes. No caso do diário, o evento correspondia à primeira utilização do telemóvel de manhã. A adesão ao diário e ao exercício de relaxamento foi superior com ambos os tipos de lembrete face à condição sem avisos. Os autores não detetaram diferenças entre os dois tipos de lembrete. O resultado sustenta a utilidade de testar lembretes, mas deixa em aberto se o contexto acrescenta valor a uma hora já adequada à rotina individual.
 
 A personalização do conteúdo também pode produzir resultados distintos consoante a medida escolhida. \textcite{yang2023} distribuíram 92 adultos jovens por três grupos: TCC-I por correio eletrónico, o mesmo programa com comentários personalizados por regras e lista de espera. A personalização aumentou a satisfação com o tratamento face ao programa sem comentários. Entre os dois grupos de intervenção, os autores não encontraram diferenças estatisticamente significativas na evolução da gravidade da insónia ou dos indicadores do diário.
 
@@ -141,7 +141,7 @@ A Tabela~\ref{tab:technologySolutions} organiza os estudos pela componente que v
 \textcite{yang2023} & Mesmo programa com ou sem comentários personalizados por regras. & Valor adicional da personalização do conteúdo para a satisfação e para os sintomas. \\ \midrule
 \textcite{hentati2025} & Combinações de interface, lembretes e estratégia de tratamento. & Efeito de cada fator e possíveis interações entre componentes. \\ \midrule
 \textcite{aji2022} & Mesmo programa comportamental com ou sem sincronização do dispositivo. & Contributo da integração para os registos e para a evolução dos sintomas. \\ \midrule
-\textcite{takeuchi2024} & Em cada dia, envio ou omissão de uma mensagem baseada no sono anterior. & Efeito de receber uma mensagem na duração do sono subsequente. \\
+\textcite{takeuchi2024} & Em cada dia, envio ou omissão de uma mensagem baseada no sono anterior. & Efeito do envio de uma mensagem na duração do sono subsequente. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -158,14 +158,14 @@ Para que um indicador possa fundamentar uma decisão, é necessário que represe
 
 A concordância com o método de referência varia com a população. Ao compararem o \textit{Fitbit Flex} em modo normal com a polissonografia, \textcite{kang2017} observaram uma sobrestimação média do tempo total de sono de 32,9 minutos no grupo com insónia e de 6,5 minutos no grupo sem dificuldades de sono. A proporção de casos que satisfaziam o critério de concordância aceitável definido pelos autores foi de 39,4\% e 82,4\%, respetivamente. Um erro médio obtido em pessoas sem insónia pode, assim, subestimar a dificuldade de medição na população de interesse.
 
-Também importa distinguir a classificação de sono da deteção de vigília. \textcite{chinoy2021} estudaram sete dispositivos de consumo, quatro dos quais vestíveis, em 34 adultos jovens saudáveis durante três noites em laboratório. Tomando o sono como classe positiva, a sensibilidade foi de pelo menos 93\%, mas a especificidade variou entre 18\% e 54\%. Na comparação de seis dispositivos de pulso com a polissonografia, \textcite{schyvens2025} observaram igualmente sensibilidades superiores a 90\% e especificidades entre 29,39\% e 52,15\%.
+A assimetria entre a deteção de sono e de vigília descrita na Secção~\ref{sec:chap2_monitoringSmartWatch} tem uma consequência para a decisão. Nos seis dispositivos estudados por \textcite{schyvens2025}, a sensibilidade para o sono ultrapassou 90\,\%, mas a especificidade variou entre 29,39\,\% e 52,15\,\%. Uma estimativa de sono baseada no dispositivo pode, assim, ocultar parte da vigília que o participante relata no diário.
 
 Um exemplo ilustra o problema de usar apenas a percentagem de acertos. Numa noite hipotética com 90 intervalos de sono e 10 de vigília, classificar todos os intervalos como sono produziria 90\% de acertos e deixaria por identificar os dez intervalos de vigília. Para uma aplicação destinada a pessoas que podem permanecer acordadas e imóveis, esta distinção limita o uso de um despertar estimado como sinal de necessidade de apoio. Os valores dos estudos anteriores não caracterizam a Xiaomi Smart Band~10, cuja prova técnica incide no acesso aos dados.
 
 \subsection{Formas de acesso e interoperabilidade}
 \label{sec:chap3_wearableInteroperability}
 
-O percurso preferencial a testar liga a pulseira à aplicação do fabricante, desta à plataforma de saúde do sistema operativo e, por fim, à aplicação do estudo. A Xiaomi documenta a sincronização do \textit{Mi Fitness} com terceiros e descreve a configuração da partilha com a aplicação Saúde da Apple em iOS \parencite{xiaomiBand10}. Essa documentação não identifica, para cada configuração do estudo, os campos de sono que chegam ao destino, a sua granularidade ou o atraso. Em particular, a possibilidade de partilha em iOS não demonstra que o mesmo registo esteja disponível através do \textit{Health Connect} em Android.
+Na via em estudo, os dados passam da pulseira para a aplicação do fabricante e desta para a plataforma de saúde consultada pela aplicação do estudo. A Xiaomi documenta a sincronização do \textit{Mi Fitness} com terceiros e descreve a configuração da partilha com a aplicação Saúde da Apple em iOS \parencite{xiaomiBand10}. Essa documentação não identifica, para cada configuração do estudo, os campos de sono que chegam ao destino, a sua granularidade ou o atraso. Em particular, a possibilidade de partilha em iOS não demonstra que o mesmo registo esteja disponível através do \textit{Health Connect} em Android.
 
 No \textit{HealthKit}, o intervalo de tempo na cama pode sobrepor-se às amostras de vigília e sono. Somar as durações dos dois níveis contaria parte do tempo duas vezes. Além disso, as amostras de vigília registadas pelo \textit{Apple Watch} podem não abranger as extremidades do intervalo na cama. A autorização também afeta a interpretação: por motivos de privacidade, a aplicação não consegue distinguir diretamente a recusa de leitura de certos tipos de dados da ausência de amostras de terceiros \parencite{appleSleepAnalysis,appleAuthorizing}.
 
@@ -216,7 +216,7 @@ A distinção entre indicadores também se observa na revisão de \textcite{zhu2
 \subsection{Implicações para a prova técnica}
 \label{sec:chap3_wearableSynthesis}
 
-Considere-se um exemplo hipotético com dez noites de utilização habitual e uma decisão às 9h00 de cada manhã. A aplicação acaba por importar nove sessões, mas só seis estão disponíveis às 9h00 do respetivo dia. A cobertura final é de 90\% (9/10); a disponibilidade para decidir é de 60\% (6/10). Usar apenas as sessões recebidas como denominador excluiria precisamente a manhã em que a integração falhou. Para escolher uma via de acesso interessa, portanto, a segunda proporção, calculada sobre todas as oportunidades previstas no cenário (Tabela~\ref{tab:technicalProofMeasures}).
+Num exemplo hipotético de dez manhãs, a aplicação acaba por importar nove sessões, mas só seis estão disponíveis às 9h00 do respetivo dia. A cobertura final é de 90\,\% (9/10) e a disponibilidade até às 9h00 é de 60\,\% (6/10). Se duas dessas seis sessões só tiverem sido lidas manualmente e as outras quatro por consulta periódica sem intervenção registada, o indicador principal da prova técnica será de 40\,\% (4/10). As três proporções usam as dez manhãs previstas, incluindo a que ficou sem dados (Tabela~\ref{tab:technicalProofMeasures}).
 
 A Tabela~\ref{tab:useOfWearable} distingue as verificações a realizar no protótipo das conclusões que exigiriam outros desenhos de investigação.
 
@@ -254,7 +254,7 @@ Num sistema adaptativo, a política de decisão associa a informação disponív
 
 No modelo das intervenções adaptativas no momento certo (JITAI), uma regra pode associar as mesmas variáveis a diferentes ações, incluindo a opção de não intervir \parencite{nahumshani2018}. Por exemplo, no estudo de \textcite{horsch2017}, a ocorrência de um evento de utilização do telemóvel fazia variar a hora do lembrete sem exigir que o sistema aprendesse uma política para cada pessoa.
 
-Na dissertação, uma possibilidade é comparar a hora atual com a hora a que o participante costuma preencher o diário. Se o registo continuar em falta depois da hora habitual, a regra pode propor o contacto na primeira oportunidade elegível. Enquanto não existir histórico suficiente, a preferência indicada pelo participante oferece uma referência inicial. A regra é comum aos participantes, mas a sua aplicação produz horários individuais.
+Na regra proposta, a hora habitual de preenchimento é estimada em relação ao fim do repouso protegido. Se o diário continuar em falta, a regra pode propor o lembrete no primeiro ponto elegível a partir dessa hora. Sem histórico suficiente, recorre à janela de preferência indicada pelo participante (Secção~\ref{sec:chap4_modelDevelopment}).
 
 As regras permitem antecipar o resultado de cada condição e testar exceções. A dificuldade surge quando várias condições sugerem ações diferentes. O diário em falta pode justificar um lembrete, mas o início do período de repouso deve impedi-lo. Separar as restrições de segurança das regras de personalização resolve este conflito antes de comparar as ações possíveis.
 
@@ -307,7 +307,7 @@ Aprendizagem por reforço & Ações, contexto e resultados posteriores atribuív
 \end{tabularx}
 \end{table}
 
-Para a QI2, a referência é o juízo dos profissionais quanto à pertinência de contactar naquele instante. A variável a prever tem duas categorias: «contactar agora» e «não contactar agora». Uma regressão logística regularizada permite associar um conjunto reduzido de variáveis, como a distância à hora habitual de preenchimento e o tempo desde o último contacto, à probabilidade estimada da primeira classificação. Um limiar escolhido no conjunto de desenvolvimento transforma a estimativa numa decisão que pode ser comparada com a regra explícita.
+Para a QI2, a referência é o juízo dos profissionais quanto à pertinência de contactar naquele instante. A variável a prever tem duas categorias: «contactar agora» e «não contactar agora». Uma regressão logística regularizada permite associar um conjunto reduzido de variáveis, como a distância à hora habitual de preenchimento e o tempo desde o último pedido de notificação emitido, à probabilidade estimada da primeira classificação. Um limiar escolhido no conjunto de desenvolvimento transforma a estimativa numa decisão que pode ser comparada com a regra explícita.
 
 A regularização limita a magnitude dos coeficientes e pode reduzir o ajustamento excessivo aos exemplos de treino. Em estudos de simulação, \textcite{vancalster2020} mostraram, contudo, que a penalização não compensa necessariamente uma amostra pequena ou a escassez de exemplos de uma das classes. Essa limitação é particularmente relevante quando muitas observações provêm das mesmas pessoas.
 
@@ -370,10 +370,10 @@ A Tabela~\ref{tab:adaptiveEvaluationLevels} relaciona cada indicador com a unida
 Integração & Noites com dados utilizáveis a tempo, face às noites observadas. & O acesso atempado não valida a medição do sono. \\ \midrule
 Segurança & Bloqueios cumpridos e violações nos cenários sujeitos a restrição. & Um bloqueio correto não é um acerto do modelo. \\ \midrule
 Execução & Pedidos expirados, cancelados ou duplicados; atrasos quando observáveis. & Um pedido aceite não confirma a apresentação. \\ \midrule
-Adesão (QI1) & Por participante, proporção de diários preenchidos e de atividades concluídas face ao previsto. & A abertura da mensagem não equivale à conclusão da tarefa. \\ \midrule
-Evolução clínica (QI1) & Variação individual do ISI e da eficiência média do diário; qualidade subjetiva secundária. & O piloto não permite atribuir uma alteração isoladamente ao horário. \\ \midrule
+Adesão (QI1) & Por participante, proporção de diários preenchidos e das restantes atividades concluídas face ao previsto. & A abertura da mensagem não equivale à conclusão da tarefa. \\ \midrule
+Evolução clínica (QI1) & Variação individual do ISI e da eficiência média do sono segundo o diário; qualidade subjetiva secundária. & O piloto não permite atribuir uma alteração isoladamente ao horário. \\ \midrule
 Referência (QI2) & Concordância inicial dos profissionais e proporção de oportunidades elegíveis com classificação final. & O consenso pode não abranger os casos de maior incerteza. \\ \midrule
-Classificação (QI2) & Sensibilidade, valor preditivo positivo e falsos avisos por participante. & A concordância mede a reprodução de um juízo, não o benefício do contacto. \\
+Classificação (QI2) & Sensibilidade, valor preditivo positivo e falsos avisos por participante. & A referência é o juízo dos profissionais. O benefício do contacto não é observado. \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -434,7 +434,7 @@ Seleção dos casos e independência do teste (Secção~\ref{sec:chap3_adaptiveE
 \subsection{Delimitação do contributo e ligação às questões de investigação}
 \label{sec:chap3_dissertationContribution}
 
-Na \textbf{QI1}, a unidade de análise é o participante. A comparação entre apoio adaptado por regras e apoio genérico em horários fixos permitirá, se o piloto for viável, estimar diferenças na variação do ISI, na eficiência do sono e na adesão. O registo do número de contactos ajudará a interpretar a exposição ao apoio em cada modalidade. Os resultados referir-se-ão ao conjunto da intervenção e terão caráter exploratório.
+Na \textbf{QI1}, comparam-se as duas modalidades de apoio ao nível do participante. As variações do ISI e da eficiência do sono e as duas medidas de adesão serão interpretadas à luz do número de contactos, distinguindo pedidos emitidos de apresentações confirmadas. A comparação será exploratória e incidirá no conjunto da adaptação.
 
 Na \textbf{QI2}, a unidade de análise é a oportunidade diurna elegível em que o diário está por preencher. O contributo consiste em reconstituir essa oportunidade e comparar a regra com a regressão logística regularizada, mantendo as restrições de segurança e a referência de avaliação. Uma cobertura insuficiente da pulseira limitará as decisões que podem recorrer a essa fonte. Se o modelo não superar a regra nos casos avaliados, a comparação ajudará a ponderar o custo de manter um modelo para esta tarefa.
 

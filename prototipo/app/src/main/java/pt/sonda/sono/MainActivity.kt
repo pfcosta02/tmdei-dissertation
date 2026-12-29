@@ -28,6 +28,7 @@ import androidx.health.connect.client.PermissionController
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import org.json.JSONObject
 
 val ink = Color(0xFF152C49)
 val green = Color(0xFF006961)
@@ -36,7 +37,7 @@ val pale = Color(0xFFF3F6F9)
 val mint = Color(0xFF99E4D6)
 val scheme = lightColorScheme(primary = green, background = pale, surface = Color.White,
     onSurface = ink, onBackground = ink, secondary = slate)
-const val policy = "A Sonda do Sono lê apenas sessões e fases de sono no Health Connect, de todas as origens autorizadas. Guarda no telemóvel os horários, identificadores, origem, dados do dispositivo disponíveis, revisões, consultas e notas do ensaio. A leitura automática é opcional.\n\nNão escreve no Health Connect e não envia dados para um servidor. O ficheiro JSON contém dados pessoais em texto simples. Escolhe uma pasta privada, sem sincronização externa.\n\nEm Ensaio podes parar as consultas e apagar os dados locais. Os ficheiros exportados ficam no destino escolhido e devem ser eliminados separadamente. Gere as permissões no Health Connect."
+const val policy = "A Sonda do Sono lê apenas sessões e fases de sono no Health Connect, de todas as origens autorizadas. Guarda no telemóvel os horários, identificadores, origem, dados do dispositivo disponíveis, revisões, consultas, diário, cenários e notas do ensaio. A leitura automática é opcional.\n\nNão escreve no Health Connect e não envia dados para um servidor. O ficheiro JSON contém dados pessoais em texto simples. Escolhe uma pasta privada, sem sincronização externa.\n\nEm Ensaio podes parar as consultas e apagar os dados locais. Os ficheiros exportados ficam no destino escolhido e devem ser eliminados separadamente. Gere as permissões no Health Connect."
 
 class PrivacyActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -75,12 +76,14 @@ fun ProbeApp(resumeCount: Int) {
     var data by remember { mutableStateOf(Snapshot()) }
     var active by remember { mutableStateOf(false) }
     var tab by rememberSaveable { mutableIntStateOf(0) }
+    var night by rememberSaveable { mutableIntStateOf(Night.current()) }
     var busy by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
     var confirm by remember { mutableStateOf(false) }
     var note by rememberSaveable { mutableStateOf("") }
     suspend fun refresh() {
-        state = access(ctx)
+        state = try { access(ctx) } catch (e: CancellationException) { throw e }
+        catch (_: Exception) { Access(status = HC.SDK_UNAVAILABLE) }
         active = Probe.enabled(ctx)
         data = Probe.store(ctx) { it.snapshot() }
     }
@@ -123,7 +126,11 @@ fun ProbeApp(resumeCount: Int) {
         catch (e: Exception) { message = "Procura Health Connect nas definições do Android." }
     }
     fun read() = perform { Probe.scan(ctx,false) }
-    fun event(text: String) = perform { Probe.store(ctx) { it.addEvent(text) }; note = ""; message = "Registo guardado." }
+    fun event(text: String, kind: String = "note") = perform {
+        Probe.store(ctx) { it.addEvent(text, kind) }
+        note = ""
+        message = "Registo guardado."
+    }
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text("Apagar o ensaio local?") },
@@ -140,12 +147,12 @@ fun ProbeApp(resumeCount: Int) {
                 verticalAlignment = Alignment.CenterVertically) {
                 Text("Sonda do Sono",fontSize = 23.sp,fontWeight = FontWeight.Bold,color = ink,modifier = Modifier.weight(1f))
                 if (busy) CircularProgressIndicator(Modifier.size(22.dp), strokeWidth = 2.dp)
-                else Text("TCC-I   /   01",fontSize = 12.sp,color = green,fontWeight = FontWeight.Bold)
+                else Text("v" + BuildConfig.VERSION_NAME,fontSize = 12.sp,color = green,fontWeight = FontWeight.Bold)
             }
             TabRow(selectedTabIndex = tab, containerColor = pale) {
-                listOf("Sono","Leituras","Ensaio").forEachIndexed { index,title ->
+                listOf("Sono","Leituras","Ensaio","Plano").forEachIndexed { index,title ->
                     Tab(tab == index,onClick = { tab = index; message = "" },
-                        text = { Text(title,fontWeight = FontWeight.SemiBold) },
+                        text = { Text(title,fontSize = 13.sp,fontWeight = FontWeight.SemiBold) },
                         selectedContentColor = green, unselectedContentColor = slate)
                 }
             }
@@ -168,6 +175,7 @@ fun ProbeApp(resumeCount: Int) {
                                     if (state.status == HC.SDK_AVAILABLE) {
                                         if (state.canRead) {
                                             Text("Últimas 72 horas, incluindo sestas. Consulta todas as origens autorizadas.")
+                                            Text("Uma leitura manual pode influenciar o ensaio. Consulta o Plano antes de a fazer.",color = mint,fontSize = 13.sp)
                                             HeroButton("Ler agora",!busy) { read() }
                                         } else {
                                             Text("Permite a leitura do sono para verificar o que o Mi Fitness sincronizou. Os dados ficam neste telemóvel.")
@@ -199,6 +207,18 @@ fun ProbeApp(resumeCount: Int) {
                             if (data.attempts.isEmpty()) item { Hint("Ainda não há leituras. Começa no separador Sono.") }
                             itemsIndexed(data.attempts) { _, r -> AttemptCard(r) }
                         }
+                        3 -> {
+                            val selected = Night(night)
+                            trialItems(selected, data.trial, busy, active && state.background && state.canRead,
+                                navigate = { night = it; message = "" },
+                                refresh = { perform {} },
+                                save = { kind, label, fields ->
+                                    perform {
+                                        Probe.store(ctx) { it.addEvent(label,kind,selected,fields) }
+                                        message = "Registo guardado · " + selected.label()
+                                    }
+                                })
+                        }
                         else -> {
                             item {
                                 Panel {
@@ -224,7 +244,7 @@ fun ProbeApp(resumeCount: Int) {
                                     Hint("Anota a data da noite, horas de deitar, adormecer, acordar e levantar, ou uma falha provocada.")
                                     OutlinedTextField(note,{ if(it.length <= 500) note = it },label = { Text("Nota da noite ou do ensaio") },minLines = 2,modifier = Modifier.fillMaxWidth())
                                     Button(enabled = !busy && note.isNotBlank(),onClick = { event(note.trim()) }) { Text("Guardar nota") }
-                                    OutlinedButton(enabled = !busy && note.isBlank(),onClick = { event("Abertura manual do Mi Fitness") }) { Text("Registar abertura do Mi Fitness") }
+                                    OutlinedButton(enabled = !busy && note.isBlank(),onClick = { event("Abertura manual do Mi Fitness", "mi_open") }) { Text("Registar abertura do Mi Fitness") }
                                 }
                             }
                             item {

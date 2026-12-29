@@ -18,7 +18,7 @@ A primeira coluna indica a prioridade original: essencial (P1) ou importante (P2
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.28cm}>{\raggedright\arraybackslash}p{2.20cm}>{\raggedright\arraybackslash}p{4.90cm}>{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{ID} & \textbf{Âmbito} & \textbf{Função} & \textbf{Verificação prevista} \\ \midrule
-\textbf{RF01}\newline P1 & Núcleo\newline\textit{MVP} & Criar um perfil com um código de estudo e os campos indispensáveis. & A recusa impede a ativação. Após o consentimento, o código permite ligar as avaliações sem exportar o nome. \\ \midrule
+\textbf{RF01}\newline P1 & Núcleo\newline\textit{MVP} & Criar um perfil com um código de estudo e os campos indispensáveis. & A recusa do consentimento impede a ativação. Após o consentimento, o código permite ligar as avaliações sem exportar o nome. \\ \midrule
 \textbf{RF02}\newline P1 & Núcleo\newline\textit{MVP} & Aplicar o ISI antes do programa. & O caso completo produz o total esperado. Não se atribui pontuação a um formulário incompleto. \\ \midrule
 \textbf{RF03}\newline P1 & Simplificado\newline\textit{MVP} & Caracterizar as dificuldades de sono e a repercussão diurna. & O resumo reproduz as respostas e distingue omissões de respostas negativas. \\ \midrule
 \textbf{RF04}\newline P1 & Simplificado\newline\textit{MVP} & Recolher horários de trabalho, medicação e sonolência. & Cada resposta corresponde à pergunta e à versão do guião de triagem aprovado. \\ \midrule
@@ -44,7 +44,7 @@ A primeira coluna indica a prioridade original: essencial (P1) ou importante (P2
 \textbf{RF07}\newline P1 & Núcleo\newline\textit{MVP} & Registar a entrada na cama, a tentativa de adormecer, a latência, os despertares, a vigília, o despertar final e a saída da cama. & Uma noite que atravessa a meia-noite mantém a sequência temporal. Uma correção não conta como um segundo diário. \\ \midrule
 \textbf{RF08}\newline P1 & Núcleo\newline\textit{MVP} & Recolher a qualidade subjetiva, o descanso ao acordar e o impacto diurno. & O resumo preserva os três campos e a indicação de respostas em falta, sem os deduzir da pulseira. \\ \midrule
 \textbf{RF09}\newline P1 & Simplificado\newline\textit{Extensão} & Permitir o registo opcional de sestas, cafeína e álcool. & É possível terminar o diário sem preencher estes campos. Não responder distingue-se de indicar ausência de consumo. \\ \midrule
-\textbf{RF10}\newline P1 & Núcleo\newline\textit{MVP} & Calcular o TIB, o TST e a eficiência do sono a partir do diário. & Os valores coincidem com o cálculo da Tabela~\ref{tab:requirementVerification}. Um TIB nulo ou um TST superior ao TIB impede o cálculo da eficiência. \\ \midrule
+\textbf{RF10}\newline P1 & Núcleo\newline\textit{MVP} & Calcular o TIB, o TST e a eficiência do sono a partir do diário. & Os valores coincidem com o cálculo da Tabela~\ref{tab:requirementVerification}. Sem dados completos, com TIB não positivo ou TST fora de \([0,\mathrm{TIB}]\), não se calcula a eficiência. \\ \midrule
 \textbf{RF11}\newline P1 & Simplificado\newline\textit{MVP} & Mostrar tendências semanais do sono para apoiar a auto-observação. & A vista indica as noites válidas e as lacunas, sem atribuir notas diárias ou penalizar interrupções. \\ \midrule
 \textbf{RF12}\newline P2 & Núcleo\newline\textit{MVP} & Importar os dados de sono disponíveis pela via selecionada na prova técnica. & Uma sessão de teste mantém os horários e a duração da fonte. Uma consulta vazia distingue-se de um erro e de uma recusa de acesso. \\ \midrule
 \textbf{RF13}\newline P1 & Núcleo\newline\textit{MVP} & Distinguir as fontes e conservar os instantes da observação e da primeira leitura de cada versão. & Uma divergência preserva os dois valores. Uma correção da pulseira não substitui o diário nem altera os dados disponíveis numa decisão passada. \\
@@ -157,20 +157,20 @@ A Tabela~\ref{tab:researchRequirements} define os RF41 a RF47. A verificação a
 \textbf{RF41} & MVP & Fixar a modalidade do participante. & Ao reabrir a aplicação, mantêm-se a modalidade, o percurso, a duração e os limites previstos no protocolo. \\ \midrule
 \textbf{RF42} & Análise & Comparar as duas políticas sem contactar o participante. & As previsões referem-se aos mesmos casos, usam apenas as entradas admissíveis à data e não criam notificações. \\ \midrule
 \textbf{RF43} & MVP e simulação & Aplicar restrições num módulo independente. & Uma proposta proibida é rejeitada com indicação do motivo. O simulador não pode modificar o horário real. \\ \midrule
-\textbf{RF44} & MVP & Controlar a validade dos pedidos de notificação. & Após alteração do horário ou do fuso, nenhum pedido inválido é apresentado nem recuperado no fim do repouso. \\ \midrule
-\textbf{RF45} & MVP & Permitir reproduzir decisões, incluindo as que não originaram mensagens. & A cada ponto previsto corresponde um registo ou uma falha identificada. Reproduzir um caso válido recupera as entradas, a decisão e o motivo originais. \\ \midrule
+\textbf{RF44} & MVP & Revalidar cada pedido antes da emissão. & Sem confirmação da tarefa, do prazo e das restrições, não há emissão. Um pedido invalidado não é retomado. \\ \midrule
+\textbf{RF45} & MVP & Registar a hora prevista e a execução, mesmo sem envio. & Distinguir a falta de registo de um atraso excessivo. Recuperar a hora efetiva, as entradas, a decisão e o motivo. \\ \midrule
 \textbf{RF46} & MVP & Exportar os dados de investigação sob um código de estudo. & O ficheiro preserva a ligação entre noites, atividades e decisões, sem identificadores diretos nem chave de correspondência. \\ \midrule
-\textbf{RF47} & Análise & Separar a classificação dos casos das previsões e dos dados de teste. & Mantêm-se os rótulos iniciais e os desacordos. Na avaliação independente, o teste é posterior e não partilha participantes com o desenvolvimento. \\
+\textbf{RF47} & Análise & Separar a classificação dos casos das previsões e dos dados de teste. & Ocultar aos avaliadores a modalidade, a decisão, as previsões e os dados posteriores. Guardar os juízos e o eventual consenso. Reservar para teste outros participantes num período posterior. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \paragraph{Exemplo de verificação da QI2.}
-Considere-se uma sequência de cinco oportunidades: duas elegíveis com classificação de consenso, uma bloqueada por segurança, uma com o diário já preenchido e uma elegível sem consenso. Uma das duas primeiras não originou qualquer mensagem no piloto.
+Das cinco oportunidades de um exemplo hipotético, uma é bloqueada por segurança e outra corresponde a um diário já preenchido. Das três elegíveis, duas obtêm consenso entre os avaliadores. Uma destas não originou qualquer mensagem.
 
-O ficheiro de auditoria deve permitir localizar as cinco oportunidades. Apenas três são elegíveis para classificação e duas têm referência, pelo que a cobertura da classificação é \(2/3\). A comparação das políticas usa as mesmas duas oportunidades, incluindo aquela em que não houve envio. O bloqueio e a falta de consenso não contam como previsões negativas corretas.
+A auditoria deve recuperar os cinco registos. A cobertura da classificação é de \(2/3\). Ambas as políticas são avaliadas nos dois casos com consenso, incluindo o caso sem envio. Nem o bloqueio nem a falta de consenso contam como previsões negativas corretas.
 
-Trata-se de um exemplo de verificação do processo de seleção. A avaliação do desempenho requer os dados e a separação por participante e por período descritos na Secção~\ref{sec:chap4_modelQI2}.
+O exemplo ilustra a seleção dos casos. A avaliação exige a separação por participante e por período descrita na Secção~\ref{sec:chap4_modelQI2}.
 
 \clearpage
 \section{Requisitos não funcionais}
@@ -190,7 +190,7 @@ As verificações incidem na versão candidata ao piloto. Os controlos de integr
 \textbf{ID} & \textbf{Atributo} & \textbf{Critério de verificação ou motivo do adiamento}  \\ \midrule
 \textbf{RNF01} & Compatibilidade\newline\textit{Simplificado} & Em cada configuração suportada, registar versões e permissões e ensaiar a triagem, o diário, a leitura de uma sessão e o bloqueio de um aviso. \\ \midrule
 \textbf{RNF02} & Segurança e privacidade\newline\textit{Núcleo} & Verificar a avaliação de impacto, a separação da chave, a cifragem e os acessos. Um perfil não autorizado não pode ler nem exportar registos. \\ \midrule
-\textbf{RNF03} & Integridade\newline\textit{Núcleo} & Repetir uma importação não duplica sessões. Uma edição conserva a versão usada na decisão. Uma leitura vazia não equivale a uma eliminação confirmada. \\ \midrule
+\textbf{RNF03} & Integridade\newline\textit{Núcleo} & Repetir uma importação não duplica sessões. Uma correção posterior não altera a decisão reproduzida. Um indicador ainda por validar não é usado. Uma leitura vazia não equivale a uma eliminação confirmada. \\ \midrule
 \textbf{RNF04} & Desempenho\newline\textit{Simplificado} & Medir o tempo desde a ação até à confirmação da gravação do diário ou à apresentação das tendências. Aplicar a meta abaixo a cada tarefa e configuração. \\ \midrule
 \textbf{RNF05} & Usabilidade\newline\textit{Simplificado} & Registar se cada tarefa foi concluída sem ajuda, o número de erros e o tempo gasto. Aplicar o questionário de usabilidade e repetir o teste se houver obstáculos à conclusão. \\ \midrule
 \textbf{RNF06} & Eficiência energética\newline\textit{Simplificado} & Confirmar no registo de ensaio a ausência de recolha contínua pelos sensores e de consultas fora da cadência prevista. Documentar os atrasos. \\ \midrule
@@ -227,7 +227,7 @@ No RNF07, o contraste mínimo proposto é de \(4{,}5:1\) para texto normal e \(3
 \textbf{RNF15} & Auditabilidade\newline\textit{Núcleo} & Partindo do identificador de uma oportunidade, recuperar a versão da política, as entradas, as opções e a ação. O registo técnico não contém nomes nem texto livre do diário. \\ \midrule
 \textbf{RNF16} & Continuidade do serviço\newline\textit{Simplificado} & Interromper uma transferência e repetir a operação. Restaurar uma cópia protegida num ambiente de ensaio e conferir identificadores, versões e contagens, respeitando as eliminações aplicáveis. \\ \midrule
 \textbf{RNF17} & Qualidade científica\newline\textit{Núcleo} & Conferir fonte, versão, data de revisão e aprovação de cada conteúdo ativo. Uma versão substituída continua identificável no histórico de decisões. \\ \midrule
-\textbf{RNF18} & Validação e avaliação\newline\textit{Núcleo} & O relatório identifica a versão, os testes executados, os resultados e as pendências. Se o piloto não se realizar, registar a causa e a ausência de resultados com participantes. \\
+\textbf{RNF18} & Validação e avaliação\newline\textit{Núcleo} & O relatório identifica a versão, os testes executados, os resultados e as pendências. Sem piloto comparativo, indicar o motivo e separar os testes de usabilidade dos resultados técnicos. \\
 \bottomrule
 \end{tabularx}
 \end{table}

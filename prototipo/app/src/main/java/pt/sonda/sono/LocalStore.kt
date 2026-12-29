@@ -12,7 +12,8 @@ import java.time.ZoneId
 
 data class Snapshot(val attempts: List<JSONObject> = emptyList(),
                     val sessions: List<JSONObject> = emptyList(),
-                    val events: List<JSONObject> = emptyList())
+                    val events: List<JSONObject> = emptyList(),
+                    val trial: TrialLog = TrialLog())
 
 // Each successful observation links to the versions seen then, including unchanged ones.
 // Failed or empty reads do not delete earlier observations.
@@ -67,9 +68,13 @@ class LocalStore(ctx: Context) : SQLiteOpenHelper(ctx, "observations.db", null, 
         db.execSQL("INSERT INTO attempts(body) VALUES(?)", arrayOf(attempt.toString()))
     }
 
-    fun addEvent(description: String) {
+    fun addEvent(description: String, kind: String = "note", night: Night? = null,
+                 fields: JSONObject? = null) {
         val item = JSONObject().put("at",Instant.now().toString()).put("description",description)
             .put("zone",ZoneId.systemDefault().id)
+        item.put("kind",kind)
+        if (night != null) item.put("night",night.date.toString()).put("scenario",night.scenario.name)
+        if (fields != null) item.put("fields",fields)
         writableDatabase.execSQL("INSERT INTO events(body) VALUES(?)",arrayOf(item.toString()))
     }
     fun clear() = transaction { db ->
@@ -92,21 +97,30 @@ class LocalStore(ctx: Context) : SQLiteOpenHelper(ctx, "observations.db", null, 
         FROM versions v"""
 
     fun snapshot(): Snapshot {
-        val attempts = rows("SELECT body FROM attempts ORDER BY seq DESC LIMIT 100")
+        val history = rows("SELECT body FROM attempts ORDER BY seq")
+        val attempts = history.takeLast(100).asReversed()
         val refs = attempts.firstOrNull()?.getJSONArray("versionRefs")
         val sessions = if (refs == null || refs.length()==0) emptyList() else {
             val ids = (0 until refs.length()).joinToString(",") { refs.getLong(it).toString() }
             rows("$versions WHERE v.seq IN ($ids)").sortedByDescending { Instant.parse(it.getString("end")) }
         }
-        return Snapshot(attempts, sessions, rows("SELECT body FROM events ORDER BY seq DESC LIMIT 50"))
+        val events = rows("SELECT body FROM events ORDER BY seq")
+        return Snapshot(attempts, sessions, events.takeLast(50).asReversed(),
+            TrialLog(history, rows("$versions ORDER BY v.seq"), events))
     }
     fun export(out: OutputStream) {
-        val payload = JSONObject().put("schema",1).put("appVersion","0.1.0")
+        val now = Instant.now()
+        val log = TrialLog(rows("SELECT body FROM attempts ORDER BY seq"),
+            rows("$versions ORDER BY v.seq"),rows("SELECT body FROM events ORDER BY seq"))
+        val payload = JSONObject().put("schema",1).put("appVersion",BuildConfig.VERSION_NAME)
+            .put("plan", JSONObject().put("firstNight",firstNight.toString()).put("zone",trialZone.id)
+                .put("cutoffs",JSONArray(listOf(9,13,18))).put("source",miSource)
+                .put("scenarios",JSONArray((1..14).map { Night(it).scenario.name })))
             .put("androidApi",Build.VERSION.SDK_INT).put("phone",Build.MODEL)
-            .put("exportedAt",Instant.now().toString())
-            .put("attempts",JSONArray(rows("SELECT body FROM attempts ORDER BY seq")))
-            .put("versions",JSONArray(rows("$versions ORDER BY v.seq")))
-            .put("events",JSONArray(rows("SELECT body FROM events ORDER BY seq")))
+            .put("exportedAt",now.toString()).put("nightlyReport",log.report(now))
+            .put("attempts",JSONArray(log.attempts))
+            .put("versions",JSONArray(log.versions))
+            .put("events",JSONArray(log.events))
         out.bufferedWriter().use { it.write(payload.toString(2)) }
     }
 }

@@ -1,0 +1,181 @@
+\chapter{Protocolo da prova técnica com a Sonda do Sono}
+\label{ap:protocoloSonda}
+
+\section{Preparação e âmbito}
+\label{ap:sondaPreparacao}
+
+A prova técnica (Secção~\ref{sec:chap4_technicalProof}) abrange 14~noites com a Sonda do Sono~0.2.0 e o equipamento do investigador. Não envolve recrutamento, intervenção terapêutica ou notificações. A noite exploratória de 28 para 29 de dezembro de 2026, observada com a versão~0.1.0, fica fora da série.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Configuração a registar antes da primeira noite}
+\label{tab:sondaConfig}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Campo} & \textbf{Informação a registar} \\ \midrule
+Série & Código da configuração, versão do protocolo, data de instalação da atualização, fuso do telefone e hora de Lisboa. \\ \midrule
+Equipamento & Modelo da pulseira, versão do \textit{firmware}, modo de monitorização do sono, modelo do telemóvel e versão do Android. \\ \midrule
+Integração & Versões do \textit{Mi Fitness} e do \textit{Health Connect}, permissão de escrita de sono do fabricante e outras aplicações que possam escrever sessões. \\ \midrule
+Sonda & Versão instalada, tipo de compilação, leitura de sono autorizada, suporte e autorização para segundo plano e hora de ativação das consultas. \\ \midrule
+Condições & Bluetooth, acesso à Internet, restrições de bateria e alterações da configuração durante a série. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Continuidade do histórico.}
+Exportar os dados da versão~0.1.0 para uma pasta privada. Atualizar a instalação de ensaio (\texttt{pt.sonda.sono}) sem a desinstalar. Verificar o histórico em \emph{Leituras} e o agendamento em \emph{Ensaio}. A interface não permite restaurar os dados a partir da exportação.
+
+\paragraph{Condição de início.}
+Confirmar uma leitura periódica e verificar se duas consultas à mesma sessão inalterada remetem para a mesma versão. Testar o fim da paginação com indicador nulo e vazio \parencite{googleHCReadRaw}: a versão~0.2.0 só testa explicitamente o valor nulo. Se a consulta não terminar ou o modo periódico estiver indisponível, registar o impedimento e adiar a série.
+
+\clearpage
+\section{Calendário e execução}
+\label{ap:sondaCalendario}
+
+O separador \emph{Plano} identifica cada noite pela data em que começa. Os pontos de corte pertencem ao dia seguinte, no fuso \texttt{Europe/Lisbon}. O botão \emph{Hoje} passa à noite seguinte às 19h00. Esta mudança serve apenas para navegar no calendário. Confirmar as duas datas antes de guardar cada registo.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\caption[Calendário das 14 noites com a Sonda do Sono 0.2.0]{Calendário da versão 0.2.0, de 29 de dezembro de 2026 a 12 de janeiro de 2027}
+\label{tab:sondaCalendario}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Noites} & \textbf{Cenário} & \textbf{Procedimento específico} \\ \midrule
+01--05 \par 29/12 a 03/01 & Utilização habitual \par \texttt{NORMAL} & Manter a Internet e o Bluetooth ligados. Até às 09h00, não abrir o \textit{Mi Fitness} nem usar \emph{Ler agora}. Às 09h05 ou depois de acordar, se for mais tarde, atualizar o histórico local. Se faltar a sessão, consultar manualmente e repetir 30~minutos depois se necessário. Só abrir o \textit{Mi Fitness} após estes passos, a partir das 11h00. \\ \midrule
+06--07 \par 03/01 a 05/01 & Abertura ao acordar \par \texttt{OPEN} & Manter ambas as ligações. Registar e abrir o \textit{Mi Fitness} ao acordar. Aguardar até às 11h00 ou até uma hora após o despertar, se for mais tarde, antes de consultar manualmente a Sonda. \\ \midrule
+08 \par 05/01 a 06/01 & Sem Internet \par \texttt{OFFLINE} & Desligar a rede sem fios e os dados móveis antes de deitar. Manter o Bluetooth. Consultar manualmente antes de repor a Internet e 15 e 30~minutos depois da reposição. Só então abrir o \textit{Mi Fitness}. \\ \midrule
+09 \par 06/01 a 07/01 & Sem Bluetooth \par \texttt{BLUETOOTH} & Desligar apenas o Bluetooth antes de deitar. Consultar manualmente antes de o repor e 5, 15, 30 e 60~minutos depois da reposição. Só então abrir o \textit{Mi Fitness}. \\ \midrule
+10--14 \par 07/01 a 12/01 & Utilização habitual \par \texttt{NORMAL} & Repetir o procedimento das noites 01--05, depois de confirmar a reposição das condições habituais. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Diário e intervenções.}
+Antes de ver as estimativas da pulseira, registar as horas de deitar, de adormecimento estimado, de despertar final e de levantar (\texttt{HH:MM}). Guardar o diário; cada correção cria um novo evento. Se faltar uma hora, guardar uma nota datada em \emph{Ensaio}. Registar cada abertura do \textit{Mi Fitness} e cada interrupção ou reposição de ligação quando ocorrer. Os botões apenas registam a declaração do investigador.
+
+\paragraph{Fecho diário.}
+Não alterar o sono nem interromper ligações indispensáveis. Registar desvios e horas reais. Após o teste, comparar a captura do \textit{Mi Fitness} com a Sonda, pedir uma leitura e confirmar a sessão. Depois das 18h00, atualizar o histórico local, rever os três códigos e exportar os dados em \emph{Ensaio}. Ao contrário de \emph{Ler agora}, atualizar o histórico local não consulta o \textit{Health Connect}.
+
+\clearpage
+\section{Reconstrução das observações}
+\label{ap:sondaReconstituicao}
+
+A Sonda conserva localmente, em SQLite, as consultas, as versões das sessões e os eventos. O separador \emph{Leituras} mostra as últimas 100~tentativas, mas o \emph{Plano} e a exportação usam o histórico completo. Trabalhar sobre uma cópia privada da última exportação completa em JSON (\textit{JavaScript Object Notation}). Não concatenar exportações diárias: repetem o histórico da mesma instalação.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Elementos da exportação da Sonda do Sono 0.2.0}
+\label{tab:sondaExport}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Elemento} & \textbf{Utilização na análise} \\ \midrule
+\texttt{schema}, \texttt{appVersion} e \texttt{plan} & O esquema mantém o valor~1. A versão identifica a aplicação que exportou o ficheiro, não necessariamente a que fez cada leitura. Conferir a primeira noite, o fuso, os horários, a origem e os cenários. \\ \midrule
+\texttt{attempts} & Para cada tentativa, verificar o modo, o resultado e as horas do pedido (\texttt{requestedAt}) e da observação (\texttt{observedAt}). Ligar cada entrada de \texttt{versionRefs} a uma referência \texttt{ref} de \texttt{versions}. \\ \midrule
+\texttt{versions} & Agrupar por origem (\texttt{source}) e identificador (\texttt{id}). Distinguir a primeira leitura do registo (\texttt{recordFirstSeenAt}) da primeira leitura de cada versão (\texttt{firstSeenAt}) e da modificação na origem (\texttt{modifiedAt}). \\ \midrule
+\texttt{events} & Conferir o instante (\texttt{at}), o tipo (\texttt{kind}) e, quando existam, a noite, o cenário e os campos do diário ou da seleção. Uma nota antiga pode não ter tipo nem noite associados. \\ \midrule
+\texttt{nightlyReport} & Verificar a seleção (\texttt{selected}), as primeiras leituras (\texttt{firstPeriodicAt} e \texttt{firstManualAt}) e os três pontos de corte (\texttt{points}). Cada ponto contém hora, código, descrição e indicação de intervenção. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Identificação da sessão.}
+O \emph{Plano} considera sessões de \texttt{com.xiaomi.wearable} com duração positiva, início anterior ao fim e termo no dia previsto para o despertar, em Lisboa. Exige uma tentativa com resultado \texttt{ok} observada no fim da sessão ou depois. O investigador seleciona a sessão com maior sobreposição positiva com o intervalo entre deitar e levantar. Excluir sestas. Se faltar esse intervalo, houver empate ou a noite estiver repartida por registos de relação incerta, deixar a seleção por confirmar e rever os dados. A última seleção guardada prevalece e pode ser anulada.
+
+\paragraph{Verificação temporal.}
+Ordenar as tentativas por \texttt{observedAt}. Em cada horário, incluir apenas leituras observadas até esse instante, inclusive. Usar \texttt{observedAt} para a disponibilidade e \texttt{requestedAt} para verificar se o pedido começou após o fim da sessão ou nesse instante. Confirmar a duração pela diferença entre os limites da versão ligada a cada leitura. Uma revisão posterior, mesmo do mesmo identificador, não substitui os dados observados anteriormente. O relatório usa a seleção em vigor no momento da exportação. Esta associação retrospetiva não demonstra que o diário ou a seleção já estivessem disponíveis à hora da decisão.
+
+\clearpage
+\section{Classificação e análise}
+\label{ap:sondaAnalise}
+
+Registar os códigos às 09h00, 13h00 e 18h00. Um traço indica que o horário ainda não chegou. Estes pontos de corte servem para analisar leituras; não definem o horário de envio de lembretes do protótipo.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\caption{Interpretação dos códigos do separador \emph{Plano} na versão 0.2.0}
+\label{tab:sondaClasses}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Código} & \textbf{Interpretação no ponto de corte} \\ \midrule
+A: automática sem intervenção registada & A sessão foi observada por consulta periódica sem abertura registada do \textit{Mi Fitness} nem consulta manual até à primeira leitura periódica da sessão. \\ \midrule
+I: automática após intervenção & A sessão foi observada por consulta periódica, mas há registo de pelo menos uma dessas intervenções até essa leitura. \\ \midrule
+M: só manual & A sessão foi observada por consulta manual e ainda não existe uma leitura periódica da sessão. \\ \midrule
+C: sem oportunidade & A sessão terminou mais tarde, não houve tentativa periódica ou nenhum pedido periódico se iniciou no fim da sessão ou depois. \\ \midrule
+F: sessão em falta & Pelo menos um pedido periódico iniciado no fim da sessão ou depois terminou com resultado \texttt{ok} ou \texttt{empty} até ao horário, mas a sessão selecionada não foi observada a tempo por nenhum modo. \\ \midrule
+R: rever & A seleção está por confirmar ou houve erro ou falta de acesso que impede concluir se a sessão estava disponível. Verificar a descrição e as tentativas. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Intervenções e casos duvidosos.}
+O intervalo de pesquisa de intervenções começa às 00h00 de Lisboa e termina na primeira leitura periódica da sessão ou, na sua ausência, no ponto de corte. Ambos os limites estão incluídos. Contam os eventos \texttt{mi\_open} e todas as consultas manuais, mesmo vazias ou falhadas. Os eventos de ligação \texttt{off} e \texttt{on} não acionam este critério. Uma intervenção posterior à primeira leitura periódica não altera o código~A.
+
+O diário não determina o código automático. Conservar o código original e documentar a revisão. Se o investigador ainda dormia no ponto de corte, assinalar C na ficha de análise e anotar o despertar. Se o investigador confirmar uma abertura não registada antes da primeira leitura periódica, corrigir A para I. Em caso de dúvida não resolvida, assinalar R. Não substituir lacunas por estimativas.
+
+\paragraph{Medida principal.}
+Para as dez manhãs habituais \(H=\{1,\ldots,5,10,\ldots,14\}\), seja \(c_{i,h}\) o código revisto da manhã \(i\) no horário \(h\). Calcular
+\[
+  p_h=\frac{\#\{i\in H:c_{i,h}=\mathrm{A}\}}{10},
+  \qquad h\in\{09\mathrm{h}00,13\mathrm{h}00,18\mathrm{h}00\}.
+\]
+Para a aceitação provisória da via às 09h00, exigir pelo menos oito códigos~A revistos em dez manhãs habituais. Apresentar também a proporção de A e I em conjunto. Manter as manhãs sem dados no denominador. Se a série for interrompida, descrever a parte observada sem declarar atingido o limiar.
+
+\clearpage
+\section{Fichas de registo e controlo de qualidade}
+\label{ap:sondaFichas}
+
+Preencher uma ficha por noite a partir do diário, das notas e da exportação. Identificar a data completa quando um intervalo atravessar a meia-noite. Distinguir um valor desconhecido de zero e deixar em branco os horários futuros. Conservar a precisão dos instantes na análise e arredondar apenas os resultados apresentados.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\caption{Ficha de observação e revisão a repetir por noite}
+\label{tab:sondaFicha}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Identificação} & \textbf{Registo} \\ \midrule
+Noite, datas e configuração & \hrulefill \\
+Cenário previsto e desvios & \hrulefill \\
+Deitar e adormecimento estimado & \hrulefill \\
+Despertar final e levantar & \hrulefill \\
+Aberturas do \textit{Mi Fitness} & \hrulefill \\
+Ligações e consultas manuais & \hrulefill \\
+Sessão confirmada: início e fim & \hrulefill \\
+Primeira leitura da sessão por modo & Manual: \hrulefill\quad Periódica: \hrulefill \\
+Duração e sono estimado (min) & Sessão: \hrulefill\quad Sono: \hrulefill \\
+Segmentos, revisões e falhas & \hrulefill \\
+\bottomrule
+\end{tabularx}
+\par\medskip
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xll>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\toprule
+\textbf{Hora} & \textbf{Leitura e versão} & \textbf{Original} & \textbf{Revisto} & \textbf{Justificação} \\ \midrule
+09h00 & & & & \\ \midrule
+13h00 & & & & \\ \midrule
+18h00 & & & & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Tempos e comparações.}
+Calcular os intervalos entre instantes em tempo universal coordenado (UTC). Em cada modo, subtrair à primeira observação utilizável o fim da sessão indicado nessa versão. Para a cadência, usar consultas periódicas consecutivas, incluindo as vazias. Calcular em minutos o início da sessão menos o adormecimento estimado e o fim menos o despertar final do diário, apenas quando as definições coincidirem. Apresentar os quatro ensaios das noites 06--09 individualmente, indicando as horas das intervenções e as leituras anteriores e posteriores.
+
+\paragraph{Integridade dos registos.}
+Verificar se todas as referências se resolvem. Distinguir alterações dos metadados de alterações dos limites ou segmentos. A ausência posterior de um registo não prova que tenha sido eliminado: a janela de leitura é móvel e a Sonda não usa o mecanismo de comunicação de eliminações do \textit{Health Connect} \parencite{googleHCSync}. O resumo de \texttt{resumo.py} apresenta a última versão de cada registo e não substitui a análise por horário.
+
+\paragraph{Conservação.}
+Manter as exportações, as capturas e as fichas preenchidas em armazenamento privado, fora do repositório. Os ficheiros exportados incluem identificadores e notas em texto simples. A eliminação do histórico na Sonda não apaga as cópias exportadas.
