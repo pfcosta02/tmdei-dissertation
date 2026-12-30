@@ -289,7 +289,7 @@ A versão~0.2.0 mantém o mecanismo de leitura da versão~0.1.0, utilizada no en
 \subsection{Procedimento e medidas}
 \label{sec:chap4_technicalProofProcedure}
 
-Após a observação exploratória (Secção~\ref{sec:chap4_technicalProofPreliminary}), planeou-se uma série de 14~noites com o equipamento do investigador, sem participantes externos. O calendário vai de 29 de dezembro de 2026 a 12 de janeiro de 2027. Como termina depois da entrega de PREPD, a avaliação da série completa fica para a fase seguinte. Dez manhãs correspondem à utilização habitual. Nas restantes quatro, o protocolo prevê abrir o \textit{Mi Fitness} ao acordar em duas manhãs e interromper uma ligação por noite, primeiro a Internet e depois o Bluetooth (Apêndice~\ref{ap:protocoloSonda}).
+Após a observação exploratória (Secção~\ref{sec:chap4_technicalProofPreliminary}), iniciou-se uma série de 14~noites com o equipamento do investigador, sem participantes externos. O calendário vai de 29 de dezembro de 2026 a 12 de janeiro de 2027. Como termina depois da entrega de PREPD, a avaliação da série completa fica para a fase seguinte. Dez manhãs correspondem à utilização habitual. Nas restantes quatro, o protocolo prevê abrir o \textit{Mi Fitness} ao acordar em duas manhãs e interromper uma ligação por noite, primeiro a Internet e depois o Bluetooth (Apêndice~\ref{ap:protocoloSonda}).
 
 Às 09h00, 13h00 e 18h00, na hora de Lisboa, interessa saber se a Sonda já tinha observado uma sessão utilizável. Estes horários são pontos de corte para análise posterior. Não se enviam notificações nem se interrompe o repouso do investigador. A decisão principal incide nas 09h00, pela proximidade ao preenchimento matinal do diário. Os horários seguintes permitem identificar leituras tardias.
 
@@ -331,6 +331,7 @@ Se o critério das 09h00 não for satisfeito, poder-se-á testar outro horário 
 \subsection{Resultados preliminares da prova de viabilidade tecnológica}
 \label{sec:chap4_technicalProofPreliminary}
 
+\paragraph{Noite exploratória.}
 Na noite de 28 para 29 de dezembro de 2026, o investigador utilizou a Xiaomi Smart Band~10. A versão~0.1.0 da Sonda do Sono, num telemóvel Android com nível de API~37, registou 22~consultas: três manuais e 19~periódicas. Quinze não devolveram registos e sete devolveram a mesma sessão, observada em duas versões. As consultas vazias ocorreram antes do fim da sessão. Por conseguinte, não representam noites em falta nem permitem delimitar o instante em que a sessão ficou acessível após o despertar.
 
 A origem registada foi \texttt{com.xiaomi.wearable}. O registo não indicava o modelo da pulseira. A identificação da pulseira assenta, por isso, na configuração usada pelo investigador. Segundo o seu relato, nessa manhã só abriu o \textit{Mi Fitness} depois das primeiras leituras manual e periódica, para consultar os valores apresentados pelo fabricante.
@@ -363,6 +364,34 @@ Entre as duas versões mudaram a hora de modificação e o número de versão co
 Às 08h30, a consulta manual já tinha devolvido a sessão, mas a periódica ainda não (Tabela~\ref{tab:chap4_firstNight}). Aplicando apenas a título ilustrativo os critérios da versão~0.2.0, a situação às 09h00 corresponderia ao código~I: a primeira leitura periódica foi precedida de uma consulta manual. Isto não demonstra que a consulta tenha desencadeado a sincronização.
 
 Nos 18~intervalos entre consultas periódicas, a mediana foi de 32~min e 54~s e o máximo atingiu 2~h, 9~min e 8~s. O ensaio demonstra que foi possível obter uma sessão por esta via numa manhã. Não determina a causa dos atrasos nem a regularidade da sincronização. Por ter antecedido a definição do calendário experimental, esta noite fica fora das 14~noites e do cálculo do limiar de disponibilidade.
+
+\paragraph{Primeira noite da série de 14~noites (29 para 30 de dezembro de 2026).}
+Na primeira manhã de utilização habitual, a Sonda do Sono~0.2.0 leu a sessão através do \textit{Health Connect} às 08h44min30s, por consulta periódica. Tinham decorrido 30~min e 30~s desde o fim da sessão. A consulta anterior, às 08h10min06s, ocorreu antes de a sessão terminar. Por isso, o intervalo até à primeira leitura inclui a espera pela consulta e não permite determinar o instante da sincronização. Até à exportação, às 13h02, não houve consultas manuais nesse dia. O investigador registou a abertura do \textit{Mi Fitness} às 13h01min56s.
+
+As nove consultas que devolveram a sessão referiam-se ao mesmo identificador. Às 10h16min53s, a Sonda leu pela primeira vez uma segunda versão. Apenas mudaram a hora de modificação e o número de versão na origem. Os 28~segmentos cobriam a sessão sem lacunas nem sobreposições. Os 488~minutos de sono estimado distribuíram-se por 208~minutos de sono leve, 152 de sono profundo e 128 de sono REM. Os horários e os totais por estádio coincidiram com os apresentados pelo \textit{Mi Fitness}.
+
+A Tabela~\ref{tab:chap4_night01Diary} compara os horários da pulseira com os do diário. O investigador deitou-se às 23h51, começou a tentar dormir às 00h04 e levantou-se às 08h17. Numa nota das 08h14, estimou ter adormecido por volta das 00h40. O diário estruturado, guardado às 13h00, manteve essa estimativa.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\caption{Horários da pulseira e do diário na primeira noite da série}
+\label{tab:chap4_night01Diary}
+\begin{tabularx}{\linewidth}{@{}X>{\centering\arraybackslash}p{2.1cm}>{\centering\arraybackslash}p{3.0cm}r@{}}
+\toprule
+\textbf{Momento} & \textbf{Pulseira} & \textbf{Diário} & \textbf{Pulseira menos diário} \\ \midrule
+Início do sono & 00h06 & cerca das 00h40 & \(\approx -34\)~min \\
+Despertar final & 08h14 & 08h12 & \(+2\)~min \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Num esclarecimento posterior, o investigador referiu que, ao consultar o relógio pela última vez, por volta das 00h30, ainda estava deitado a conversar. A pulseira classificou como sono leve todo o intervalo das 00h06 às 00h39. O relato sugere que a pulseira poderá ter classificado parte da vigília como sono. A consulta do relógio fornece uma referência temporal aproximada, sem estabelecer a hora exata do adormecimento. O investigador anotou ainda um breve despertar pelas 07h04, durante outro segmento classificado como sono leve (06h15--07h05). Os cerca de 34~minutos de diferença entre as estimativas do início do sono não permitem quantificar o erro da pulseira.
+
+\paragraph{Revisão da disponibilidade.}
+Na exportação, o \emph{Plano} apresentava o código~R às 09h00 e às 13h00 porque o investigador ainda não tinha selecionado a sessão principal. A revisão do histórico identificou uma única sessão do \textit{Mi Fitness} com sobreposição ao período na cama. A primeira leitura periódica antecedeu ambos os horários e não foi precedida de consulta manual nem de abertura registada do \textit{Mi Fitness} nessa manhã. A reconstrução segundo o Apêndice~\ref{ap:protocoloSonda} aponta, por isso, para o código~A nos dois horários, sujeito a confirmação da seleção. O ponto das 18h00 ficou por avaliar. Às 09h00, a Sonda já dispunha dos dados da pulseira, mas o diário estruturado ainda não estava disponível para comparar as duas estimativas.
 
 \section{Conceção da solução}
 \label{sec:chap4_concepcao}
@@ -436,9 +465,9 @@ Se o conjunto for vazio, o registo está indisponível. A hora de modificação 
 Por exemplo, se às 9h00 já for conhecida uma estimativa de seis horas de sono, uma correção para sete horas recebida às 12h00 atualizará a vista corrente, mas a reprodução da decisão das 9h00 continuará a usar seis horas. O mesmo princípio aplica-se a um diário preenchido retrospetivamente.
 
 \paragraph{Conciliação das fontes.}
-O diário do protótipo recolherá os dados necessários para calcular o tempo na cama, o tempo total de sono e a eficiência do sono (RF07 e RF10). O diário simplificado da Sonda, com quatro horários, serve apenas para a prova técnica. Propõe-se, sob validação da equipa clínica, que os indicadores de acompanhamento e a eficiência do sono usada na QI1 se baseiem no diário do participante. Uma estimativa da pulseira não completa um diário omisso.
+O diário da Sonda recolhe quatro horários para a prova técnica. O diário do protótipo permitirá calcular o tempo na cama, o tempo total de sono e a eficiência do sono (RF07 e RF10). Sob validação clínica, propõe-se usar este diário no acompanhamento e no cálculo da eficiência para a QI1, sem preencher lacunas com dados da pulseira.
 
-A comparação entre fontes exige a mesma noite, a mesma grandeza e limites temporais comparáveis (Secção~\ref{sec:chap2_integration}). Na noite exploratória da Secção~\ref{sec:chap4_technicalProofPreliminary}, os cinco minutos até adormecer apresentados pelo fabricante não constavam da sessão importada. Nesse caso, a diferença entre as latências fica por calcular. Quando a comparação for possível, conservam-se os dois valores e a diferença, sem inferir um diagnóstico (RNF12).
+Só se comparam medidas da mesma noite com definições e limites temporais equivalentes (Secção~\ref{sec:chap2_integration}). Na noite exploratória, faltavam os dados de latência na sessão importada. Na primeira noite da série, foi possível comparar as horas de início do sono (Tabela~\ref{tab:chap4_night01Diary}). Preservam-se as duas estimativas e a diferença, sem inferir um diagnóstico (RNF12).
 
 \paragraph{Indicadores de acompanhamento.}
 As tendências semanais apresentarão as noites válidas e as lacunas, sem classificar a qualidade de cada noite por uma pontuação. Uma recomendação que dependa de uma tendência só será admissível quando existir o número mínimo de noites do diário fixado no protocolo (RF11 e RF26). Os indicadores do vestível serão usados apenas nas condições de disponibilidade e qualidade estabelecidas na Secção~\ref{sec:chap4_technicalProofOutcomes}.
