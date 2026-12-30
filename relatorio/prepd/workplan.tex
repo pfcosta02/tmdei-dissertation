@@ -1,0 +1,157 @@
+\chapter{Planeamento e gestão de riscos}
+\label{chap:prepd_plan}
+
+Na manhã de 30 de dezembro de 2026, a Sonda do Sono leu a sessão da pulseira às 08h44min30s (Secção~\ref{sec:chap4_technicalProofPreliminary}). Nessa manhã, a sessão já estava disponível às 09h00. Resta saber com que regularidade será possível obtê-la sem intervenção do utilizador. Enquanto decorre a prova técnica, o investigador pode desenvolver o diário e o cálculo dos seus indicadores. A escolha dos dados da pulseira a integrar nas regras de decisão dependerá dos resultados da série completa.
+
+\section{Trabalho até à entrega de PREPD}
+\label{sec:prepd_tasks}
+
+A entrega do relatório está prevista para 6 de janeiro de 2027. Nessa data terão decorrido, no máximo, cinco das dez manhãs de utilização habitual previstas no protocolo. As duas manhãs com abertura do \textit{Mi Fitness} ao acordar e a manhã sem Internet pertencem a ensaios separados (Tabela~\ref{tab:sondaCalendario}). O ensaio sem Bluetooth e as últimas cinco manhãs habituais decorrerão após a entrega, até 12 de janeiro. O relatório de PREPD apresentará os resultados disponíveis à data de fecho e identificará as observações ainda por confirmar.
+
+\paragraph{Revisão da literatura e instrumentos.}
+Até à entrega, o investigador dará prioridade às pesquisas estruturadas da Secção~\ref{sec:chap3_estrategiaPesquisa} sobre adesão ao diário, oportunidade do contacto e utilização de dados da pulseira. Registará as pesquisas efetuadas e os motivos de seleção dos trabalhos. A revisão dos instrumentos incidirá nos campos do diário, nas duas avaliações do ISI e no guião que os profissionais utilizarão para classificar as oportunidades de contacto.
+
+\paragraph{Preparação do estudo.}
+Com a equipa clínica, o investigador preparará uma primeira versão do percurso de atividades e identificará as regras que carecem de validação. Com as orientadoras, identificará a comissão de ética competente e reunirá os elementos necessários ao pedido de parecer, incluindo a descrição do estudo, a informação ao participante, o consentimento e o plano de tratamento dos dados.
+
+\paragraph{Relatório e apresentação.}
+A revisão final verificará a correspondência entre as questões de investigação, os requisitos e as medidas da Tabela~\ref{tab:chap4_planoQI}. A apresentação recorrerá ao exemplo de uma sessão recebida depois da decisão para explicar que informação a aplicação podia usar e como verificar essa decisão.
+
+\clearpage
+\section{Entregáveis e critérios de conclusão}
+\label{sec:prepd_deliverables}
+
+A Tabela~\ref{tab:prepd_deliverables} relaciona os sete entregáveis com os objetivos específicos da Secção~\ref{sec:chap1_objectives}. Na abordagem de \textit{Design Science Research} adotada (Tabela~\ref{tab:dsrActivities}), a demonstração do protótipo e a avaliação das suas decisões exigem registos diferentes. No exemplo da Tabela~\ref{tab:chap4_decisionReplay}, o registo das 09h03 permite verificar o cancelamento do lembrete. A avaliação da decisão das 09h00 exige recuperar os dados disponíveis três minutos antes.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\caption{Entregáveis, objetivos específicos e evidência de conclusão}
+\label{tab:prepd_deliverables}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.22cm}>{\centering\arraybackslash}p{1.72cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Entregável} & \textbf{Objetivos} & \textbf{Evidência de conclusão} \\ \midrule
+\textbf{E1} Prova técnica e escolha da plataforma & 1 &
+Relatório com os horários de leitura, os atrasos, as versões e as falhas por cenário. Decisão fundamentada sobre a via de acesso e os indicadores utilizáveis em cada horário. \\ \midrule
+\textbf{E2} Protótipo funcional & 2 e 3 &
+Versão identificada que permite percorrer as duas modalidades, desde o consentimento e a triagem até à avaliação final, à exportação e ao exercício dos direitos do participante. \\ \midrule
+\textbf{E3} Relatório de testes & 4 e 5 &
+Resultados esperados e observados por cenário, falhas, correções e repetição dos testes. Registo das dificuldades de utilização e das tarefas concluídas sem ajuda, quando avaliadas. \\ \midrule
+\textbf{E4} Versão e protocolo do piloto & 2 a 5 &
+Identificação da versão testada, das regras aprovadas e do protocolo comum. Registo da decisão de avançar ou adiar a primeira inclusão e dos seus fundamentos. \\ \midrule
+\textbf{E5} Registos do piloto & 3 a 6 &
+Conjunto pseudonimizado com avaliações, diários, atividades e decisões com e sem envio. Conferência das exportações com os pontos previstos e registo das lacunas por participante. \\ \midrule
+\textbf{E6} Análise das duas questões & 5 e 6 &
+Resultados por modalidade para a QI1 e por oportunidade para a QI2. Identificação dos casos elegíveis, das exclusões e das comparações que os dados permitem efetuar. \\ \midrule
+\textbf{E7} Dissertação & 1 a 6 &
+Documento que relaciona cada objetivo com os resultados, as limitações e os motivos de eventuais desvios face ao protocolo. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Prioridades de implementação.}
+Os 34 requisitos do produto mínimo viável têm precedência sobre as três extensões da Tabela~\ref{tab:implementationPhases}. Após a implementação do diário e dos indicadores, o investigador integrará a importação de dados, as salvaguardas e as duas modalidades de apoio. Antes de fixar a versão, verificará a reprodução de decisões e o cancelamento de pedidos pendentes. Uma extensão que não tenha sido aprovada e testada a tempo ficará fora de ambas as modalidades. A simulação da janela de sono decorrerá em separado, sem acesso ao agendador.
+
+\paragraph{Preparação da análise.}
+Em E6, a QI2 compara a regra explícita (M0) com a regressão logística regularizada que inclui os dados da pulseira (M2). Se houver dados suficientes, uma segunda regressão, sem esses dados nem indicadores da sua disponibilidade (M1), permitirá estimar o contributo da pulseira nas mesmas oportunidades de teste (Secção~\ref{sec:chap4_modelDevelopment}).
+
+\clearpage
+\section{Cronograma e marcos de decisão}
+\label{sec:prepd_schedule}
+
+A Figura~\ref{fig:prepd_gantt} apresenta o calendário proposto entre dezembro de 2026 e julho de 2027. As datas de DIMEI são indicativas. A preparação do protocolo decorre em paralelo com o desenvolvimento para que as decisões sobre triagem, consentimento e proteção do repouso possam ser testadas antes do recrutamento.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=-0.65cm,
+    rotulo/.style={anchor=west,inner sep=0pt,font=\small},
+    mes/.style={inner sep=0pt,font=\footnotesize},
+    linha/.style={draw=black!24,line width=0.35pt}]
+  \fill[black!7] (-5.85,-1.5) rectangle (8,0.5);
+  \node[rotulo,font=\small\bfseries] at (-5.68,-0.5) {Atividade ou marco};
+  \node[mes,font=\small\bfseries] at (0.5,-1) {2026};
+  \node[mes,font=\small\bfseries] at (4.5,-1) {2027};
+  \foreach \i/\nome in {0/Dez.,1/Jan.,2/Fev.,3/Mar.,4/Abr.,5/Mai.,6/Jun.,7/Jul.}{
+    \node[mes] at (\i+0.5,0) {\nome};
+    \draw[linha] (\i,-0.5) -- (\i,9.5);
+  }
+  \foreach \j in {0,...,9}{\draw[linha] (-5.85,\j+0.5) -- (8,\j+0.5);}
+  \draw[linha] (0,-1.5) -- (0,-0.5) -- (8,-0.5);
+  \draw[linha] (8,-1.5) -- (8,9.5);
+  \draw[black!55] (1,-1.5) -- (1,9.5);
+  \draw[black!75] (-5.85,-1.5) -- (8,-1.5) (-5.85,9.5) -- (8,9.5);
+  \foreach \j/\nome in {1/Relatório de PREPD,2/E1\enspace Prova técnica e análise,3/Protocolo e avaliações prévias,4/E2\enspace Protótipo funcional,5/E3\enspace Testes e usabilidade,6/E4\enspace Decisão sobre o piloto,7/E5\enspace Recolha do piloto,8/E6\enspace Anotação e análise,9/E7\enspace Redação da dissertação}{
+    \node[rotulo] at (-5.68,\j) {\nome};
+  }
+  % Escala mensal. E1 inclui a análise posterior à última manhã da série.
+  \foreach \j/\inicio/\fim in {1/0/1.19,2/0/2,3/0/4,4/1/3,5/2/4,7/4/6,8/5/7,9/3/8}{
+    \fill[black!55] (\inicio+0.04,\j-0.20) rectangle (\fim-0.04,\j+0.20);
+  }
+  \foreach \xx/\yy in {1.19/1,3.5/6}{
+    \fill[black] (\xx,\yy-0.31) -- (\xx+0.19,\yy) -- (\xx,\yy+0.31) -- (\xx-0.19,\yy) -- cycle;
+  }
+  \node[rotulo,font=\footnotesize] at (1.55,1) {6 de janeiro};
+\end{tikzpicture}
+\caption[Cronograma de PREPD e DIMEI]{Cronograma de PREPD e DIMEI. As barras representam os períodos de trabalho e os losangos assinalam a entrega de PREPD e a decisão sobre o início do piloto.}
+\label{fig:prepd_gantt}
+\end{figure}
+
+\paragraph{Janeiro. Seleção dos dados.}
+A aceitação provisória da via de acesso às 09h00 exige pelo menos oito manhãs com leitura periódica sem intervenção registada (código~A) entre as dez manhãs habituais. Mantêm-se no denominador as manhãs sem dados (Secção~\ref{ap:sondaAnalise}). Se os segmentos da sessão tiverem lacunas, poderão aproveitar-se os horários sem calcular o tempo de sono.
+
+\paragraph{Março. Decisão sobre a primeira inclusão.}
+A equipa confrontará o relatório de testes com as condições da Tabela~\ref{tab:scopeAssumptions}. O protocolo fixará a duração, a dimensão da amostra, a atribuição às modalidades e os critérios de retenção e de completude das avaliações. A partir da data prevista para a última avaliação, o investigador descontará a duração do registo inicial e da intervenção para determinar até quando pode admitir novos participantes.
+
+\paragraph{Abril e maio. Recolha por vagas.}
+Se a disponibilidade de pulseiras exigir várias vagas, manter-se-ão a versão e o percurso comuns. Atribuir uma modalidade diferente a cada vaga confundiria o efeito da modalidade com o do período de recrutamento. Para a QI2, importa ainda verificar se há participantes que iniciam o estudo após a data de corte definida no protocolo.
+
+\paragraph{Maio a julho. Análise e redação.}
+Em maio, o investigador poderá conferir os registos das vagas concluídas. As comparações finais decorrerão após o fecho da recolha. A redação dos métodos e dos testes poderá avançar desde março, reservando-se julho para discutir os resultados e rever a dissertação.
+
+\clearpage
+\section{Gestão de riscos}
+\label{sec:prepd_risks}
+
+O investigador registará a data de deteção de cada risco, o responsável pela resposta, a decisão tomada e a evidência necessária para retomar o trabalho. A equipa reverá a Tabela~\ref{tab:prepd_risks} antes de fixar a integração, iniciar o piloto e constituir o conjunto de teste.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\caption{Riscos do projeto, sinais de ocorrência e medidas de resposta}
+\label{tab:prepd_risks}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Risco} & \textbf{Sinal de ocorrência} & \textbf{Resposta prevista} \\ \midrule
+Dados tardios ou incompletos (E1) &
+Menos de oito manhãs com código~A às 09h00 ou segmentos com lacunas. &
+Testar outro horário em novas manhãs ou usar o histórico disponível. Excluir indicadores inválidos. Sem dados úteis da pulseira, rever a QI2 com as orientadoras. \\ \midrule
+Atraso na implementação (E2--E3) &
+O percurso integral ainda falha quando se prevê fixar a versão. &
+Adiar as extensões, corrigir os requisitos indispensáveis e repetir os testes nas duas modalidades antes de iniciar o piloto. \\ \midrule
+Contacto durante o repouso (E3--E5) &
+Um aviso chega depois de expirar ou surge na pulseira no intervalo protegido. &
+Suspender o canal afetado e repetir o cenário após correção. Sem um canal seguro comum, suspender o piloto comparativo. \\ \midrule
+Condições de participação pendentes (E4) &
+Falta o parecer ético favorável ou está por concluir a validação clínica, a análise regulamentar ou a de proteção de dados. &
+Adiar o recrutamento. Rever o calendário com os responsáveis da Tabela~\ref{tab:scopeAssumptions}. Até reunir as condições, testar o protótipo apenas com dados simulados. \\ \midrule
+Exposição de dados (E3--E6) &
+A exportação contém identificadores diretos ou permite acesso indevido. &
+Interromper a exportação e informar o responsável pelo tratamento. Verificar os acessos e a separação da chave antes de retomar. \\ \midrule
+Recrutamento ou retenção insuficientes (E5) &
+As vagas não cabem no calendário ou faltam pares de avaliações válidas. &
+Rever a capacidade de acompanhamento e a distribuição das vagas. Manter o percurso comum, discriminar as perdas por grupo e indicar quantos pares sustentam cada comparação. \\ \midrule
+Decisões impossíveis de reproduzir (E5) &
+A exportação omite pontos previstos ou inclui dados posteriores à decisão. &
+Conferir versões e instantes de acesso. Excluir da QI2 os casos irrecuperáveis e quantificar as lacunas. Preservar as tarefas confirmadas para a QI1. \\ \midrule
+Teste independente inviável (E6) &
+Faltam novos participantes após a data de corte, exemplos de uma classe ou casos com referência clínica. &
+Descrever os casos, a cobertura e a concordância, quando calculáveis. Manter a separação entre participantes e limitar os testes à verificação técnica. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sem piloto comparativo, a QI1 ficará sem resposta empírica. A dissertação apresentará os testes realizados e as limitações encontradas. As 14 noites do investigador não substituirão os dados de participantes na avaliação da QI2.
