@@ -1,70 +1,49 @@
-# README #
+# Dissertação e relatório de PREPD
 
-*TMDEI Dissertation  LaTeX Template*
+Os dois documentos usam a classe `mei-style` do [modelo do MEI do ISEP](https://github.com/MEI-ISEP/master-dissertation-template/tree/7414048bf2f13c071f21eb21b7a231065442b737), com a fonte Latin Modern da dissertação. Cada documento tem um ficheiro principal e pode ser compilado de forma independente.
 
-This template explains the main formatting rules to apply to a Master Dissertation work for TMDEI, of the MSc in Computer Engineering of the Computer Engineering Department (DEI) of the School of Engineering (ISEP) of the Polytechnic of Porto (IPP).
+| Documento | Ficheiro principal | Elementos preliminares |
+| --- | --- | --- |
+| Dissertação | `main.tex` | Capa de dissertação, declaração de integridade, resumo, abstract em inglês, índices e lista de siglas e acrónimos |
+| Relatório de PREPD | `prepd.tex` | Capa da unidade curricular, resumo em português e índices, com paginação de uma face |
 
-**You can fork [this repository](https://github.com/MEI-ISEP/tmdei-dissertation-template) to make your own dissertation based on this template.**
+## Compilação
 
-Based on MastersDoctoralThesis version 1.2 by Vel (vel@latextemplates.com) and Johannes Böttcher, downloaded from [LaTeXTemplates](http://www.LaTeXTemplates.com) in November/2015. Adapted to TMDEI/ISEP style (Dec/2015) by Nuno Pereira and Paulo Baltarejo (DEI/ISEP).
+Na raiz do repositório, executar `cd relatorio`. Os comandos seguintes usam o Makefile desta pasta.
 
-## Online LaTeX Editors
+| Comando | Resultado |
+| --- | --- |
+| `make prepd.pdf` | Gera apenas `prepd.pdf` |
+| `make main.pdf` | Gera apenas `main.pdf` |
+| `make` | Gera os dois PDF |
+| `make clean` | Limpa os ficheiros de compilação em `build/main/` e `build/prepd/` |
+| `make clean-all` | Limpa também as cópias de `main.pdf` e `prepd.pdf` nesta pasta |
 
-You can use online editors to avoid setting up LaTeX and to enable easier collaboration. Our template is available as an Overleaf Template. Alternatively, you can also use Crixet.
+O Makefile usa o `latexmk` para repetir as passagens necessárias de pdfLaTeX e Biber. Os ficheiros auxiliares de cada documento ficam separados. Os dois PDF são gerados localmente e estão excluídos do controlo de versões.
 
-### Overleaf
+No TeXstudio, abrir o ficheiro principal pretendido e escolher **pdfLaTeX** e **Biber**. Para uma compilação manual, executar pdfLaTeX → Biber → pdfLaTeX → pdfLaTeX sobre o mesmo documento. Repetir a última passagem se o LaTeX pedir a atualização dos índices ou das referências. Na primeira compilação depois da mudança de estilo, limpar os auxiliares da versão anterior no editor.
 
-"Overleaf is an online LaTeX and Rich Text collaborative writing and publishing tool that makes the whole process of writing, editing and publishing scientific documents much quicker and easier".
+## Dependências
 
-This template is also available as a [template at Overleaf](https://www.overleaf.com/latex/templates/dissertation-template-for-the-msc-in-computer-engineering-dei-isep/dtvkwwtwzccc).
+São necessários `make`, `latexmk`, `pdflatex`, `biber` e uma distribuição LaTeX com suporte para português, Latin Modern, KOMA-Script, TikZ, glossaries, xltabular, siunitx, BibLaTeX e **biblatex-ieee**. As siglas são processadas pelo próprio LaTeX.
 
-**Note:** Due to compilation time restrictions imposed by Overleaf, the template may not compile on free accounts.
+Em Ubuntu ou Debian, uma instalação típica inclui os seguintes pacotes.
 
-### Crixet: The Overleaf Alternative ##
+```sh
+sudo apt install make latexmk biber lmodern texlive-latex-extra texlive-pictures \
+  texlive-science texlive-bibtex-extra texlive-lang-portuguese
+```
 
-"Crixet runs in your browser, skipping complex LaTeX setups so you can collaborate, use AI, and start writing in minutes"   
+Para confirmar que o estilo IEEE está instalado, executar `kpsewhich ieee.bbx` e `kpsewhich ieee.cbx`. Cada comando deve indicar o caminho de um ficheiro.
 
-If you are unable to compile the template on Overleaf, you may consider [Crixet](https://crixet.com/) as an alternative. 
+## Onde editar
 
-## How do I get set up? ##
+- `preambulo.tex` contém o título, autor, área, orientação, palavras-chave e a configuração bibliográfica comum.
+- `frontmatter/frontmatter.tex` reúne o resumo em português e os índices. A opção `prepd` da classe controla os elementos exclusivos da dissertação, incluindo `frontmatter/abstract.tex` e a lista definida em `frontmatter/glossary.tex`.
+- `conteudo.tex` inclui os quatro capítulos em `ch1/` a `ch4/`, a bibliografia e os dois apêndices em `appendices/`. Editar cada capítulo no seu ficheiro original. Para incluir um futuro capítulo só na dissertação, usar `\ifbool{prepd}{}{\input{ch5/chapter5}}` antes de `\printbibliography`.
+- `mainbibliography.bib` é a fonte única das referências. O estilo IEEE atribui números pela ordem da primeira citação em cada documento. Usar `\cite{riemann2023}` para uma citação numérica e `\textcite{benjafield2025}` para referir os autores no texto. As citações existentes com `\parencite` e `\parencites` seguem o mesmo formato numérico.
+- `extended-abstract/` continua a ser um documento autónomo, com compilação própria.
 
-Just fork the repository and use it. You will need LaTeX tools installed in your system, with the packages needed by the template (more details bellow).
+## Origem do modelo
 
-### LaTeX Distribution
-
-LaTeX is available for many systems including Windows, Linux and Mac OS X. Check the webpage for the LaTex project for more information: <https://latex-project.org/ftp.html>.
-
-Make sure you have the following tools installed: **pdflatex**, **makeglossaries**, **biber**, **latexmk**.
-
-**NOTE: The Makefile works for Linux and MacOs; Windows users are recommended to use Overleaf, or build manually**
-
-### LaTeX Packages Needed
-
-| Package | Obs |
-|---------|-----|
-|babel|Required for automatically changing names of document elements to languages besides english|
-|scrbase|Required for handling language-dependent names of sections/document elements|
-|scrhack|Loads fixes for various packages|
-|setspace|Required for changing line spacing|
-|longtable|Required for tables that span multiple pages (used in the symbols, abbreviations and physical constants pages)|
-|siunitx|Required for \SI commands|
-|graphicx|Required to include images|
-|xcolor|Required for extra color names|
-|booktabs|Required for better table rules|
-|inputenc|Required for inputting portuguese characters|
-|fontenc|Output font encoding for portuguese characters|
-|csquotes|Required to generate language-dependent quotes in the bibliography|
-|cmbright|Default font: CM Bright, lighter sans-serif variant of Computer Modern Sans Serif|
-|algorithm|Required for algorithms|
-|algpseudocode|Part of algorithmicx package, required to customize the layout of algorithms|
-|listings|Required for code listings|
-|glossaries|Required to define acronyms and make glossaries|
-|caption|Required for customising the captions|
-|biblatex|Required for citations and bibliography|
-|tikz|Required for creating graphics programmatically (can be removed if not used)|
-|pgfplots|Required for drawing high--quality function plots (can be removed if not used)|
-
-## Who do I talk to? ##
-
-* Nuno Pereira (nap@isep.ipp.pt) and 
-* Paulo Baltarejo (pbs@isep.ipp.pt)
+Adaptação de Nuno Pereira e Paulo Baltarejo (DEI/ISEP), baseada em MastersDoctoralThesis de Vel e Johannes Böttcher. O modelo mantém a licença [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) e a classe mantém a [LPPL 1.3c](https://www.latex-project.org/lppl/).

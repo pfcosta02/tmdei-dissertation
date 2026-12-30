@@ -1,9 +1,9 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% TMDEI Dissertation
+% MEI Dissertation
 % LaTeX Template
 % Version 0.1 (Dec/2015)
 %
-% Adapted to TMDEI/ISEP style (Dec/2015) by
+% Adapted to MEI/ISEP style (Dec/2015) by
 %  Nuno Pereira (nap@isep.ipp.pt) and
 %  Paulo Baltarejo (pbs@isep.ipp.pt)
 %
@@ -20,60 +20,15 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+% Dissertação
 \PassOptionsToPackage{nogroupskip}{glossaries}
 \documentclass[
     11pt,english,portuguese,singlespacing,liststotoc,parskip,
     nohyperreflinkcolor,headsepline
-]{tmdei-style}
-
-% Pacotes adicionais usados nas figuras e tabelas da dissertação.
-\usepackage{tikz}
-\usepackage[hidelinks]{hyperref}
-\usepackage{xltabular}
-\usepackage{lscape}
-\usepackage{array}
-% A paginação das tabelas longas pode mudar durante a composição.
-\renewcommand*{\theHtable}{\thechapter.\arabic{table}}
-
-\usepackage[style=authoryear-comp,backend=biber]{biblatex}
-\usepackage{xurl}
-\addbibresource{mainbibliography.bib}
-
-% Lista de siglas sem uma execução externa de makeglossaries.
-\makenoidxglossaries
-\input{frontmatter/glossary}
-
-\thesistitle{App Móvel de TCC-I com Intervenção Inteligente no Sono}
-\author{Pedro Costa}
-\subjectarea{Engenharia de Software}
-\advisor{Professora Paula Escudeiro}
-\coadvisor{Professora Raquel Almeida}
-\university{\href{https://www.isep.ipp.pt}{Instituto Superior de Engenharia do Porto}}
-\department{\href{https://www.dei.isep.ipp.pt}{Departamento de Engenharia Informática}}
-\thesisdate{Porto, \today}
-
-\keywords{Insónia, TCC-I, saúde móvel, dispositivos vestíveis, personalização, notificações adaptativas}
-\hypersetup{
-    pdfstartview=Fit,
-    pdftitle={\ttitle},
-    pdfauthor={\authorname},
-    pdfkeywords={\keywordnames}
-}
+]{mei-style}
+\input{preambulo}
 
 \begin{document}
 \input{frontmatter/frontmatter}
-
-\mainmatter
-\pagestyle{thesis}
-\input{ch1/chapter1}
-\input{ch2/chapter2}
-\input{ch3/chapter3}
-\input{ch4/chapter4}
-
-\printbibliography[heading=bibintoc]
-
-\begin{appendices}
-\input{appendices/requisitos-prototipo}
-\input{appendices/protocolo-sonda}
-\end{appendices}
+\input{conteudo}
 \end{document}

@@ -1,6 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% TMDEI Thesis Class File
-% 
+% MEI Thesis Class File
+% Adapted for this project from MEI-ISEP/master-dissertation-template (7414048).
+%
 % Based on MastersDoctoralThesis Version 1.2 by Vel (vel@latextemplates.com) and
 % Johannes Böttcher, downloaded from (21/11/15):
 % http://www.LaTeXTemplates.com
@@ -9,13 +10,13 @@
 %  Vel (vel@latextemplates.com)
 %  Johannes Böttcher
 %
-% Adapted to TMDEI/ISEP style (Dec/2015) by 
-%  Nuno Pereira (nap@isep.ipp.pt) and 
+% Adapted to MEI/ISEP style (Dec/2015) by
+%  Nuno Pereira (nap@isep.ipp.pt) and
 %  Paulo Baltarejo (pbs@isep.ipp.pt)
 %
 % Notes:
 % 1) This class file defines the structure and layout of the template file (main.tex).
-% 2) It has been written in such a way that under most circumstances you 
+% 2) It has been written in such a way that under most circumstances you
 % should not need to edit it.
 %
 % Class license:
@@ -28,7 +29,7 @@
 %----------------------------------------------------------------------------------------
 
 \NeedsTeXFormat{LaTeX2e}[1996/12/01]
-\newcommand{\classname}{tmdei-style}
+\newcommand{\classname}{mei-style}
 \ProvidesClass{\classname}
 \providecommand{\baseclass}{book}
 
@@ -43,6 +44,7 @@
 \newbool{hyperreflinkcolor}
 \booltrue{hyperreflinkcolor}
 \newbool{headsepline}
+\newbool{prepd}
 
 \DeclareOption{nohyperref}{\boolfalse{hyperrefsupport}}
 \DeclareOption{nohyperreflinkcolor}{\boolfalse{hyperreflinkcolor}}
@@ -51,6 +53,7 @@
 \DeclareOption{toctotoc}{\booltrue{toctoc}}
 \DeclareOption{parskip}{\booltrue{parskip}}
 \DeclareOption{headsepline}{\booltrue{headsepline}}
+\DeclareOption{prepd}{\booltrue{prepd}} % Simplified report for the Preparation for Dissertation (PREPD) course
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{\baseclass}}
 
 \ProcessOptions\relax
@@ -60,7 +63,7 @@
 %----------------------------------------------------------------------------------------
 %	CLASS OPTIONS
 %----------------------------------------------------------------------------------------
-\ifbool{parskip}{\RequirePackage{parskip}} % If the parskip option is passed to the class, require the parskip package 
+\ifbool{parskip}{\RequirePackage{parskip}} % If the parskip option is passed to the class, require the parskip package
 
 \patchcmd{\@makechapterhead}{\vspace*{50\p@}}{\abovechapterspace}{}{}
 \patchcmd{\@makeschapterhead}{\vspace*{50\p@}}{\abovechapterspace}{}{}
@@ -143,8 +146,6 @@
 
 \RequirePackage{scrbase} % Required for handling language-dependent names of sections/document elements
 
-\RequirePackage{scrhack} % Loads fixes for various packages
-
 \RequirePackage{setspace} % Required for changing line spacing
 
 \RequirePackage{longtable} % Required for tables that span multiple pages (used in the symbols, abbreviations and physical constants pages)
@@ -158,29 +159,27 @@
 
 \RequirePackage{booktabs} % Required for better table rules
 
-\RequirePackage[utf8]{inputenc} % Required for inputting portuguese characters
 \RequirePackage[T1]{fontenc} % Output font encoding for portuguese characters
-\RequirePackage{lmodern} % use the Latin Modern fonts to avoid "blurring"
-
 \RequirePackage[autostyle=true]{csquotes} % Required to generate language-dependent quotes in the bibliography
 
+\RequirePackage{lmodern} % Adaptação local do modelo MEI para manter a fonte da dissertação.
 
 \RequirePackage[chapter]{algorithm} % Required for Algorithms
 \RequirePackage{algpseudocode} % Part algorithmicx package, required to customize the layout of algorithms.
 
 \RequirePackage{listings} % Required for code listings
 \lstset{ %
-  backgroundcolor=\color{white},   % choose the background color; 
+  backgroundcolor=\color{white},   % choose the background color;
   basicstyle=\footnotesize,        % the size of the fonts that are used for the code
   breakatwhitespace=false,         % sets if automatic breaks should only happen at whitespace
   breaklines=true,                 % sets automatic line breaking
   captionpos=b,                    % sets the caption-position to bottom
-  commentstyle=\color{green},    % comment style
+  commentstyle=\color{OliveGreen},    % comment style
   deletekeywords={...},            % if you want to delete keywords from the given language
   escapeinside={\%*}{*)},          % if you want to add LaTeX within your code
   extendedchars=true,              % lets you use non-ASCII characters; for 8-bits encodings only, does not work with UTF-8
   frame=single,	                   % adds a frame around the code
-  keepspaces=true,                 % keeps spaces in text, useful for keeping indentation of code 
+  keepspaces=true,                 % keeps spaces in text, useful for keeping indentation of code
   keywordstyle=\color{blue},       % keyword style
   language=Java,                 % the default language of the code
   otherkeywords={*,...},           % if you want to add more keywords to the set
@@ -197,7 +196,7 @@
   title=\lstname                   % show the filename of files included with \lstinputlisting; also try caption instead of title
 }
 
-\RequirePackage[acronym,nonumberlist,toc]{glossaries} %Required to define acronyms and make glossaries
+\RequirePackage[acronym,nomain,nonumberlist,toc]{glossaries} %Required to define acronyms and make glossaries
 
 \RequirePackage[centerlast,small,sc]{caption} % Required for customising the captions
 \setlength{\captionmargin}{50pt}
@@ -205,14 +204,13 @@
 \RequirePackage[titletoc,title]{appendix}
 %----------------------------------------------------------------------------------------
 
-\newcommand{\checktoopen}{% New command to move content to the next page which prints to the next odd page if twosided mode is active  
+\newcommand{\checktoopen}{% New command to move content to the next page which prints to the next odd page if twosided mode is active
 \if@openright\cleardoublepage\else\clearpage\fi
 }
 
 \newcommand\bhrule{\typeout{--------------------}}
 \newcommand\tttypeout[1]{\bhrule\typeout{\space #1}\bhrule}
 
-\newcommand{\HRule}{\rule{\linewidth}{0.5mm}} % New command to make the lines in the title page
 \newcommand{\decoRule}{\rule{.8\textwidth}{.4pt}} % New command for a rule to be used under figures
 
 \renewcommand{\abovechapterspace}{\vspace*{10pt}} % Reduce the whitespace above a chapter heading
@@ -235,10 +233,11 @@
 	outer=2.6cm, % Outer margin
 	%bindingoffset=2cm, % Binding offset
 	top=3.5cm, % Top margin
-	bottom=2.5cm, % Bottom margin	
+	bottom=2.5cm, % Bottom margin
 }
 
 \raggedbottom
+\emergencystretch=3em % Avoid overfull lines with long URLs
 
 %----------------------------------------------------------------------------------------
 %	PENALTIES
@@ -267,15 +266,11 @@
 \providepairofpagestyles[thesisSimple]{thesis}{%
 \automark*[section]{}%
 }
-\providepairofpagestyles[thesisSimple]{review}{%
-	\ofoot[\ttitle/\authorname]{\ttitle/\authorname}
-	\ifoot[\today]{\today}
-}
 \pagestyle{thesis}
 \ifbool{headsepline}{\KOMAoption{headsepline}{true}}{}
 \PreventPackageFromLoading[\ClassError{\classname}{Package `fancyhdr' is
-incompatible\MessageBreak with this class}{The pagesyles are defined 
-using package `scrlayer-scrpage', please consult the\MessageBreak 
+incompatible\MessageBreak with this class}{The pagesyles are defined
+using package `scrlayer-scrpage', please consult the\MessageBreak
 KOMA-script documentation for details.}]{fancyhdr}
 
 
@@ -296,7 +291,6 @@ KOMA-script documentation for details.}]{fancyhdr}
 \def\ttitle{}
 \newcommand*{\advisor}[1]{\def\advname{#1}}
 \newcommand*{\advisors}[1]{\def\advname{#1}\def\advplural}
-\newcommand*{\coadvisor}[1]{\def\coadvname{#1}}
 \newcommand*{\supervisor}[1]{\def\supname{#1}}
 \newcommand*{\supervisors}[1]{\def\supname{#1}\def\supplural}
 \newcommand*{\cosupervisor}[1]{\def\cosupname{#1}}
@@ -307,8 +301,6 @@ KOMA-script documentation for details.}]{fancyhdr}
 \newcommand*{\committeemembers}[1]{\def\committee{#1}}
 \newcommand*{\thesisdate}[1]{\def\tdate{#1}}
 \renewcommand*{\author}[1]{\def\authorname{#1}}
-\newcommand*{\university}[1]{\def\univname{#1}}
-\newcommand*{\department}[1]{\def\deptname{#1}}
 \newcommand*{\keywords}[1]{\def\keywordnames{#1}}
 
 %----------------------------------------------------------------------------------------
@@ -317,19 +309,16 @@ KOMA-script documentation for details.}]{fancyhdr}
 
 \newcommand{\dissertationdisclamer}{A dissertation submitted in partial fulfilment of the \\ requirements for the degree of Master of Science, Area of}
 \providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\dissertationdisclamer}{A dissertation submitted in partial fulfillment of \\ the requirements for the degree of Master of Science, Specialisation Area of}
-\providecaptionname{portuguese}{\dissertationdisclamer}{Disserta\c{c}\~ao para obten\c{c}\~ao do Grau de Mestre em \\ Engenharia Inform\'atica, \'Area de Especializa\c{c}\~ao em\\} % Portuguese 
-\newcommand{\advisorlabel}{Advisor}
-\providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\advisorlabel}{\ifdefined\advplural{Advisors}\else{Advisor}\fi}
-\providecaptionname{portuguese}{\advisorlabel}{\ifdefined\advplural{Orientadores}\else{Orientador}\fi}
-\newcommand{\coadvisorlabel}{Co-Advisor}
-\providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\coadvisorlabel}{Co-Advisor}
-\providecaptionname{portuguese}{\coadvisorlabel}{Co-Orientador}
+\providecaptionname{portuguese}{\dissertationdisclamer}{Disserta\c{c}\~ao para obten\c{c}\~ao do Grau de Mestre em \\ Engenharia Inform\'atica, \'Area de Especializa\c{c}\~ao em\\} % Portuguese
 \newcommand{\supervisorlabel}{Supervisor}
 \providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\supervisorlabel}{\ifdefined\supplural{Supervisors}\else{Supervisor}\fi}
-\providecaptionname{portuguese}{\supervisorlabel}{\ifdefined\supplural{Supervisores}\else{Supervisor}\fi}
+\providecaptionname{portuguese}{\supervisorlabel}{\ifdefined\supplural{Orientadores}\else{Orientador}\fi}
 \newcommand{\cosupervisorlabel}{Co-Supervisor}
 \providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\cosupervisorlabel}{Co-Supervisor}
-\providecaptionname{portuguese}{\cosupervisorlabel}{Co-Supervisor}
+\providecaptionname{portuguese}{\cosupervisorlabel}{Co-Orientador}
+\newcommand{\advisorlabel}{Company Advisor}
+\providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\advisorlabel}{\ifdefined\advplural{Company Advisors}\else{Company Advisor}\fi}
+\providecaptionname{portuguese}{\advisorlabel}{\ifdefined\advplural{Orientadores na Empresa}\else{Orientador na Empresa}\fi}
 \newcommand{\evallabel}{Evaluation Committee}
 \providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\evallabel}{Evaluation Committee}
 \providecaptionname{portuguese}{\evallabel}{J\'uri}
@@ -340,28 +329,64 @@ KOMA-script documentation for details.}]{fancyhdr}
 \providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\memberslabel}{Members}
 \providecaptionname{portuguese}{\memberslabel}{Vogais}
 
-\newcommand{\maketitlepage}{
+% Logos printed at the top of the title page. Redefine in main.tex with \renewcommand{\titlelogos}{...} to change them.
+\newcommand{\titlelogos}{%
+	\noindent\includegraphics[height=0.28in]{frontmatter/assets/isep-logo.pdf}\hfill
+	\includegraphics[height=0.35in]{frontmatter/assets/utp-logo.png}%
+}
+
+% PREPD report: same title page, but with the course description and without the evaluation committee
+\newcommand{\prepddisclamer}{Report for the course Preparation for Dissertation (PREPD) \\ MSc in Computer Engineering, Area of}
+\providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\prepddisclamer}{Report for the course Preparation for Dissertation (PREPD) \\ MSc in Computer Engineering, Area of}
+\providecaptionname{portuguese}{\prepddisclamer}{Relat\'orio da unidade curricular Prepara\c{c}\~ao para a Disserta\c{c}\~ao (PREPD) \\ Mestrado em Engenharia Inform\'atica, \'Area de Especializa\c{c}\~ao em}
+
+\newcommand{\maketitlepageprepd}{
 	\checktoopen
 	\begin{titlepage}
-	\noindent\makebox[\textwidth][c]{\includegraphics[width=3in]{frontmatter/assets/isep_logo.pdf}}\par
-	\hbadness=10000
-	\vspace*{\fill}
+	\titlelogos \\
+	\null\vfil
+	\begin{center}
+	{\Huge \bfseries \ttitle\par}
+	\ifdefined\tsubtitle {\huge \bfseries \tsubtitle} \\ \fi
+	\vfill
+	{\huge \bfseries \authorname}\\
+	\vfill
+	{\Large \bfseries \prepddisclamer~\subjectname\par}
+	\end{center}
+	\vfill
+	{\large \bfseries \noindent \supervisorlabel: \supname } \\
+	\ifdefined\cosupname {\large \bfseries \cosupervisorlabel: \cosupname} \\ \fi
+	\vfill
+	\begin{center}
+	{\normalsize \tdate}
+	\end{center}
+	\end{titlepage}
+}
+
+\newcommand{\maketitlepage}{%
+	\ifbool{prepd}{\maketitlepageprepd}{\maketitlepagethesis}%
+}
+
+\newcommand{\maketitlepagethesis}{
+	\checktoopen
+	\begin{titlepage}
+	\titlelogos \\
+	\null\vfil
 	\begin{center}
 	{\Huge \bfseries \ttitle\par} % Thesis title
-	\ifdefined\tsubtitle {\huge \bfseries \tsubtitle\par}\fi % thesis sub title, if exists
+	\ifdefined\tsubtitle {\huge \bfseries \tsubtitle} \\ \fi % Thesis sub title, if exists
 	\vfill
-	{\huge \bfseries \authorname\par}
+	{\huge \bfseries \authorname}\\
 	\vfill
 	{\Large \bfseries \dissertationdisclamer~\subjectname\par}
 	\end{center}
 	\vfill
-	{\large \bfseries \noindent \advisorlabel: \advname } \\
-	\ifdefined\coadvname {\large \bfseries \coadvisorlabel: \coadvname} \\ \fi
-	\ifdefined\supname {\large \bfseries \noindent \supervisorlabel: \supname } \\ \fi
+	{\large \bfseries \noindent \supervisorlabel: \supname } \\
 	\ifdefined\cosupname {\large \bfseries \cosupervisorlabel: \cosupname} \\ \fi
+	\ifdefined\advname {\large \bfseries \noindent \advisorlabel: \advname } \\ \fi
 	\vfill
         % add the thesis committee, if committeepresident is defined
-        \ifdefined\presidentname { 
+        \ifdefined\presidentname {
     	{\normalsize \bfseries \noindent \evallabel:} \\
     	{\normalsize \presidentlabel: } \\
     	\bigskip
@@ -369,7 +394,7 @@ KOMA-script documentation for details.}]{fancyhdr}
     	{\normalsize \memberslabel:} \\
     	{\normalsize \committee } \\
     	\smallskip \\}
-        \fi 
+        \fi
 	\begin{center}
 	{\normalsize \tdate} % Date
 	\end{center}
@@ -385,7 +410,7 @@ KOMA-script documentation for details.}]{fancyhdr}
 \providecaptionname{portuguese}{\statementlabel}{Declara\c{c}\~ao de Integridade} % Portuguese
 
 \newcommand{\statementtext}{I hereby declare having conducted this academic work with integrity.\\I have not plagiarised or applied any form of undue use of information or falsification of results along the process leading to its elaboration.\\Therefore the work presented in this document is original and authored by me, having not previously been used for any other end.\\I further declare that I have fully acknowledged the Code of Ethical Conduct of P.PORTO.\\ISEP, \tdate}
-\providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\statementtext}{I hereby declare having conducted this academic work with integrity. I have not plagiarised or applied any form of undue use of information or falsification of results along the process leading to its elaboration. Therefore the work presented in this document is original and authored by me, having not previously been used for any other end. I further declare that I have fully acknowledged the Code of Ethical Conduct of P.PORTO. ISEP, \tdate}
+\providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\statementtext}{I hereby declare having conducted this academic work with integrity.\\\\I have not plagiarised or applied any form of undue use of information or falsification of results along the process leading to its elaboration.\\\\Therefore the work presented in this document is original and authored by me, having not previously been used for any other end.\\\\I further declare that I have fully acknowledged the Code of Ethical Conduct of P.PORTO.\\\\ISEP, \tdate}
 \providecaptionname{portuguese}{\statementtext}{Declaro ter conduzido este trabalho acad\'emico com integridade.\\\\N\~{a}o plagiei ou apliquei qualquer forma de uso indevido de informa\c{c}\~{o}es ou falsifica\c{c}\~{a}o de resultados ao longo do processo que levou \`{a} sua elabora\c{c}\~{a}o.\\\\Portanto, o trabalho apresentado neste documento \'{e} original e de minha autoria, n\~{a}o tendo sido utilizado anteriormente para nenhum outro fim.\\\\Declaro ainda que tenho pleno conhecimento do C\'{o}digo de Conduta \'{E}tica do P.PORTO.\\\\ISEP, \tdate} % Portuguese
 
 \newenvironment{integritystatement}{
@@ -405,7 +430,7 @@ KOMA-script documentation for details.}]{fancyhdr}
 
 \newcommand{\dedicationlabel}{Dedicatory}
 \providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\dedicationlabel}{Dedicatory}
-\providecaptionname{portuguese}{\dedicationlabel}{Dedicat\'oria} % Portuguese 
+\providecaptionname{portuguese}{\dedicationlabel}{Dedicat\'oria} % Portuguese
 
 \newenvironment{dedicatory}{
 	\checktoopen
@@ -416,23 +441,23 @@ KOMA-script documentation for details.}]{fancyhdr}
 {
   \vfil\vfil\vfil\null
 }
-    
+
 %----------------------------------------------------------------------------------------
 %	ABSTRACT PAGE DESIGN
 %----------------------------------------------------------------------------------------
 
 \newcommand{\abslabel}{Abstract}
 \providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\abslabel}{Abstract}
-\providecaptionname{portuguese}{\abslabel}{Resumo} % Portuguese 
+\providecaptionname{portuguese}{\abslabel}{Resumo} % Portuguese
 \newcommand{\keywordslabel}{Keywords}
 \providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\keywordslabel}{Keywords}
-\providecaptionname{portuguese}{\keywordslabel}{Palavras-chave} % Portuguese 
+\providecaptionname{portuguese}{\keywordslabel}{Palavras-chave} % Portuguese
 \newenvironment{abstract}{
 	\checktoopen
 	\tttypeout{\abstractname}
 	%\addchaptertocentry{\abstractname} % Add the abstract to the table of contents
 	\thispagestyle{plain}
-	\chapter*{\abslabel}	
+	\chapter*{\abslabel}
 }
 {
   \bigskip
@@ -442,11 +467,11 @@ KOMA-script documentation for details.}]{fancyhdr}
 
 \newcommand{\abslabelotherlang}{Resumo}
 \providecaptionname{american,australian,british,canadian,english,newzealand,UKenglish,USenglish}{\abslabelotherlang}{Resumo}
-\providecaptionname{portuguese}{\abslabelotherlang}{Abstract}  
+\providecaptionname{portuguese}{\abslabelotherlang}{Abstract}
 \newenvironment{abstractotherlanguage}{
 	\checktoopen
 	\tttypeout{\abslabel}
-	%\addchaptertocentry{\abslabelotherlang} % Add the abstract to the table of contents	
+	%\addchaptertocentry{\abslabelotherlang} % Add the abstract to the table of contents
 	\thispagestyle{plain}
 	\chapter*{\abslabelotherlang}
 }
@@ -530,7 +555,7 @@ KOMA-script documentation for details.}]{fancyhdr}
 
 
 \ifbool{hyperrefsupport}{% If the nohyperref class option has not been specified
-\AfterPackage{biblatex}{ % Load the hyperref package after the biblatex package for compatibility 
+\AfterPackage{biblatex}{ % Load the hyperref package after the biblatex package for compatibility
 \RequirePackage{hyperref} % Required for customising links and the PDF
 \hypersetup{pdfpagemode={UseOutlines},
 bookmarksopen=true,
@@ -554,7 +579,7 @@ breaklinks=true,
 
 %----------------------------------------------------------------------------------------
 
-% Define some commands to keep the formatting separated from the content 
+% Define some commands to keep the formatting separated from the content
 \newcommand{\keyword}[1]{\textbf{#1}}
 \newcommand{\tabhead}[1]{\textbf{#1}}
 \newcommand{\code}[1]{\texttt{#1}}

@@ -1,0 +1,50 @@
+% Pacotes adicionais usados nas figuras e tabelas da dissertação.
+\usepackage{tikz}
+\usepackage{xltabular}
+\usepackage{lscape}
+\usepackage{array}
+
+% O estilo IEEE numera as referências pela ordem da primeira citação.
+\usepackage[style=ieee,backend=biber,sorting=none]{biblatex}
+% Conservar os comandos dos capítulos e separar as fontes como [1], [2].
+% Evitar que o número fique sozinho na linha seguinte.
+\renewrobustcmd*{\parencite}{\ifhmode\unskip\nobreakspace\fi\cite}
+\let\parencites\cites
+
+% Distinguir a data de publicação das páginas Web da data de consulta.
+\renewbibmacro*{url+urldate}{%
+    \ifentrytype{online}{\printdate\newunit}{}%
+    \usebibmacro{urldate}%
+    \setunit{\adddot\addspace}%
+    \usebibmacro{url}%
+}
+\usepackage{xurl}
+% Preferir quebras nos separadores de URL e DOI a quebras entre algarismos.
+\setcounter{biburlnumpenalty}{4000}
+\setcounter{biburllcpenalty}{3000}
+\setcounter{biburlucpenalty}{3000}
+\setlength{\bibitemsep}{0.35\baselineskip}
+\addbibresource{mainbibliography.bib}
+
+% A classe carrega hyperref depois de biblatex.
+\renewcommand*{\theHtable}{\thechapter.\arabic{table}}
+
+% Lista de siglas sem uma execução externa de makeglossaries.
+\ifbool{prepd}{}{\makenoidxglossaries}
+\input{frontmatter/glossary}
+
+\thesistitle{App Móvel de TCC-I com Intervenção Inteligente no Sono}
+\author{Pedro Costa}
+\subjectarea{Engenharia de Software}
+\supervisor{Professora Paula Escudeiro}
+\cosupervisor{Professora Raquel Almeida}
+\thesisdate{Porto, \today}
+
+\keywords{Insónia, TCC-I, saúde móvel, dispositivos vestíveis, personalização, notificações adaptativas}
+\hypersetup{
+    hidelinks,
+    pdfstartview=Fit,
+    pdftitle={\ttitle},
+    pdfauthor={\authorname},
+    pdfkeywords={\keywordnames}
+}

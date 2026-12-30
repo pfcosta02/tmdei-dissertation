@@ -1,0 +1,30 @@
+# Resultados gerados pelo Makefile
+/build/
+/main.pdf
+/prepd.pdf
+
+# Auxiliares gerados ao compilar diretamente no editor
+/*.aux
+/*.bbl
+/*.bcf
+/*.blg
+/*.fdb_latexmk
+/*.fls
+/*.glsdefs
+/*.ist
+/*.acn
+/*.acr
+/*.alg
+/*.glg
+/*.glo
+/*.gls
+/*.loa
+/*.lof
+/*.log
+/*.lol
+/*.lot
+/*.out
+/*.run.xml
+/*.synctex.gz
+/*.toc
+*.swp
